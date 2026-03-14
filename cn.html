@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lo/Be Story — 留学申请咨询服务</title>
+    <meta name="description" content="Lo/Be Story 提供专业的美国研究生留学申请咨询服务。460+学生成功录取，95%录取率，覆盖哈佛、MIT、哥伦比亚等20+顶尖名校。">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <style>
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-Book.otf') format('opentype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-Medium.otf') format('opentype');
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-Bold.otf') format('opentype');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-Black.otf') format('opentype');
+            font-weight: 900;
+            font-style: normal;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-start: #F2F0ED;
+            --bg-reveal: #1A1A1A;
+            --text-dark: #1A1A1A;
+            --text-light: #6B6560;
+            --text-outline: rgba(26, 26, 26, 0.15);
+            --color-values: #E8585A;
+            --color-strengths: #8B6AAE;
+            --color-skills: #3BBFB2;
+            --color-gold: #E8C848;
+            --bg-final: #F9F7F4;
+            --font-display: 'CircularStd', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            --font-body: 'CircularStd', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        html { font-size: 16px; scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-final);
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== NAV ===== */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: rgba(249, 247, 244, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 32px;
+        }
+
+        .site-nav-logo {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            opacity: 0.6;
+            text-decoration: none;
+        }
+
+        .site-nav-logo span { font-weight: 400; font-style: italic; opacity: 0.6; }
+
+        .site-nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .site-nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .site-nav-links a:hover { color: var(--text-dark); }
+
+        .lang-switch {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            color: var(--color-gold);
+            text-decoration: none;
+            border: 1px solid var(--color-gold);
+            padding: 4px 12px;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+
+        .lang-switch:hover {
+            background: var(--color-gold);
+            color: var(--text-dark);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+        }
+
+        .hero-tag {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-gold);
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            max-width: 700px;
+        }
+
+        .hero-desc {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.85;
+            max-width: 560px;
+            margin-bottom: 48px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-stat-num {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--color-gold);
+        }
+
+        .hero-stat-label {
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--color-gold);
+            color: var(--text-dark);
+            padding: 16px 40px;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-outline);
+            animation: subtleBounce 2s ease infinite;
+        }
+
+        @keyframes subtleBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(6px); }
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 80px 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-tag {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section-tag.tag-values { color: var(--color-values); }
+        .section-tag.tag-strengths { color: var(--color-strengths); }
+        .section-tag.tag-skills { color: var(--color-skills); }
+        .section-tag.tag-gold { color: var(--color-gold); }
+
+        .section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .section h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
+            margin-top: 28px;
+            color: var(--text-dark);
+        }
+
+        .section p {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.85;
+            margin-bottom: 16px;
+            max-width: 640px;
+        }
+
+        .divider {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-values), var(--color-strengths), var(--color-skills));
+            opacity: 0.3;
+            border-radius: 1px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .divider-left {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-values), var(--color-strengths), var(--color-skills));
+            opacity: 0.3;
+            border-radius: 1px;
+            margin: 32px 0;
+        }
+
+        /* ===== DARK BAND ===== */
+        .band {
+            background: var(--text-dark);
+            color: #fff;
+            padding: 80px 24px;
+        }
+
+        .band-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .band .section-tag { color: var(--color-gold); }
+        .band h2 { color: #fff; margin-bottom: 24px; }
+        .band p { color: rgba(255,255,255,0.6); max-width: 640px; line-height: 1.85; margin-bottom: 20px; font-size: 0.92rem; }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: flex;
+            gap: 48px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--text-dark);
+        }
+
+        .band .stat-num { color: #fff; }
+
+        .stat-label {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .band .stat-label { color: rgba(255,255,255,0.4); }
+
+        /* ===== UNIVERSITY GRID ===== */
+        .uni-grid {
+            margin-top: 40px;
+        }
+
+        .uni-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 16px 40px;
+            margin-bottom: 28px;
+        }
+
+        .uni-row.tier-1 .uni-item {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 900;
+        }
+
+        .uni-row.tier-2 .uni-item {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 700;
+        }
+
+        .uni-row.tier-3 .uni-item {
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            font-weight: 500;
+        }
+
+        .uni-item {
+            font-family: var(--font-display);
+            color: var(--text-dark);
+            letter-spacing: -0.01em;
+        }
+
+        .uni-item .uni-count {
+            font-size: 0.55em;
+            font-weight: 500;
+            color: var(--color-gold);
+            vertical-align: super;
+            margin-left: 2px;
+        }
+
+        .uni-item:nth-child(even) {
+            color: var(--text-light);
+        }
+
+        .uni-total {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--text-outline);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .uni-total-label {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .uni-total-num {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--color-gold);
+        }
+
+        /* ===== PROCESS STEPS ===== */
+        .steps {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .step {
+            padding: 28px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: transform 0.2s ease;
+        }
+
+        .step:hover { transform: translateY(-2px); }
+
+        .step-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 12px;
+            opacity: 0.4;
+        }
+
+        .step:nth-child(1) .step-num { color: var(--color-values); }
+        .step:nth-child(2) .step-num { color: var(--color-strengths); }
+        .step:nth-child(3) .step-num { color: var(--color-skills); }
+        .step:nth-child(4) .step-num { color: var(--color-gold); }
+
+        .step-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .step-desc {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.85;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .service {
+            padding: 24px;
+            border-left: 2px solid;
+        }
+
+        .service:nth-child(1) { border-color: var(--color-values); }
+        .service:nth-child(2) { border-color: var(--color-strengths); }
+        .service:nth-child(3) { border-color: var(--color-skills); }
+        .service:nth-child(4) { border-color: var(--color-gold); }
+
+        .service-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .service-desc {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.85;
+        }
+
+        /* ===== FIELDS ===== */
+        .fields {
+            margin-top: 32px;
+        }
+
+        .field {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .field-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--text-dark);
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        .field-name {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .field-schools {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            margin-top: 32px;
+        }
+
+        .testimonial {
+            margin-bottom: 36px;
+            padding-left: 20px;
+            border-left: 3px solid var(--color-gold);
+        }
+
+        .testimonial-text {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.85;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-name {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .testimonial-school {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            color: var(--color-gold);
+        }
+
+        /* ===== TEAM ===== */
+        .team {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 36px;
+            margin-top: 32px;
+            margin-left: -24px;
+            margin-right: -24px;
+        }
+
+        .team-card {
+            text-align: left;
+            padding: 24px 12px;
+        }
+
+        .team-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            margin: 0 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .team-card:nth-child(1) .team-avatar { background: var(--color-values); }
+        .team-card:nth-child(2) .team-avatar { background: var(--color-strengths); }
+        .team-card:nth-child(3) .team-avatar { background: var(--color-skills); }
+        .team-card:nth-child(4) .team-avatar { background: var(--color-values); }
+
+        .team-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .team-role {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            color: var(--text-light);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .team-bio {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.85;
+            margin-bottom: 12px;
+        }
+
+        /* ===== FINAL CTA ===== */
+        .final-cta {
+            text-align: center;
+            padding: 80px 24px 100px;
+            max-width: 640px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .final-cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .final-cta p {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 36px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: var(--text-dark);
+            color: rgba(255,255,255,0.4);
+            padding: 40px 32px;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: 0.04em;
+        }
+
+        .site-footer a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .site-footer a:hover { color: #fff; }
+
+        .site-footer-links { display: flex; gap: 24px; }
+
+        /* ===== SCROLL ANIMATION ===== */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== TWO COL ===== */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 32px;
+        }
+
+        .two-col p { max-width: none; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .steps { grid-template-columns: 1fr; }
+            .services { grid-template-columns: 1fr; }
+            .team { grid-template-columns: 1fr; }
+            .two-col { grid-template-columns: 1fr; gap: 24px; }
+            .hero-stats { gap: 24px; }
+            .site-nav-links { gap: 16px; }
+            .site-nav-links a { font-size: 0.6rem; }
+            .site-footer { flex-direction: column; gap: 16px; text-align: center; }
+            .uni-row { gap: 12px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="site-nav">
+        <a href="index.html" class="site-nav-logo">Lo/Be <span>Story</span></a>
+        <div class="site-nav-links">
+            <a href="#about">关于</a>
+            <a href="#track-record">成绩</a>
+            <a href="#process">流程</a>
+            <a href="#services">服务</a>
+            <a href="#team">团队</a>
+            <a href="#testimonials">学生心声</a>
+            <a href="#contact">联系</a>
+            <a href="index.html" class="lang-switch">EN</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-tag">留学申请咨询服务</div>
+        <h1 class="hero-title">用你的故事，<br>叩开名校大门</h1>
+        <p class="hero-desc">Lo/Be Story 提供专业的美国研究生留学申请咨询。我们用叙事设计方法帮助每一位申请者找到自己独特的故事，让申请材料从千篇一律中脱颖而出。</p>
+        <div class="hero-stats">
+            <div>
+                <div class="hero-stat-num">460+</div>
+                <div class="hero-stat-label">成功录取学生</div>
+            </div>
+            <div>
+                <div class="hero-stat-num">95%</div>
+                <div class="hero-stat-label">整体录取率</div>
+            </div>
+            <div>
+                <div class="hero-stat-num">20+</div>
+                <div class="hero-stat-label">顶尖名校</div>
+            </div>
+            <div>
+                <div class="hero-stat-num">15+</div>
+                <div class="hero-stat-label">年行业经验</div>
+            </div>
+        </div>
+        <a href="mailto:seth@lo-be-story.com" class="cta-btn">预约免费咨询</a>
+        <div class="scroll-hint">向下滚动了解更多 ↓</div>
+    </section>
+
+    <!-- ABOUT -->
+    <div class="divider"></div>
+    <section class="section scroll-reveal" id="about">
+        <div class="section-tag tag-values">关于我们</div>
+        <h2>我们的故事</h2>
+        <p>Lo/Be Story 由 Seth Looper 于2012年创立，起步于达特茅斯学院职业设计中心。十余年来，我们专注于帮助来自不同背景的学生进入美国顶尖研究生项目。</p>
+        <p>我们相信，每一位申请者都有一个值得被听见的故事。问题在于，大多数人不知道如何讲述。传统的留学咨询停留在"包装"层面——润色简历、模板化文书。我们的做法不同：我们帮你找到故事的内核，然后围绕它构建整个申请策略。</p>
+        <p>这就是"叙事设计"方法——它融合了设计思维、反思性实践和深度对话，让你的申请材料不只是合格，而是令人印象深刻。</p>
+        <div class="divider-left"></div>
+        <h3>关于 "Lo/Be"</h3>
+        <div class="two-col" style="margin-top: 16px;">
+            <div>
+                <p style="max-width:none;"><strong style="color:var(--color-values);">Lo</strong> 代表 <em>Look（审视）</em>——认真审视你现在的位置：你的经历、技能、处境。不带评判地看清自己的起点。</p>
+            </div>
+            <div>
+                <p style="max-width:none;"><strong style="color:var(--color-skills);">Be</strong> 代表 <em>Become（成为）</em>——你正在努力成为的那个人。不是一个固定的终点，而是一个你持续塑造的方向。</p>
+            </div>
+        </div>
+        <p style="margin-top: 16px;">中间的斜杠 <strong>/</strong> 代表过程本身——在"现在"和"未来"之间的探索、反思和重写。这就是我们陪你完成的旅程。</p>
+    </section>
+
+    <!-- TRACK RECORD -->
+    <div class="band scroll-reveal">
+        <div class="band-inner" id="track-record">
+            <div class="section-tag">卓越成绩</div>
+            <h2 style="font-family:var(--font-display); color: #fff;">录取数据一览</h2>
+            <p>自2012年以来，Lo/Be Story 已帮助460余名学生成功进入美国20余所顶尖名校。覆盖建筑、设计、工程、人文社科等多个学科领域。</p>
+            <div class="uni-grid" style="margin-top: 40px;">
+                <div class="uni-row tier-1">
+                    <span class="uni-item" style="color:var(--text-dark); color:#fff;">Harvard<span class="uni-count">84</span></span>
+                    <span class="uni-item" style="color:var(--color-gold);">UPenn<span class="uni-count">55</span></span>
+                    <span class="uni-item" style="color:var(--color-skills);">Columbia<span class="uni-count">55</span></span>
+                    <span class="uni-item" style="color:#fff;">MIT<span class="uni-count">29</span></span>
+                </div>
+                <div class="uni-row tier-2">
+                    <span class="uni-item" style="color:var(--color-skills);">UT Austin<span class="uni-count">7</span></span>
+                    <span class="uni-item" style="color:#fff;">Yale<span class="uni-count">6</span></span>
+                    <span class="uni-item" style="color:var(--color-values);">CMU<span class="uni-count">4</span></span>
+                    <span class="uni-item" style="color:rgba(255,255,255,0.7);">Cornell<span class="uni-count">4</span></span>
+                    <span class="uni-item" style="color:var(--color-gold);">Syracuse<span class="uni-count">2</span></span>
+                </div>
+                <div class="uni-row tier-3">
+                    <span class="uni-item" style="color:rgba(255,255,255,0.7);">NYU<span class="uni-count">3</span></span>
+                    <span class="uni-item" style="color:rgba(255,255,255,0.5);">Michigan<span class="uni-count">2</span></span>
+                    <span class="uni-item" style="color:var(--color-values);">RISD<span class="uni-count">2</span></span>
+                    <span class="uni-item" style="color:rgba(255,255,255,0.5);">Georgia Tech</span>
+                    <span class="uni-item" style="color:rgba(255,255,255,0.5);">JHU</span>
+                    <span class="uni-item" style="color:rgba(255,255,255,0.7);">Stanford</span>
+                </div>
+                <div class="uni-row tier-3">
+                    <span class="uni-item" style="color:var(--color-skills);">Princeton</span>
+                    <span class="uni-item" style="color:rgba(255,255,255,0.5);">USC</span>
+                    <span class="uni-item" style="color:rgba(255,255,255,0.4);">及更多名校...</span>
+                </div>
+                <div class="uni-total" style="border-color: rgba(255,255,255,0.15);">
+                    <span class="uni-total-label" style="color: rgba(255,255,255,0.5);">2012年至今总录取人数</span>
+                    <span class="uni-total-num">460+</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIELDS OF EXPERTISE -->
+    <div class="divider"></div>
+    <section class="section scroll-reveal" id="fields">
+        <div class="section-tag tag-strengths">专业领域</div>
+        <h2>覆盖多个学科方向</h2>
+        <p>我们的顾问团队拥有建筑、设计、工程、人文等领域的高级学位和丰富经验。我们了解这些领域的录取标准和行业脉络。</p>
+        <div class="fields">
+            <div class="field">
+                <div class="field-dot"></div>
+                <div>
+                    <div class="field-name">建筑与城市规划</div>
+                    <div class="field-schools">Harvard GSD, MIT, UPenn, Cornell, Yale</div>
+                </div>
+            </div>
+            <div class="field">
+                <div class="field-dot" style="background:var(--color-values);"></div>
+                <div>
+                    <div class="field-name">设计与艺术</div>
+                    <div class="field-schools">RISD, Parsons, Carnegie Mellon, Syracuse</div>
+                </div>
+            </div>
+            <div class="field">
+                <div class="field-dot" style="background:var(--color-skills);"></div>
+                <div>
+                    <div class="field-name">工程与科技</div>
+                    <div class="field-schools">MIT, Georgia Tech, Stanford, CMU, UT Austin</div>
+                </div>
+            </div>
+            <div class="field">
+                <div class="field-dot" style="background:var(--color-strengths);"></div>
+                <div>
+                    <div class="field-name">人文与社会科学</div>
+                    <div class="field-schools">Columbia, Yale, UPenn, Princeton, NYU</div>
+                </div>
+            </div>
+        </div>
+        <p style="font-size: 0.82rem; font-style: italic; margin-top: 16px;">我们存有哈佛、MIT、UC Berkeley、Cornell 等多所名校的录取通知书存档，覆盖本科、硕士、博士各个层级。</p>
+    </section>
+
+    <!-- PROCESS -->
+    <div class="divider"></div>
+    <section class="section scroll-reveal" id="process">
+        <div class="section-tag tag-skills">咨询流程</div>
+        <h2>四阶段叙事设计流程</h2>
+        <p>我们的方法不是模板化的"包装"，而是一个以你为中心的设计过程——从认识自己开始，到写出一个真实、有力的申请故事。</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">01</div>
+                <div class="step-title">发现与定位</div>
+                <div class="step-desc">从最根本的问题出发：你是谁？你关心什么？你已经在过什么样的人生？通过测评、叙事分析和能量地图，我们帮你看清那些你自己太近而看不见的价值观和模式。</div>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <div class="step-title">原型与探索</div>
+                <div class="step-desc">什么样的未来让你兴奋？在做出承诺之前，你能先试试什么？我们帮你构建"奥德赛计划"——三条不同的人生轨迹，并设计信息访谈、微型项目等小实验来检验它们。</div>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <div class="step-title">意义建构与整合</div>
+                <div class="step-desc">你学到了什么？什么让你意外？我们陪你坐在这些复杂的信息中，帮你找到规律，弄清楚这一切对你的下一步意味着什么。</div>
+            </div>
+            <div class="step">
+                <div class="step-num">04</div>
+                <div class="step-title">叙事构建</div>
+                <div class="step-desc">你的经历如何连接成一个更大的故事？我们帮你构建核心叙事文档，准备面试和申请所需的故事素材，将你的过去与一个对你真正有意义的未来联系起来。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <div class="divider"></div>
+    <section class="section scroll-reveal" id="services">
+        <div class="section-tag tag-gold">服务内容</div>
+        <h2>我们提供的服务</h2>
+        <p>从选校策略到文书撰写，从面试准备到作品集指导——所有服务围绕一个核心理念：你的故事是你最有价值的申请资产。</p>
+        <div class="services">
+            <div class="service">
+                <div class="service-title">选校与申请策略</div>
+                <div class="service-desc">根据你的背景、目标和竞争力，制定个性化的选校名单和申请时间线。我们了解每所学校的录取偏好和文化。</div>
+            </div>
+            <div class="service">
+                <div class="service-title">文书与叙事设计</div>
+                <div class="service-desc">个人陈述、目的陈述、多样性文书——我们帮你写出让招生官停下来仔细读的申请文书。不是因为华丽，而是因为真实和有针对性。</div>
+            </div>
+            <div class="service">
+                <div class="service-title">作品集与简历指导</div>
+                <div class="service-desc">建筑、设计类申请者的作品集策略，以及所有申请者的简历和CV优化。让每一份材料都讲述同一个连贯的故事。</div>
+            </div>
+            <div class="service">
+                <div class="service-title">面试准备与模拟</div>
+                <div class="service-desc">一对一面试辅导和模拟练习。教你如何将你的申请叙事转化为流畅、自信的面试表达，让面试官看到申请材料背后的你。</div>
+            </div>
+        </div>
+        <div class="divider-left"></div>
+        <h3>我们服务的对象</h3>
+        <div class="two-col" style="grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 16px;">
+            <div>
+                <p style="max-width:none;"><strong style="color:var(--text-dark);">应届毕业生</strong><br>即将毕业或刚毕业的本科生，准备申请美国硕士或博士项目。我们帮你将学术经历转化为有竞争力的申请故事。</p>
+            </div>
+            <div>
+                <p style="max-width:none;"><strong style="color:var(--text-dark);">职业转型者</strong><br>有工作经验，想通过留学转换赛道。你过去的故事和未来方向之间需要一座桥梁——我们帮你建造它。</p>
+            </div>
+            <div>
+                <p style="max-width:none;"><strong style="color:var(--text-dark);">高成就者</strong><br>履历出色，但不确定如何将众多成就编织成一个清晰的申请主线。我们帮你找到那条主线。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <div class="divider"></div>
+    <section class="section scroll-reveal" id="team">
+        <div class="section-tag tag-strengths">顾问团队</div>
+        <h2>Lo/Be Story 团队</h2>
+        <p>由学者、设计师和教育者组成的跨学科团队，成员持有哈佛、普林斯顿、达特茅斯、RISD、UVA等名校的高级学位。我们不只是了解名校录取——我们就在这些学校工作。</p>
+        <div class="team">
+            <div class="team-card">
+                <div class="team-avatar">SL</div>
+                <div class="team-name">Seth Looper</div>
+                <div class="team-role">创始人 · 首席顾问</div>
+                <div class="team-bio">达特茅斯学院 · 建筑 · 设计思维</div>
+                <div class="team-bio">Seth 是一位跨学科教育者和设计师，在建筑、科技和人才发展的交叉领域工作。他在达特茅斯学院职业设计中心主持 Career Design Lab，将职业探索转化为一种设计实践。</div>
+                <div class="team-bio">自2012年起，他带领团队帮助460余名学生成功进入美国顶尖研究生项目。他开发的叙事设计方法融合设计思维、反思性实践和体验式学习，为每位申请者打造独特的申请策略。</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">PK</div>
+                <div class="team-name">Peter Krause, Ph.D.</div>
+                <div class="team-role">资深顾问</div>
+                <div class="team-bio">普林斯顿 GradFUTURES · Fordham Ph.D. · NYU · 达特茅斯</div>
+                <div class="team-bio">Peter 在教学、学术指导和项目管理领域有丰富经验，专注于帮助研究生在学术研究、职业发展和未来规划等各个阶段做出清晰的决策。他拥有 Fordham 大学博士学位和 NYU 硕士学位。</div>
+                <div class="team-bio">从 Fordham 到达特茅斯再到普林斯顿的 GradFUTURES，Peter 的核心工作始终如一：帮助学生认清学术就业市场，建立有效人脉，并找到研究生训练的多元应用路径。目前他在普林斯顿管理六个体验式奖学金项目。</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">SA</div>
+                <div class="team-name">Shahab Albahar, Ph.D.</div>
+                <div class="team-role">资深顾问</div>
+                <div class="team-bio">Harvard MLA · RISD BArch/BFA · UVA Ph.D.</div>
+                <div class="team-bio">Shahab 的研究覆盖城市政策、环境设计、生态修复和社会倡导。他拥有弗吉尼亚大学城市与区域规划博士学位、哈佛大学景观建筑硕士学位，以及RISD建筑与纯艺术双学位。</div>
+                <div class="team-bio">在进入学术研究之前，他曾在科威特大学教授建筑设计与理论，并联合创立了 Parallel Studio 建筑事务所。他将设计视为改变系统的工具，而不仅仅是建造建筑。</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">BG</div>
+                <div class="team-name">Brandon Green, Ph.D.</div>
+                <div class="team-role">资深顾问</div>
+                <div class="team-bio">达特茅斯职业教练 · McNair学者导师</div>
+                <div class="team-bio">Brandon 在高等教育领域有近八年经验，身兼学者、讲师和导师多重身份。作为达特茅斯的职业教练，他帮助学生探索职业方向，发现自身优势，并设计有意义的专业体验。</div>
+                <div class="team-bio">他曾担任 McNair Scholars 项目导师，专注于为第一代大学生和少数族裔学生提供研究生申请、学术写作和个人陈述方面的指导。他的信念很简单：职业发展是一门需要反思、叙事和实验勇气的通识教育。</div>
+            </div>
+        </div>
+        <div class="divider-left"></div>
+        <p style="font-style: italic; font-size: 0.85rem;">我们的团队成员在哈佛、普林斯顿、达特茅斯、RISD、UVA等名校持有高级学位并担任在职职位。我们不只是了解名校录取流程——我们参与塑造你正在申请的那些项目。</p>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <div class="band scroll-reveal">
+        <div class="band-inner" id="testimonials">
+            <div class="section-tag">学生心声</div>
+            <h2 style="font-family:var(--font-display); color:#fff;">他们的故事</h2>
+            <p>从应届毕业生到职业转型者，我们的学生一致评价这段经历——不仅仅改变了他们的申请，更改变了他们对自己的认识。</p>
+            <div class="testimonials" style="margin-top: 32px;">
+                <div class="testimonial" style="border-color: var(--color-gold);">
+                    <div class="testimonial-text" style="color: rgba(255,255,255,0.7);">"Seth 帮我把散落各处的经历串联成了一个更大的叙事。我被哈佛 GSD 录取几乎是水到渠成的事——在那次重新定位之后。这个过程不只是关于申请，它从根本上改变了我对职业方向的思考方式。"</div>
+                    <div class="testimonial-name" style="color: #fff;">J. Chen，建筑</div>
+                    <div class="testimonial-school">录取：Harvard GSD 硕士</div>
+                </div>
+                <div class="testimonial" style="border-color: var(--color-strengths);">
+                    <div class="testimonial-text" style="color: rgba(255,255,255,0.7);">"我的个人陈述经历了多次蜕变。到提交的时候，我已经不只是在罗列成就——我在讲述一个关于我是谁、我要去哪里的故事。被录取的那一刻，感觉是对我真实自我的认可。"</div>
+                    <div class="testimonial-name" style="color: #fff;">M. Patel，商科</div>
+                    <div class="testimonial-school">录取：Wharton MBA</div>
+                </div>
+                <div class="testimonial" style="border-color: var(--color-skills);">
+                    <div class="testimonial-text" style="color: rgba(255,255,255,0.7);">"我以为我需要的是一个更好的作品集。离开时，我对自己作为设计师的身份和想要贡献什么有了全新的理解。叙事设计的过程给了我一种我不知道自己缺失的清晰感。"</div>
+                    <div class="testimonial-name" style="color: #fff;">S. Kim，设计</div>
+                    <div class="testimonial-school">录取：RISD 硕士</div>
+                </div>
+                <div class="testimonial" style="border-color: var(--color-values);">
+                    <div class="testimonial-text" style="color: rgba(255,255,255,0.7);">"作为一个从金融转行城市规划的人，我曾感到非常迷茫。团队帮我把分析背景编织成了一个有说服力的叙事——关于设计对我为什么重要。我被三所目标学校全部录取了。"</div>
+                    <div class="testimonial-name" style="color: #fff;">R. Torres，职业转型者</div>
+                    <div class="testimonial-school">录取：UPenn, Yale, Cornell</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="divider"></div>
+    <section class="final-cta scroll-reveal" id="contact">
+        <div class="section-tag tag-gold">联系我们</div>
+        <h2>准备好开始了吗？</h2>
+        <p>预约一次免费的30分钟策略咨询。我们会聊聊你的背景、目标项目，以及你的故事如何帮你到达那里。</p>
+        <a href="mailto:seth@lo-be-story.com" class="cta-btn">预约免费咨询</a>
+        <p style="margin-top: 24px; font-size: 0.85rem; color: var(--text-light);">seth@lo-be-story.com</p>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="site-footer">
+        <div>© 2026 Lo/Be Story. All rights reserved. A Lo/Be Studio LLC Company</div>
+        <div class="site-footer-links">
+            <a href="https://www.lo-be-story.com/">lo-be-story.com</a>
+            <a href="mailto:seth@lo-be-story.com">seth@lo-be-story.com</a>
+        </div>
+    </div>
+
+    <script>
+        // Scroll reveal animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.site-nav-links a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const id = link.getAttribute('href').substring(1);
+                const target = document.getElementById(id);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    history.replaceState(null, '', '#' + id);
+                }
+            });
+        });
+
+        // Handle initial hash
+        if (window.location.hash) {
+            const id = window.location.hash.substring(1);
+            const target = document.getElementById(id);
+            if (target) {
+                setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+            }
+        }
+    </script>
+</body>
+</html>
