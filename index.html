@@ -1663,11 +1663,11 @@
         <nav class="site-nav" id="siteNav">
             <div class="site-nav-logo">Lo/Be <span>Story</span></div>
             <div class="site-nav-links">
-                <a href="#sect-about">About</a>
-                <a href="#sect-story">Story</a>
-                <a href="#sect-process">Process</a>
-                <a href="#sect-services">Services</a>
-                <a href="#sect-team">Team</a>
+                <a href="#about">About</a>
+                <a href="#story">Story</a>
+                <a href="#process">Process</a>
+                <a href="#services">Services</a>
+                <a href="#team">Team</a>
                 <a href="mailto:seth@lo-be-story.com">Contact</a>
             </div>
         </nav>
@@ -2845,6 +2845,107 @@
                     wcMouseX = -1000;
                     wcMouseY = -1000;
                 }, 500);
+            });
+        })();
+
+        // ===== HASH-BASED DEEP LINKING =====
+        // Allows direct URLs like lo-be-story.com/#about, /#services, /#team, etc.
+        (function initDeepLinks() {
+            const validSections = {
+                'about': 'sect-about',
+                'story': 'sect-story',
+                'process': 'sect-process',
+                'services': 'sect-services',
+                'team': 'sect-team',
+                'contact': null // special case — opens mailto
+            };
+
+            function handleHash() {
+                const hash = window.location.hash.replace('#', '').toLowerCase();
+                if (!hash || !validSections.hasOwnProperty(hash)) return false;
+
+                if (hash === 'contact') {
+                    skipToSite();
+                    setTimeout(() => {
+                        window.location.href = 'mailto:seth@lo-be-story.com';
+                    }, 300);
+                    return true;
+                }
+
+                // Skip quiz and go to reveal screen
+                skipToSite();
+
+                // Scroll to the target section after screen transition
+                setTimeout(() => {
+                    const targetId = validSections[hash];
+                    const target = document.getElementById(targetId);
+                    const revealScreen = document.getElementById('screen-reveal');
+                    if (target && revealScreen) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 400);
+
+                return true;
+            }
+
+            // Check hash on page load
+            if (window.location.hash) {
+                // Wait for intro typing to not conflict
+                setTimeout(handleHash, 100);
+            }
+
+            // Listen for hash changes
+            window.addEventListener('hashchange', function() {
+                const hash = window.location.hash.replace('#', '').toLowerCase();
+                if (hash && validSections.hasOwnProperty(hash) && hash !== 'contact') {
+                    const targetId = validSections[hash];
+                    const target = document.getElementById(targetId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+
+            // Nav link click handlers — scroll within reveal screen
+            document.querySelectorAll('.site-nav-links a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const hash = this.getAttribute('href').replace('#', '');
+                    if (validSections.hasOwnProperty(hash) && hash !== 'contact') {
+                        e.preventDefault();
+                        history.replaceState(null, '', '#' + hash);
+                        const target = document.getElementById(validSections[hash]);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+
+            // Update hash as user scrolls through sections
+            const revealScreen = document.getElementById('screen-reveal');
+            const sectionIds = ['sect-team', 'sect-services', 'sect-process', 'sect-story', 'sect-about'];
+            let hashUpdateTimeout;
+
+            revealScreen.addEventListener('scroll', function() {
+                clearTimeout(hashUpdateTimeout);
+                hashUpdateTimeout = setTimeout(() => {
+                    // Only update hash if reveal screen is active
+                    if (!revealScreen.classList.contains('active')) return;
+
+                    for (let i = 0; i < sectionIds.length; i++) {
+                        const el = document.getElementById(sectionIds[i]);
+                        if (el) {
+                            const rect = el.getBoundingClientRect();
+                            if (rect.top < revealScreen.clientHeight * 0.4) {
+                                const shortName = sectionIds[i].replace('sect-', '');
+                                if (window.location.hash !== '#' + shortName) {
+                                    history.replaceState(null, '', '#' + shortName);
+                                }
+                                return;
+                            }
+                        }
+                    }
+                }, 150);
             });
         })();
     </script>
