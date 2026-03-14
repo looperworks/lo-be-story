@@ -256,6 +256,36 @@
             animation: none;
         }
 
+        .intro-skip {
+            margin-top: 20px;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            color: var(--text-light);
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 8px 16px;
+            transition: color 0.25s ease, opacity 0.4s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-skip:hover {
+            color: var(--text-dark);
+        }
+
+        .intro-skip::after {
+            content: ' →';
+            transition: transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .intro-skip:hover::after {
+            transform: translateX(3px);
+        }
+
         @keyframes gentlePulse {
             0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232, 200, 72, 0); }
             50% { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(232, 200, 72, 0.08); }
@@ -1495,6 +1525,7 @@
         <h1 class="intro-title"><span id="introTyped"></span><span class="typing-cursor">|</span></h1>
         <p class="intro-sub" id="introSub" style="opacity:0;">6 choices. 60 seconds. 1 word that changes everything.</p>
         <button class="intro-start" id="introBtn" style="opacity:0;" onclick="startGame()">Begin</button>
+        <button class="intro-skip" id="introSkip" style="opacity:0;" onclick="skipToSite()">Skip to Lo/Be Story</button>
     </div>
 
     <!-- ===== SCREENS 2-7: CHOICES ===== -->
@@ -1941,6 +1972,9 @@
                         subEl.style.opacity = '1';
                         setTimeout(() => {
                             btnEl.style.opacity = '1';
+                            setTimeout(() => {
+                                document.getElementById('introSkip').style.opacity = '1';
+                            }, 300);
                         }, 400);
                     }, 300);
                     return;
@@ -2044,6 +2078,28 @@
             choices = [];
             currentRound = 0;
             showScreen('screen-q1');
+        }
+
+        function skipToSite() {
+            // Set a default result so the reveal hero has content
+            const resultWord = 'DESIGNER';
+            const resultDesc = 'Welcome to Lo/Be Story — a narrative design studio helping you author your career with intention.';
+
+            document.getElementById('revealHeroWord').textContent = 'Lo/Be Story';
+            document.getElementById('revealHeroDesc').textContent = resultDesc;
+            const wordSmall = document.getElementById('revealWordSmall');
+            if (wordSmall) wordSmall.textContent = '';
+
+            // Hide the hero result-specific elements, show the site content
+            const heroMethod = document.querySelector('.reveal-hero-method');
+            if (heroMethod) heroMethod.style.display = 'none';
+            const shareBtn = document.getElementById('shareBtn');
+            if (shareBtn) shareBtn.style.display = 'none';
+            const playAgainBtns = document.querySelectorAll('.reveal-cta-outline');
+            playAgainBtns.forEach(b => { if (b.textContent.includes('Play Again')) b.textContent = 'Take the Quiz'; });
+
+            showScreen('screen-reveal');
+            document.getElementById('screen-reveal').scrollTop = 0;
         }
 
         function choose(round, word) {
@@ -2270,6 +2326,7 @@
             document.getElementById('introTyped').innerHTML = "What's your<br><em>one word?</em>";
             document.getElementById('introSub').style.opacity = '1';
             document.getElementById('introBtn').style.opacity = '1';
+            document.getElementById('introSkip').style.opacity = '1';
 
             // Reset scroll-reveal sections for next play
             document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.remove('visible'));
