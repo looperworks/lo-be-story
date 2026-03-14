@@ -140,7 +140,7 @@
         /* ===== SCREENS ===== */
         .screen {
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 36px;
+            top: 52px; left: 0; right: 0; bottom: 36px;
             display: none;
             flex-direction: column;
             align-items: center;
@@ -652,11 +652,13 @@
             justify-content: flex-start;
         }
 
-        /* Sticky nav for website section */
+        /* Fixed nav — always visible */
         .site-nav {
-            position: sticky;
+            position: fixed;
             top: 0;
-            z-index: 80;
+            left: 0;
+            right: 0;
+            z-index: 200;
             background: rgba(249, 247, 244, 0.92);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
@@ -665,8 +667,8 @@
             align-items: center;
             justify-content: space-between;
             padding: 16px 32px;
-            opacity: 0;
-            transition: opacity 0.4s ease;
+            opacity: 1;
+            transition: background 0.4s ease;
         }
 
         .site-nav.visible { opacity: 1; }
@@ -1652,25 +1654,25 @@
     </div>
 
     <!-- ===== SCREEN 10: FULL WEBSITE ===== -->
+    <!-- GLOBAL NAV — always visible -->
+    <nav class="site-nav" id="siteNav">
+        <div class="site-nav-logo">Lo/Be <span>Story</span></div>
+        <div class="site-nav-links">
+            <a href="#about">About</a>
+            <a href="#story">Story</a>
+            <a href="#process">Process</a>
+            <a href="#services">Services</a>
+            <a href="#team">Team</a>
+            <a href="mailto:seth@lo-be-story.com">Contact</a>
+        </div>
+    </nav>
+
     <div class="screen" id="screen-reveal" data-bg="#F9F7F4">
 
         <!-- SCROLL PROGRESS -->
         <div class="scroll-progress" id="scrollProgress">
             <div class="scroll-progress-bar" id="scrollProgressBar"></div>
         </div>
-
-        <!-- STICKY NAV (appears on scroll) -->
-        <nav class="site-nav" id="siteNav">
-            <div class="site-nav-logo">Lo/Be <span>Story</span></div>
-            <div class="site-nav-links">
-                <a href="#about">About</a>
-                <a href="#story">Story</a>
-                <a href="#process">Process</a>
-                <a href="#services">Services</a>
-                <a href="#team">Team</a>
-                <a href="mailto:seth@lo-be-story.com">Contact</a>
-            </div>
-        </nav>
 
         <!-- HERO: Your Word Result -->
         <div class="reveal-hero" id="revealHero">
@@ -2356,25 +2358,32 @@
             if (e.key === 'Escape') closePanel();
         });
 
-        // ===== STICKY NAV & SMOOTH SCROLL =====
+        // ===== NAV & SMOOTH SCROLL =====
         const revealScreen = document.getElementById('screen-reveal');
         const siteNav = document.getElementById('siteNav');
 
-        revealScreen.addEventListener('scroll', () => {
-            if (revealScreen.scrollTop > window.innerHeight * 0.6) {
-                siteNav.classList.add('visible');
-            } else {
-                siteNav.classList.remove('visible');
-            }
-        });
-
-        // Smooth scroll for nav links
+        // Smooth scroll for nav links — works from any screen
         document.querySelectorAll('.site-nav-links a[href^="#"]').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
-                const target = document.getElementById(link.getAttribute('href').slice(1));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const hash = link.getAttribute('href').replace('#', '');
+                const sectionMap = { about: 'sect-about', story: 'sect-story', process: 'sect-process', services: 'sect-services', team: 'sect-team' };
+                const targetId = sectionMap[hash];
+                if (!targetId) return;
+
+                history.replaceState(null, '', '#' + hash);
+
+                // If not on reveal screen, skip to it first
+                const revealActive = document.getElementById('screen-reveal').classList.contains('active');
+                if (!revealActive) {
+                    skipToSite();
+                    setTimeout(() => {
+                        const target = document.getElementById(targetId);
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 400);
+                } else {
+                    const target = document.getElementById(targetId);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
         });
@@ -2804,13 +2813,7 @@
                     }
                 }
 
-                // Nav visibility
-                const nav = document.getElementById('siteNav');
-                if (scrollTop > 100) {
-                    nav.classList.add('visible');
-                } else {
-                    nav.classList.remove('visible');
-                }
+                // Nav is always visible — no toggle needed
             });
         })();
 
