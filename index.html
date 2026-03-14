@@ -1663,7 +1663,7 @@
             <a href="#process">Process</a>
             <a href="#services">Services</a>
             <a href="#team">Team</a>
-            <a href="mailto:seth@lo-be-story.com">Contact</a>
+            <a href="#contact">Contact</a>
         </div>
     </nav>
 
@@ -1851,12 +1851,14 @@
             </div>
         </div>
 
-        <!-- ——— FINAL CTA ——— -->
+        <!-- ——— CONTACT ——— -->
         <div class="reveal-divider"></div>
-        <div class="reveal-final-cta scroll-reveal">
-            <h2>Ready to Discover Your Real Word?</h2>
-            <p>The quiz offered a glimpse. The real work goes deeper. Schedule a consultation and begin designing the narrative that opens doors.</p>
+        <div class="reveal-final-cta scroll-reveal" id="sect-contact">
+            <div class="reveal-section-tag tag-gold">Contact</div>
+            <h2>Ready to Design Your Story?</h2>
+            <p>Schedule a free consultation and begin designing the narrative that opens doors. We'd love to hear from you.</p>
             <a href="mailto:seth@lo-be-story.com" class="reveal-cta">Get a Free Consultation</a>
+            <p style="margin-top: 24px; font-size: 0.85rem; color: var(--text-light);">seth@lo-be-story.com</p>
             <br>
             <button class="reveal-secondary" onclick="resetGame()">Take the quiz again</button>
         </div>
@@ -2367,7 +2369,7 @@
             link.addEventListener('click', (e) => {
                 e.preventDefault();
                 const hash = link.getAttribute('href').replace('#', '');
-                const sectionMap = { about: 'sect-about', story: 'sect-story', process: 'sect-process', services: 'sect-services', team: 'sect-team' };
+                const sectionMap = { about: 'sect-about', story: 'sect-story', process: 'sect-process', services: 'sect-services', team: 'sect-team', contact: 'sect-contact' };
                 const targetId = sectionMap[hash];
                 if (!targetId) return;
 
@@ -2860,20 +2862,12 @@
                 'process': 'sect-process',
                 'services': 'sect-services',
                 'team': 'sect-team',
-                'contact': null // special case — opens mailto
+                'contact': 'sect-contact'
             };
 
             function handleHash() {
                 const hash = window.location.hash.replace('#', '').toLowerCase();
                 if (!hash || !validSections.hasOwnProperty(hash)) return false;
-
-                if (hash === 'contact') {
-                    skipToSite();
-                    setTimeout(() => {
-                        window.location.href = 'mailto:seth@lo-be-story.com';
-                    }, 300);
-                    return true;
-                }
 
                 // Skip quiz and go to reveal screen
                 skipToSite();
@@ -2926,7 +2920,7 @@
 
             // Update hash as user scrolls through sections
             const revealScreen = document.getElementById('screen-reveal');
-            const sectionIds = ['sect-team', 'sect-services', 'sect-process', 'sect-story', 'sect-about'];
+            const sectionIds = ['sect-contact', 'sect-team', 'sect-services', 'sect-process', 'sect-story', 'sect-about'];
             let hashUpdateTimeout;
 
             revealScreen.addEventListener('scroll', function() {
