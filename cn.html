@@ -626,23 +626,18 @@
         }
 
         .team-avatar {
-            width: 64px;
-            height: 64px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             margin: 0 0 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-display);
-            font-size: 1.2rem;
-            font-weight: 900;
-            color: #fff;
+            overflow: hidden;
         }
 
-        .team-card:nth-child(1) .team-avatar { background: var(--color-values); }
-        .team-card:nth-child(2) .team-avatar { background: var(--color-strengths); }
-        .team-card:nth-child(3) .team-avatar { background: var(--color-skills); }
-        .team-card:nth-child(4) .team-avatar { background: var(--color-values); }
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
         .team-name {
             font-family: var(--font-display);
@@ -1062,7 +1057,7 @@
         <p>学者、设计师和教育者——他们的职业生涯都在做同一件事：帮助人们想清楚自己要说什么，以及怎么说好。</p>
         <div class="team">
             <div class="team-card">
-                <div class="team-avatar">SL</div>
+                <div class="team-avatar"><img src="team-seth.jpg" alt="Seth Looper" loading="lazy"></div>
                 <div class="team-name">Seth Looper</div>
                 <div class="team-role">创始人</div>
                 <div class="team-bio">Seth 是一位教育者和设计师，他的工作处于建筑、科技和人的成长的交汇处。他从建筑工作室起步，在那里他认识到：最好的设计来自于真正关注人们实际需要什么。</div>
@@ -1070,7 +1065,7 @@
                 <div class="team-bio">他开设了思维导图职业探索、基于价值观的职业设计、路径模拟等工作坊，并开发支撑这些工作坊的数字工具。他的目标很简单：让学生从被动规划职业转变为主动构建职业。</div>
             </div>
             <div class="team-card">
-                <div class="team-avatar">PK</div>
+                <div class="team-avatar"><img src="team-krause.jpg" alt="Peter Krause" loading="lazy"></div>
                 <div class="team-name">Peter Krause, Ph.D.</div>
                 <div class="team-role">资深顾问</div>
                 <div class="team-bio">Peter 的职业生涯一直在教学、指导和管理研究生项目——从学术研究到职业发展，再到帮他们想清楚毕业后要做什么，他陪伴学生走过每一个阶段。他拥有 Fordham 大学博士学位、NYU 硕士学位和 Goucher College 学士学位。</div>
@@ -1078,7 +1073,7 @@
                 <div class="team-bio">在普林斯顿之前，他在达特茅斯职业发展中心指导学生，在 Fordham 主持写作中心，并教授写作课。他有一个朴素的信念：大多数人会回复一封来自好奇学生的陌生邮件。</div>
             </div>
             <div class="team-card">
-                <div class="team-avatar">SA</div>
+                <div class="team-avatar"><img src="team-shahab.jpg" alt="Shahab Albahar" loading="lazy"></div>
                 <div class="team-name">Shahab Albahar, Ph.D.</div>
                 <div class="team-role">资深顾问</div>
                 <div class="team-bio">Shahab 的研究覆盖城市政策、环境设计、生态修复和社会倡导。他拥有弗吉尼亚大学城市/城镇、社区与区域规划博士学位、哈佛大学景观建筑硕士学位，以及 RISD 的建筑学士/纯艺术学士双学位。</div>
@@ -1086,7 +1081,7 @@
                 <div class="team-bio">在攻读博士之前，Shahab 在科威特大学教授建筑设计与理论，联合创立了 Parallel Studio——一个在科威特和沙特阿拉伯开展项目的建筑事务所，并组织 3D 建模和视觉表达工作坊。在他看来，设计是改变系统的工具，而不仅仅是建造建筑。</div>
             </div>
             <div class="team-card">
-                <div class="team-avatar">BG</div>
+                <div class="team-avatar"><img src="team-brandon.jpg" alt="Brandon Green" loading="lazy"></div>
                 <div class="team-name">Brandon Green, Ph.D.</div>
                 <div class="team-role">资深顾问</div>
                 <div class="team-bio">Brandon 在高等教育领域有近八年经验，身兼学者、讲师和导师。作为达特茅斯的职业教练，他帮助学生探索外面有什么机会，弄清自己擅长什么，并开始积累对自己真正有意义的专业经历。</div>

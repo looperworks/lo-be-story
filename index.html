@@ -1110,23 +1110,18 @@
         }
 
         .reveal-team-avatar {
-            width: 64px;
-            height: 64px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
             margin: 0 0 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-display);
-            font-size: 1.2rem;
-            font-weight: 900;
-            color: #fff;
+            overflow: hidden;
         }
 
-        .reveal-team-card:nth-child(1) .reveal-team-avatar { background: var(--color-values); }
-        .reveal-team-card:nth-child(2) .reveal-team-avatar { background: var(--color-strengths); }
-        .reveal-team-card:nth-child(3) .reveal-team-avatar { background: var(--color-skills); }
-        .reveal-team-card:nth-child(4) .reveal-team-avatar { background: var(--color-values); }
+        .reveal-team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
         .reveal-team-name {
             font-family: var(--font-display);
@@ -1876,7 +1871,7 @@
             <p>Scholars, designers, and educators who've spent their careers helping people figure out what they want to say — and how to say it.</p>
             <div class="reveal-team">
                 <div class="reveal-team-card">
-                    <div class="reveal-team-avatar">SL</div>
+                    <div class="reveal-team-avatar"><img src="team-seth.jpg" alt="Seth Looper" loading="lazy"></div>
                     <div class="reveal-team-name">Seth Looper</div>
                     <div class="reveal-team-role">Founder</div>
                     <div class="reveal-team-bio">Seth is an educator and designer whose work sits at the intersection of architecture, technology, and how people grow. He started in architecture studios, where he learned that the best designs come from paying attention to what people actually need.</div>
@@ -1884,7 +1879,7 @@
                     <div class="reveal-team-bio">He runs workshops like Mind Mapping for Career Exploration, Value-Based Career Design, and Pathway Simulations, and builds the digital tools that make them work. His goal is simple: get students to stop passively planning their careers and start actively building them.</div>
                 </div>
                 <div class="reveal-team-card">
-                    <div class="reveal-team-avatar">PK</div>
+                    <div class="reveal-team-avatar"><img src="team-krause.jpg" alt="Peter Krause" loading="lazy"></div>
                     <div class="reveal-team-name">Peter Krause, Ph.D.</div>
                     <div class="reveal-team-role">Senior Consultant</div>
                     <div class="reveal-team-bio">Peter has spent his career teaching, advising, and managing programs for graduate students — helping them at every stage from research to professional development to figuring out what comes after. He holds a Ph.D. from Fordham, an M.A. from NYU, and a B.A. from Goucher College.</div>
@@ -1892,7 +1887,7 @@
                     <div class="reveal-team-bio">Before Princeton, he advised students at Dartmouth's Center for Professional Development, directed writing centers at Fordham, and taught composition. He operates on a simple belief: most people will say yes to a cold email from a curious student.</div>
                 </div>
                 <div class="reveal-team-card">
-                    <div class="reveal-team-avatar">SA</div>
+                    <div class="reveal-team-avatar"><img src="team-shahab.jpg" alt="Shahab Albahar" loading="lazy"></div>
                     <div class="reveal-team-name">Shahab Albahar, Ph.D.</div>
                     <div class="reveal-team-role">Senior Consultant</div>
                     <div class="reveal-team-bio">Shahab's work covers urban policy, environmental design, ecological restoration, and social advocacy. He holds a Ph.D. in City/Urban, Community and Regional Planning from the University of Virginia, an M.L.A. from Harvard, and dual B.Arch/B.F.A. degrees from RISD.</div>
@@ -1900,7 +1895,7 @@
                     <div class="reveal-team-bio">Before his doctorate, Shahab taught architectural design and theory at Kuwait University, co-founded Parallel Studio — a practice with projects across Kuwait and Saudi Arabia — and ran workshops in 3D modeling and visual representation. He sees design as a tool for changing systems, not just buildings.</div>
                 </div>
                 <div class="reveal-team-card">
-                    <div class="reveal-team-avatar">BG</div>
+                    <div class="reveal-team-avatar"><img src="team-brandon.jpg" alt="Brandon Green" loading="lazy"></div>
                     <div class="reveal-team-name">Brandon Green, Ph.D.</div>
                     <div class="reveal-team-role">Senior Consultant</div>
                     <div class="reveal-team-bio">Brandon has spent nearly eight years in higher education as a scholar, instructor, and mentor. As a Career Coach at Dartmouth, he helps students explore what's out there, figure out what they're good at, and start building professional experiences that actually mean something to them.</div>
