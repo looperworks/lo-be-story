@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lo/Be Story — 研究生申请咨询服务</title>
-    <meta name="description" content="Lo/Be Story 研究生申请咨询服务。创始人亲自指导，帮助学生进入香港及英国顶尖院校。">
+    <title>Lo/Be Story — Graduate Admissions Consulting | 研究生申请咨询</title>
+    <meta name="description" content="Lo/Be Story: Narrative-driven graduate admissions consulting for Hong Kong & UK programs. Founded by Seth Looper. 叙事设计驱动的研究生申请咨询，创始人亲自指导。">
+    <meta name="theme-color" content="#0B1120">
+    <meta property="og:title" content="Lo/Be Story — Graduate Admissions Consulting | 研究生申请咨询">
+    <meta property="og:description" content="Narrative by Design framework for Hong Kong & UK grad school applications. 500+ students admitted.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.lo-be-story.com/cn/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
@@ -24,7 +29,7 @@
             --accent-coral: #E8585A;
             --text-primary: #F1F1F1;
             --text-secondary: #9CA3AF;
-            --text-muted: #6B7280;
+            --text-muted: #8B95A5;
             --border-subtle: rgba(255,255,255,0.06);
             --border-gold: rgba(212, 168, 83, 0.3);
         }
@@ -102,15 +107,44 @@
 
         .section-label {
             display: inline-block;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             font-weight: 500;
-            letter-spacing: 2.5px;
+            letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--accent-gold);
             border: 1px solid var(--border-gold);
             padding: 0.35rem 1rem;
             border-radius: 2px;
             margin-bottom: 1.5rem;
+        }
+        .section-label-sub {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0;
+            text-transform: none;
+            margin-top: 0.2rem;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 1rem;
+            z-index: 200;
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+        .skip-link:focus { top: 1rem; }
+
+        /* Focus styles */
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 3px;
         }
 
         .section h2 {
@@ -119,6 +153,16 @@
             line-height: 1.3;
             margin-bottom: 1.2rem;
             color: var(--text-primary);
+        }
+        .section h2 .en-sub {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+            letter-spacing: 0.3px;
         }
 
         .section-desc {
@@ -759,6 +803,41 @@
             flex-shrink: 0;
         }
 
+        /* ========== ORIGIN BADGE ========== */
+        .origin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            letter-spacing: 0.3px;
+        }
+        .origin-badge .dot {
+            width: 6px; height: 6px;
+            background: var(--accent-teal);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* ========== SOCIAL PROOF ========== */
+        .proof-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .proof-tag {
+            font-size: 0.72rem;
+            padding: 0.3rem 0.8rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            letter-spacing: 0.2px;
+        }
+
         /* ========== RESPONSIVE ========== */
         @media (max-width: 900px) {
             .section { padding: 4rem 1.5rem; }
@@ -797,60 +876,74 @@
     </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to content</a>
 
 <!-- NAV -->
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" aria-label="Main navigation">
     <a href="#" class="nav-logo">Lo/Be <span>Story</span></a>
-    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="菜单">
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">
         <span></span><span></span><span></span>
     </button>
     <div class="nav-links">
-        <a href="#about">关于</a>
-        <a href="#why-different">优势</a>
-        <a href="#landscape">趋势</a>
-        <a href="#methodology">框架</a>
-        <a href="#services">服务</a>
-        <a href="#packages">套餐</a>
-        <a href="#team">团队</a>
-        <a href="#contact">联系</a>
+        <a href="#about">About 关于</a>
+        <a href="#why-different">Why Us 优势</a>
+        <a href="#landscape">Trends 趋势</a>
+        <a href="#methodology">Framework 框架</a>
+        <a href="#services">Services 服务</a>
+        <a href="#packages">Packages 套餐</a>
+        <a href="#team">Team 团队</a>
+        <a href="#contact">Contact 联系</a>
         <a href="https://www.lo-be-story.com/" class="nav-lang">EN</a>
     </div>
 </nav>
 
+<main id="main-content">
+
 <!-- HERO -->
 <section class="hero section visible">
-    <div class="hero-badge">研究生申请咨询 · 香港 & 英国</div>
-    <h1>用 <em>叙事设计</em><br>讲述你的申请故事</h1>
-    <p class="hero-sub">Lo/Be Story 由创始人 Seth Looper 亲自带领，通过叙事设计框架帮助学生进入香港及英国顶尖研究生院校。</p>
+    <div class="hero-badge">Graduate Admissions Consulting · HK & UK</div>
+    <h1>用 <em>Narrative Design</em><br>讲述你的申请故事</h1>
+    <p class="hero-sub">Lo/Be Story 由美国创始人 Seth Looper 亲自带领，通过 Narrative by Design 框架帮助学生进入香港及英国顶尖研究生院校。</p>
     <div class="hero-stats">
         <div class="hero-stat">
             <span class="hero-stat-num">500+</span>
-            <span class="hero-stat-label">成功录取学生</span>
+            <span class="hero-stat-label">Students Admitted<br>成功录取学生</span>
         </div>
         <div class="hero-stat">
             <span class="hero-stat-num">40+</span>
-            <span class="hero-stat-label">亚洲高校工作坊</span>
+            <span class="hero-stat-label">Asia Workshops<br>亚洲高校工作坊</span>
         </div>
         <div class="hero-stat">
-            <span class="hero-stat-num">2012</span>
-            <span class="hero-stat-label">创立年份</span>
+            <span class="hero-stat-num">Since 2012</span>
+            <span class="hero-stat-label">Est. in New Hampshire, USA<br>美国新罕布什尔州创立</span>
         </div>
         <div class="hero-stat">
             <span class="hero-stat-num">1:1</span>
-            <span class="hero-stat-label">创始人亲自指导</span>
+            <span class="hero-stat-label">Founder-Led Sessions<br>创始人亲自指导</span>
         </div>
     </div>
-    <a href="#contact" class="hero-cta">预约初次咨询</a>
+    <a href="#contact" class="hero-cta">Book a Consultation 预约咨询</a>
+    <div class="proof-strip" aria-label="Accepted schools">
+        <span class="proof-tag">HKU</span>
+        <span class="proof-tag">PolyU</span>
+        <span class="proof-tag">CUHK</span>
+        <span class="proof-tag">CityU</span>
+        <span class="proof-tag">UCL</span>
+        <span class="proof-tag">AA</span>
+        <span class="proof-tag">RCA</span>
+        <span class="proof-tag">Bartlett</span>
+        <span class="proof-tag">Glasgow</span>
+    </div>
 </section>
 
 <!-- ABOUT -->
 <div class="divider"></div>
 <section class="section" id="about">
-    <span class="section-label">关于我们</span>
-    <h2>我们的故事</h2>
+    <span class="section-label">ABOUT US <span class="section-label-sub">关于我们</span></span>
+    <h2>我们的故事 <span class="en-sub">Our Story</span></h2>
     <div class="about-grid">
         <div class="about-text">
-            <p>Lo/Be Story 由 <strong>Seth Looper</strong> 于2012年创立。作为叙事设计领域的专家，Seth 在普林斯顿大学和罗德岖设计学院的学术背景使他深刻理解顶尖院校对申请者的期望。</p>
+            <p>Lo/Be Story 由 <strong>Seth Looper</strong> 于2012年创立。作为叙事设计领域的专家，Seth 在普林斯顿大学和罗德岛设计学院的学术背景使他深刻理解顶尖院校对申请者的期望。</p>
             <p>我们专注于帮助学生申请<strong>香港及英国</strong>的顶尖研究生项目，涵盖交互媒体、用户体验设计、建筑、艺术、城市规划及商科等多元专业方向。</p>
             <p>不同于传统留学机构，我们相信每位学生都有独特的故事。我们的工作是帮助你发现、塑造并完美呈现属于你的叙事。</p>
         </div>
@@ -864,8 +957,8 @@
 <!-- WHY DIFFERENT -->
 <div class="divider"></div>
 <section class="section" id="why-different">
-    <span class="section-label">为什么选择我们</span>
-    <h2>我们与其他留学机构的不同</h2>
+    <span class="section-label">WHY LO/BE <span class="section-label-sub">为什么选择我们</span></span>
+    <h2>我们与其他留学机构的不同 <span class="en-sub">What Sets Us Apart</span></h2>
     <p class="section-desc">很多留学机构承诺很多，但实际服务往往由初级顾问完成。我们不一样。</p>
     <div class="diff-cards">
         <div class="diff-card">
@@ -876,7 +969,7 @@
         <div class="diff-card">
             <div class="diff-card-icon">🎓</div>
             <h3>导师式辅导，而非代写代做</h3>
-            <p>许多留学机构会代写文书、代做申请，但这并不能真正帮助学生成长。我们的角色是导师和指导者——就像研究生院的敉授一样。我们不会代写文书、不会代做作品、不会代填申请。您孩子的原创作品始终属于他们自己。这确保了成果的真实性，也让学生在录取后真正具备成功的能力。</p>
+            <p>许多留学机构会代写文书、代做申请，但这并不能真正帮助学生成长。我们的角色是导师和指导者——就像研究生院的教授一样。我们不会代写文书、不会代做作品、不会代填申请。您孩子的原创作品始终属于他们自己。这确保了成果的真实性，也让学生在录取后真正具备成功的能力。</p>
         </div>
     </div>
 </section>
@@ -891,8 +984,8 @@
 <!-- WHY NOW / LANDSCAPE -->
 <div class="divider"></div>
 <section class="section" id="landscape">
-    <span class="section-label">为什么是现在</span>
-    <h2>留学规则已经改变</h2>
+    <span class="section-label">WHY NOW <span class="section-label-sub">为什么是现在</span></span>
+    <h2>留学规则已经改变 <span class="en-sub">The Rules Have Changed</span></h2>
     <p class="section-desc">大多数家庭还在用2019年的方法准备申请。但游戏规则在2025-2026年已经彻底改变。</p>
 
     <div class="old-playbook">
@@ -927,8 +1020,8 @@
 <!-- 15% ADVANTAGE -->
 <div class="divider"></div>
 <section class="section">
-    <span class="section-label">15%优势</span>
-    <h2>一个改变一切的数字</h2>
+    <span class="section-label">THE 15% ADVANTAGE <span class="section-label-sub">15%优势</span></span>
+    <h2>一个改变一切的数字 <span class="en-sub">The Number That Changes Everything</span></h2>
     <p class="section-desc">哈佛商业评论研究发现：在5000人中，只有15%的人真正拥有自我认知。GRE考330分，但依然不知道为什么要读研——这才是大多数申请者的真实状态。</p>
     <div class="diff-cards" style="margin-top:2.5rem;">
         <div class="diff-card">
@@ -947,8 +1040,8 @@
 <!-- SERVICES -->
 <div class="divider"></div>
 <section class="section" id="services">
-    <span class="section-label">完整服务范围</span>
-    <h2>我�e能为你做什么</h2>
+    <span class="section-label">SERVICES <span class="section-label-sub">完整服务范围</span></span>
+    <h2>我�l能为您做什么 <span class="en-sub">What We Do</span></h2>
     <p class="section-desc">每个套餐均包含所有服务，无隐藏费用。</p>
     <div class="services-grid">
         <div class="service-item">
@@ -963,7 +1056,7 @@
         </div>
         <div class="service-item">
             <div class="service-icon">📄</div>
-            <h4>簡历 (CV/Resume)</h4>
+            <h4>简历 (CV/Resume)</h4>
             <p>制作符合设计类研究生项目标准的专业简历。</p>
         </div>
         <div class="service-item">
@@ -1002,8 +1095,8 @@
 <!-- PROCESS -->
 <div class="divider"></div>
 <section class="section" id="process">
-    <span class="section-label">我们的流程</span>
-    <h2>叙事设计的四个阶段</h2>
+    <span class="section-label">OUR PROCESS <span class="section-label-sub">我们的流程</span></span>
+    <h2>叙事设计的四个阶段 <span class="en-sub">Four Phases of Narrative Design</span></h2>
     <p class="section-desc">结构化、个性化的申请路径，从发现自我到提交申请。</p>
     <div class="process-steps">
         <div class="process-step">
@@ -1024,7 +1117,7 @@
         <div class="process-step">
             <div class="step-num">4</div>
             <div class="step-title">提交</div>
-            <div class="step-desc">全面审核每仾申请，确保完美无误后正式提交。</div>
+            <div class="step-desc">全面审核每份申请，确保完美无误后正式提交。</div>
         </div>
     </div>
 </section>
@@ -1032,8 +1125,8 @@
 <!-- NARRATIVE BY DESIGN -->
 <div class="divider"></div>
 <section class="section" id="methodology">
-    <span class="section-label">Narrative by Design 框架</span>
-    <h2>我们独创的叙事设计方法</h2>
+    <span class="section-label">NARRATIVE BY DESIGN <span class="section-label-sub">叙事设计框架</span></span>
+    <h2>我们独创的叙事设计方法 <span class="en-sub">Our Proprietary Framework</span></h2>
     <p class="section-desc">经达特茅斯学院验证，在清华、同济、浙大、哈工大等40+高校工作坊中不断打磨的五阶段框架。25分钟内帮你找到自己的核心叙事。</p>
 
     <div class="nbd-phases">
@@ -1045,7 +1138,7 @@
         <div class="nbd-phase">
             <div class="nbd-phase-num">2</div>
             <h4>锚定根基</h4>
-            <p>从价值观、优势、技能三组卡牌中各选5张，建立你的"基础积木"。</p>
+            <p>从价值观、优势、技能三组卢牌中各选5张，建立你的"基础积木"。</p>
         </div>
         <div class="nbd-phase">
             <div class="nbd-phase-num">3</div>
@@ -1055,7 +1148,7 @@
         <div class="nbd-phase">
             <div class="nbd-phase-num">4</div>
             <h4>规划方向</h4>
-            <p>回答四个引导问题：什么工作让你兴奉？你想解决什么问题？5年后在哪里？</p>
+            <p>回答四个引导问题：什么工作让你兴奋？你想解决什么问题？5年后在哪里？</p>
         </div>
         <div class="nbd-phase">
             <div class="nbd-phase-num">5</div>
@@ -1072,8 +1165,8 @@
 <!-- METHODOLOGY -->
 <div class="divider"></div>
 <section class="section">
-    <span class="section-label">教学方法</span>
-    <h2>实践性、结构化、个性化</h2>
+    <span class="section-label">HOW WE WORK <span class="section-label-sub">教学方法</span></span>
+    <h2>实践性、结构化、个性化 <span class="en-sub">Hands-On, Structured, Personalized</span></h2>
     <p class="section-desc">最好的成果来自与经验丰富的导师直接合作。</p>
     <div class="method-grid">
         <div class="method-item">
@@ -1086,7 +1179,7 @@
         </div>
         <div class="method-item">
             <h4>软件培训与编辑支持</h4>
-            <p>彄您开始制作作品集时，我们的专业技术助理将提供实践指导。专业编辑团队将帮助精炼您的文书和作品集描述。</p>
+            <p>彃您开始制作作品集时，我们的专业技术助理将提供实跕指导。专业编辑团队将帮助精炼您的文书和作品集描述。</p>
         </div>
     </div>
 </section>
@@ -1094,8 +1187,8 @@
 <!-- PACKAGES -->
 <div class="divider"></div>
 <section class="section" id="packages">
-    <span class="section-label">费用与服务套餐</span>
-    <h2>选择适合你的套餐</h2>
+    <span class="section-label">PRICING <span class="section-label-sub">费用与服务套餐</span></span>
+    <h2>选择适合您的套餐 <span class="en-sub">Choose Your Package</span></h2>
     <p class="section-desc">每个套餐均包含以上所有服务，无隐藏费用。请根据目标和预算选择最适合的套餐。</p>
     <div class="packages">
         <div class="package-group">
@@ -1108,7 +1201,7 @@
             <div class="package-card">
                 <span class="package-tag tag-uk">香港 + 英国</span>
                 <div class="package-price">$10,000 <span>USD</span></div>
-                <p class="package-desc">包含以上所有服务。适用于香港和英国院校。最多8个项目。</p>
+                <p class="package-desc">包含以上所有服务。适用于香港和苵国院校。最多8个项目。</p>
             </div>
         </div>
         <div class="package-group">
@@ -1130,14 +1223,14 @@
 <!-- TEAM -->
 <div class="divider"></div>
 <section class="section" id="team">
-    <span class="section-label">顾问团队</span>
-    <h2>Lo/Be Story 团队</h2>
+    <span class="section-label">OUR TEAM <span class="section-label-sub">顾问团队</span></span>
+    <h2>Lo/Be Story 团队 <span class="en-sub">Meet the Team</span></h2>
     <div class="team-grid">
         <div class="team-card">
             <div class="team-avatar">S</div>
             <div class="team-name">Seth Looper</div>
             <div class="team-role">创始人 · 首席顾问 · 达特茅斯学院职业设计实验室</div>
-            <div class="team-bio">RISD · Harvard GSD · Kent State 客座教授。清华、同济、浙大、哈工大、重庆大学特邠讲师。500+学生，40+亚洲工作坊，6僨中国纪录片。Narrative by Design 框架创始人。</div>
+            <div class="team-bio">RISD · Harvard GSD · Kent State 客座教授。清华、同济、浙大、哈工大、重庆大学特邀讲师。500+学生，40+亚洲工作坊，6部中国纪录片。Narrative by Design 框架创始人。</div>
         </div>
         <div class="team-card">
             <div class="team-avatar">编</div>
@@ -1157,18 +1250,21 @@
 <!-- CTA / CONTACT -->
 <div class="divider"></div>
 <section class="cta-section section" id="contact">
-    <span class="section-label">联系我们</span>
-    <h2>准备好书写你的申请故事了吗？</h2>
+    <span class="section-label">CONTACT <span class="section-label-sub">联系我们</span></span>
+    <h2>准备好书写您的申请故事了吗？ <span class="en-sub">Ready to Start Your Story?</span></h2>
     <p>我们强烈建议您尽早开始。合作时间越长，申请就越强。提前报名可享受套餐费用折扣。</p>
-    <a href="mailto:seth@lobestory.com" class="cta-btn">预约初次咨询</a>
+    <a href="mailto:seth@lobestory.com" class="cta-btn">Book a Consultation 预约咨询</a>
     <div class="cta-contact">
         <p>seth@lobestory.com · lo-be-story.com · 603-443-7183</p>
+        <p style="margin-top:0.8rem;">WeChat 微信: <strong style="color:var(--accent-gold);">LoBeStory</strong> · 支持中英文沟通</p>
     </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer class="footer">
-    <span>&copy; 2026 Lo/Be Studio LLC. 保密文件。</span>
+    <span>&copy; 2026 Lo/Be Studio LLC. All rights reserved. 版权所有。</span>
     <div class="footer-links">
         <a href="https://www.lo-be-story.com/">English Site</a>
         <a href="mailto:seth@lobestory.com">联系我们</a>
