@@ -1,915 +1,3027 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lo/Be Story — 研究生申请咨询服务</title>
-    <meta name="description" content="Lo/Be Story 研究生申请咨询服务。创始人亲自指导，帮助学生进入香港及英国顶尖院校。">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <title>Lo/Be Story — Narrative Design & Graduate Admissions Consulting</title>
+    <meta name="description" content="Lo/Be Story is a narrative design studio and graduate admissions consulting firm. 460+ students admitted to Harvard, MIT, Columbia, Yale & more. 95% acceptance rate since 2012.">
+    <link rel="canonical" href="https://www.lo-be-story.com/">
+    <link rel="alternate" hreflang="en" href="https://www.lo-be-story.com/">
+    <link rel="alternate" hreflang="zh" href="https://www.lo-be-story.com/cn.html">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Lo/Be Story — Narrative Design & Graduate Admissions Consulting">
+    <meta property="og:description" content="460+ students admitted to Harvard, MIT, Columbia, Yale & 20+ top universities. 95% acceptance rate. We help students craft compelling narratives for graduate school applications.">
+    <meta property="og:url" content="https://www.lo-be-story.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lo/Be Story">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="zh_CN">
+    <meta property="og:image" content="https://www.lo-be-story.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Lo/Be Story — Narrative Design & Graduate Admissions Consulting">
+    <meta name="twitter:description" content="460+ students admitted to top universities. 95% acceptance rate. Narrative design for graduate admissions.">
+    <meta name="twitter:image" content="https://www.lo-be-story.com/og-image.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GL9LLLLCQ6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-GL9LLLLCQ6');
+    </script>
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "Lo/Be Story",
+        "url": "https://www.lo-be-story.com",
+        "description": "Narrative design studio and graduate admissions consulting firm helping students craft compelling stories for top university applications.",
+        "email": "seth@lo-be-story.com",
+        "foundingDate": "2012",
+        "founder": {
+            "@type": "Person",
+            "name": "Seth Looper"
+        },
+        "areaServed": "Worldwide",
+        "serviceType": ["Graduate Admissions Consulting", "Narrative Design", "Career Design"],
+        "sameAs": [
+            "https://www.lo-be-story.com"
+        ]
+    }
+    </script>
     <style>
-        /* ========== RESET & BASE ========== */
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-Book.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-BookItalic.woff2') format('woff2');
+            font-weight: 400;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-MediumItalic.woff2') format('woff2');
+            font-weight: 500;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-BoldItalic.woff2') format('woff2');
+            font-weight: 700;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-Black.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'CircularStd';
+            src: url('CircularStd-BlackItalic.woff2') format('woff2');
+            font-weight: 900;
+            font-style: italic;
+        }
+
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --bg-primary: #0B1120;
-            --bg-secondary: #111827;
-            --bg-card: #1A2332;
-            --bg-card-hover: #1F2B3D;
-            --accent-gold: #D4A853;
-            --accent-gold-light: #E8C97A;
-            --accent-gold-dim: rgba(212, 168, 83, 0.15);
-            --accent-teal: #4ECDC4;
-            --accent-coral: #E8585A;
-            --text-primary: #F1F1F1;
-            --text-secondary: #9CA3AF;
-            --text-muted: #6B7280;
-            --border-subtle: rgba(255,255,255,0.06);
-            --border-gold: rgba(212, 168, 83, 0.3);
+            /* Neutrals */
+            --bg-start: #F2F0ED;
+            --bg-reveal: #1A1A1A;
+            --text-dark: #1A1A1A;
+            --text-light: #6B6560;
+            --text-outline: rgba(26, 26, 26, 0.15);
+
+            /* Crystal One-inspired dimension colors */
+            --color-values: #E8585A;       /* Coral — Values */
+            --color-strengths: #8B6AAE;    /* Purple — Strengths */
+            --color-skills: #3BBFB2;       /* Teal — Skills */
+            --color-gold: #E8C848;         /* Gold — Result */
+
+            /* Soft tinted backgrounds per dimension */
+            --bg-values: #FBF0F0;
+            --bg-values-deep: #F5DFDF;
+            --bg-strengths: #F4F0F8;
+            --bg-strengths-deep: #E8E0F0;
+            --bg-skills: #EDF8F7;
+            --bg-skills-deep: #DAF0ED;
+            --bg-compress: #1A1A1A;
+            --bg-final: #F9F7F4;
+
+            /* Fonts */
+            --font-display: 'CircularStd', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'CircularStd', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'CircularStd', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
-        html { scroll-behavior: smooth; font-size: 16px; }
-
+        html { font-size: 16px; }
         body {
-            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.8;
+            font-family: var(--font-body);
+            background: var(--bg-start);
+            color: var(--text-dark);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
         }
 
-        /* ========== NAVIGATION ========== */
-        .nav {
+        /* ===== MARQUEE TICKER ===== */
+        .marquee {
             position: fixed;
-            top: 0; left: 0; right: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 36px;
+            background: var(--text-dark);
+            overflow: hidden;
             z-index: 100;
-            padding: 1.25rem 2.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-inner {
+            display: flex;
+            white-space: nowrap;
+            animation: marqueeScroll 20s linear infinite;
+        }
+
+        .marquee-item {
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            padding: 0 48px;
+        }
+
+        .marquee-item:nth-child(3n+1) { color: var(--color-values); opacity: 0.7; }
+        .marquee-item:nth-child(3n+2) { color: var(--color-strengths); opacity: 0.7; }
+        .marquee-item:nth-child(3n) { color: var(--color-skills); opacity: 0.7; }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== SCREENS ===== */
+        .screen {
+            position: absolute;
+            top: 52px; left: 0; right: 0; bottom: 36px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.6s ease;
+            cursor: default;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* ===== INTRO SCREEN ===== */
+        .intro-tag {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .intro-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 32px;
+        }
+
+        .intro-title em {
+            font-weight: 500;
+            font-style: italic;
+            background: linear-gradient(90deg, var(--color-values), var(--color-strengths), var(--color-skills));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Typing cursor */
+        .typing-cursor {
+            font-weight: 300;
+            color: var(--color-gold);
+            animation: cursorBlink 0.7s step-end infinite;
+            margin-left: 2px;
+        }
+
+        .typing-cursor.hidden { display: none; }
+
+        @keyframes cursorBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Floating background words on intro */
+        .intro-bg-words {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .intro-bg-word {
+            position: absolute;
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            opacity: 0.03;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        /* Ensure intro content sits above bg words */
+        .intro-tag, .intro-title, .intro-sub, .intro-start {
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-sub {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            letter-spacing: 0.02em;
+            transition: opacity 0.6s ease;
+        }
+
+        .intro-start {
+            margin-top: 48px;
+            background: var(--color-gold);
+            color: var(--text-dark);
+            border: none;
+            padding: 16px 44px;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            animation: gentlePulse 2.5s ease-in-out infinite;
+        }
+
+        .intro-start:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+            animation: none;
+        }
+
+        .intro-skip {
+            margin-top: 20px;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            color: var(--text-light);
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 8px 16px;
+            transition: color 0.25s ease, opacity 0.4s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-skip:hover {
+            color: var(--text-dark);
+        }
+
+        .intro-skip::after {
+            content: ' →';
+            transition: transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .intro-skip:hover::after {
+            transform: translateX(3px);
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232, 200, 72, 0); }
+            50% { transform: scale(1.03); box-shadow: 0 0 0 12px rgba(232, 200, 72, 0.08); }
+        }
+
+        /* ===== CHOICE SCREENS ===== */
+        .choice-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .choice {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            position: relative;
+        }
+
+        .choice:hover { transform: scale(1.02); }
+        .choice:active { transform: scale(0.97); }
+
+        .screen[data-dim="values"] .choice:hover { background-color: rgba(232, 88, 90, 0.06); }
+        .screen[data-dim="strengths"] .choice:hover { background-color: rgba(139, 106, 174, 0.06); }
+        .screen[data-dim="skills"] .choice:hover { background-color: rgba(59, 191, 178, 0.06); }
+
+        .choice-word {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 7vw, 7rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        .choice-word.filled {
+            color: var(--text-dark);
+        }
+
+        .choice-word.outlined {
+            color: transparent;
+            -webkit-text-stroke: 2px var(--text-outline);
+        }
+
+        /* Dimension-colored hover states */
+        .screen[data-dim="values"] .choice:hover .choice-word.outlined {
+            -webkit-text-stroke-color: var(--color-values);
+        }
+        .screen[data-dim="values"] .choice:hover .choice-word.filled {
+            color: var(--color-values);
+        }
+        .screen[data-dim="strengths"] .choice:hover .choice-word.outlined {
+            -webkit-text-stroke-color: var(--color-strengths);
+        }
+        .screen[data-dim="strengths"] .choice:hover .choice-word.filled {
+            color: var(--color-strengths);
+        }
+        .screen[data-dim="skills"] .choice:hover .choice-word.outlined {
+            -webkit-text-stroke-color: var(--color-skills);
+        }
+        .screen[data-dim="skills"] .choice:hover .choice-word.filled {
+            color: var(--color-skills);
+        }
+
+        .choice-divider {
+            width: 1px;
+            height: 40%;
+            background: var(--text-outline);
+            position: absolute;
+            left: 50%;
+            top: 30%;
+            transition: background 0.3s ease;
+        }
+
+        .screen[data-dim="values"] .choice-divider { background: rgba(232, 88, 90, 0.2); }
+        .screen[data-dim="strengths"] .choice-divider { background: rgba(139, 106, 174, 0.2); }
+        .screen[data-dim="skills"] .choice-divider { background: rgba(59, 191, 178, 0.2); }
+
+        /* Round indicator + progress counter */
+        .round-indicator {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .round-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-outline);
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .round-dot.filled { background: var(--text-dark); }
+        .round-dot.color-values { background: var(--color-values); }
+        .round-dot.color-strengths { background: var(--color-strengths); }
+        .round-dot.color-skills { background: var(--color-skills); }
+        .round-dot.current { transform: scale(1.5); }
+
+        .round-counter {
+            position: absolute;
+            top: 40px;
+            right: 32px;
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.3s, color 0.3s ease;
+        }
+
+        .screen.active .round-counter { opacity: 0.6; }
+
+        /* Quiz progress bar */
+        .quiz-progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            border-radius: 0 2px 2px 0;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+        }
+
+        /* Dimension label */
+        .dimension-label {
+            position: absolute;
+            top: 64px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.3s;
+        }
+
+        .screen[data-dim="values"] .dimension-label { color: var(--color-values); }
+        .screen[data-dim="strengths"] .dimension-label { color: var(--color-strengths); }
+        .screen[data-dim="skills"] .dimension-label { color: var(--color-skills); }
+
+        .screen.active .dimension-label { opacity: 1; }
+
+        /* ===== COMPRESSION SCREEN ===== */
+        .compression-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-word {
+            position: absolute;
+            font-family: var(--font-display);
+            font-weight: 900;
+            text-transform: uppercase;
+            transition: all 1.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0.85;
+        }
+
+        .floating-word.dim-values { color: var(--color-values); }
+        .floating-word.dim-strengths { color: var(--color-strengths); }
+        .floating-word.dim-skills { color: var(--color-skills); }
+
+        .floating-word.compressed {
+            left: 50% !important;
+            top: 50% !important;
+            transform: translate(-50%, -50%) scale(0) !important;
+            opacity: 0 !important;
+        }
+
+        .result-word {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+        }
+
+        .result-word.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .result-description {
+            position: absolute;
+            bottom: 22%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            max-width: 520px;
+            opacity: 0;
+            transition: opacity 0.6s ease 0.3s;
+        }
+
+        .result-description.visible { opacity: 1; }
+
+        .result-description p {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .result-description .method-note {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--color-gold);
+            opacity: 0.7;
+        }
+
+        /* Dimension breakdown on compression */
+        .dimension-breakdown {
+            position: absolute;
+            bottom: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 24px;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .dimension-breakdown.visible { opacity: 1; }
+
+        .dim-chip {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid;
+            opacity: 0;
+            transform: translateY(8px);
+            animation: chipIn 0.4s ease forwards;
+        }
+
+        .dim-chip:nth-child(1) { animation-delay: 0s; }
+        .dim-chip:nth-child(2) { animation-delay: 0.15s; }
+        .dim-chip:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes chipIn {
+            to { opacity: 0.85; transform: translateY(0); }
+        }
+
+        /* Cinematic auto-advance transition */
+        #screen-compress.cinematic-out {
+            animation: cinematicZoomFade 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes cinematicZoomFade {
+            0% { opacity: 1; transform: scale(1); }
+            60% { opacity: 0.6; transform: scale(1.08); }
+            100% { opacity: 0; transform: scale(1.15); }
+        }
+
+        /* ===== SCROLL PROGRESS INDICATOR ===== */
+        .scroll-progress {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            z-index: 90;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 0 2px 2px 0;
+            transition: width 0.1s linear, background-color 0.4s ease;
+            background: var(--color-gold);
+        }
+
+        /* Section highlight pulse */
+        .reveal-section.section-pulse {
+            animation: sectionHighlight 1.2s ease;
+        }
+
+        @keyframes sectionHighlight {
+            0% { box-shadow: inset 4px 0 0 0 transparent; }
+            30% { box-shadow: inset 4px 0 0 0 currentColor; }
+            100% { box-shadow: inset 4px 0 0 0 transparent; }
+        }
+
+        /* Share button styles */
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--text-light);
+            padding: 10px 24px;
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid var(--text-outline);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 16px;
+        }
+
+        .share-btn:hover { border-color: var(--text-dark); color: var(--text-dark); }
+
+        .share-btn.copied {
+            border-color: var(--color-skills);
+            color: var(--color-skills);
+        }
+
+        /* Word cloud hover tooltip */
+        .wc-tooltip {
+            position: absolute;
+            background: rgba(26, 26, 26, 0.92);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            padding: 8px 14px;
+            border-radius: 6px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: 10;
+            max-width: 220px;
+            white-space: normal;
+            line-height: 1.4;
+            transform: translateX(-50%);
+        }
+
+        .wc-tooltip.visible { opacity: 1; }
+
+        /* ===== REVEAL / FULL WEBSITE ===== */
+        #screen-reveal {
+            overflow-y: auto;
+            align-items: stretch;
+            justify-content: flex-start;
+        }
+
+        /* Fixed nav — always visible */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: rgba(249, 247, 244, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(11, 17, 32, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-subtle);
-            transition: all 0.3s ease;
+            padding: 16px 32px;
+            opacity: 1;
+            transition: background 0.4s ease;
         }
-        .nav.scrolled { padding: 0.75rem 2.5rem; }
-        .nav-logo {
-            font-size: 1.15rem;
+
+        .site-nav.visible { opacity: 1; }
+
+        .site-nav-logo {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
             font-weight: 700;
-            color: var(--text-primary);
-            text-decoration: none;
-            letter-spacing: 0.5px;
+            color: var(--text-dark);
+            opacity: 0.6;
         }
-        .nav-logo span { color: var(--accent-gold); }
-        .nav-links { display: flex; gap: 2rem; align-items: center; }
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 400;
-            letter-spacing: 0.3px;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover { color: var(--accent-gold); }
-        .nav-lang {
-            color: var(--accent-gold) !important;
-            border: 1px solid var(--border-gold);
-            padding: 0.3rem 0.9rem;
-            border-radius: 4px;
-            font-size: 0.8rem !important;
-            font-weight: 500 !important;
-        }
-        .nav-lang:hover { background: var(--accent-gold-dim); }
 
-        /* Mobile nav */
-        .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
-        .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text-primary); margin: 5px 0; transition: 0.3s; }
+        .site-nav-logo span { font-weight: 400; font-style: italic; opacity: 0.6; }
 
-        /* ========== SECTIONS ========== */
-        .section {
-            padding: 6rem 2.5rem;
-            max-width: 1100px;
-            margin: 0 auto;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
+        .site-nav-links {
+            display: flex;
+            gap: 28px;
         }
-        .section.visible { opacity: 1; transform: translateY(0); }
-        .section-wide { max-width: 100%; padding-left: 0; padding-right: 0; }
 
-        .section-label {
-            display: inline-block;
+        .site-nav-links a {
+            font-family: var(--font-body);
             font-size: 0.7rem;
             font-weight: 500;
-            letter-spacing: 2.5px;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: var(--accent-gold);
-            border: 1px solid var(--border-gold);
-            padding: 0.35rem 1rem;
-            border-radius: 2px;
-            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.2s ease;
         }
 
-        .section h2 {
-            font-size: clamp(1.8rem, 4vw, 2.6rem);
-            font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 1.2rem;
-            color: var(--text-primary);
-        }
+        .site-nav-links a:hover { color: var(--text-dark); }
 
-        .section-desc {
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            line-height: 1.9;
-            max-width: 680px;
-        }
-
-        .divider {
-            width: 60px;
-            height: 1px;
-            background: var(--accent-gold);
-            margin: 4rem auto;
-            opacity: 0.4;
-        }
-
-        /* ========== HERO ========== */
-        .hero {
+        /* Hero */
+        .reveal-hero {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
             text-align: center;
-            padding: 8rem 2.5rem 6rem;
+            padding: 80px 24px 60px;
             position: relative;
-            overflow: hidden;
         }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -40%; left: -20%;
-            width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(212,168,83,0.06) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -30%; right: -15%;
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, rgba(78,205,196,0.04) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .hero-badge {
-            display: inline-block;
-            font-size: 0.7rem;
-            letter-spacing: 3px;
-            color: var(--accent-gold);
-            border: 1px solid var(--border-gold);
-            padding: 0.4rem 1.2rem;
-            border-radius: 2px;
-            margin-bottom: 2.5rem;
-            text-transform: uppercase;
-            font-weight: 500;
-        }
-        .hero h1 {
-            font-size: clamp(2.4rem, 6vw, 4rem);
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.5px;
-        }
-        .hero h1 em {
-            font-style: italic;
-            font-family: 'Playfair Display', serif;
-            color: var(--accent-gold);
-            font-weight: 400;
-        }
-        .hero-sub {
+
+        .reveal-word-small {
+            font-family: var(--font-display);
             font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 560px;
-            line-height: 1.9;
-            margin-bottom: 3rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #C9A020;
+            margin-bottom: 24px;
         }
-        .hero-stats {
-            display: flex;
-            gap: 3.5rem;
-            margin-top: 1rem;
-        }
-        .hero-stat { text-align: center; }
-        .hero-stat-num {
-            font-size: 2.2rem;
+
+        .reveal-hero-word {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 10vw, 8rem);
             font-weight: 900;
-            color: var(--accent-gold);
-            display: block;
-            line-height: 1.2;
+            letter-spacing: -0.03em;
+            color: var(--text-dark);
+            margin-bottom: 28px;
+            line-height: 1;
         }
-        .hero-stat-label {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            letter-spacing: 0.5px;
+
+        .reveal-hero-desc {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.85;
+            max-width: 520px;
+            margin-bottom: 40px;
         }
-        .hero-cta {
+
+        .reveal-hero-method {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 0.85rem;
+            color: #C9A020;
+            opacity: 0.8;
+            margin-bottom: 48px;
+        }
+
+        .reveal-cta {
             display: inline-block;
-            margin-top: 3rem;
-            padding: 0.9rem 2.5rem;
-            background: var(--accent-gold);
-            color: var(--bg-primary);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-            border-radius: 4px;
-            transition: all 0.3s;
-        }
-        .hero-cta:hover {
-            background: var(--accent-gold-light);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(212,168,83,0.25);
-        }
-
-        /* ========== ABOUT ========== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            margin-top: 2.5rem;
-            align-items: start;
-        }
-        .about-text p {
-            color: var(--text-secondary);
-            margin-bottom: 1.2rem;
-            line-height: 1.9;
-        }
-        .about-text strong { color: var(--text-primary); font-weight: 600; }
-        .about-highlight {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-left: 3px solid var(--accent-gold);
-            padding: 2rem 2.5rem;
-            border-radius: 0 8px 8px 0;
-        }
-        .about-highlight h3 {
-            font-size: 1rem;
-            color: var(--accent-gold);
-            margin-bottom: 0.8rem;
+            background: var(--color-gold);
+            color: var(--text-dark);
+            padding: 16px 40px;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
             font-weight: 600;
-        }
-        .about-highlight p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            line-height: 1.8;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            cursor: pointer;
+            border: none;
         }
 
-        /* ========== WHY DIFFERENT ========== */
-        .diff-cards {
+        .reveal-cta:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        .reveal-cta-outline {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-dark);
+            padding: 14px 36px;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 1.5px solid var(--text-outline);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            margin-left: 12px;
+        }
+
+        .reveal-cta-outline:hover { border-color: var(--text-dark); }
+
+        .reveal-secondary {
+            display: inline-block;
+            margin-top: 16px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.2s ease;
+        }
+
+        .reveal-secondary:hover { color: var(--text-dark); }
+
+        .reveal-scroll-hint {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-outline);
+            animation: subtleBounce 2s ease infinite;
+        }
+
+        @keyframes subtleBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(6px); }
+        }
+
+        /* Sections */
+        .reveal-section {
+            padding: 80px 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .reveal-section.wide { max-width: 1060px; }
+
+        .reveal-section-tag {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .reveal-section-tag.tag-values { color: var(--color-values); }
+        .reveal-section-tag.tag-strengths { color: var(--color-strengths); }
+        .reveal-section-tag.tag-skills { color: var(--color-skills); }
+        .reveal-section-tag.tag-gold { color: var(--color-gold); }
+
+        .reveal-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .reveal-section h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
+            margin-top: 28px;
+            color: var(--text-dark);
+        }
+
+        .reveal-section p {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.85;
+            margin-bottom: 16px;
+            max-width: 640px;
+        }
+
+        .reveal-section .two-col {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 2.5rem;
+            gap: 48px;
+            margin-top: 32px;
         }
-        .diff-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            padding: 2.5rem;
-            border-radius: 10px;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
+
+        .reveal-section .two-col p { max-width: none; }
+
+        .reveal-divider {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-values), var(--color-strengths), var(--color-skills));
+            opacity: 0.3;
+            border-radius: 1px;
+            max-width: 900px;
+            margin: 0 auto;
         }
-        .diff-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
-            opacity: 0;
-            transition: opacity 0.4s;
+
+        .reveal-divider-left {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-values), var(--color-strengths), var(--color-skills));
+            opacity: 0.3;
+            border-radius: 1px;
+            margin: 32px 0;
         }
-        .diff-card:hover { background: var(--bg-card-hover); border-color: var(--border-gold); }
-        .diff-card:hover::before { opacity: 1; }
-        .diff-card-icon {
-            width: 48px; height: 48px;
-            background: var(--accent-gold-dim);
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 1.5rem;
-            font-size: 1.3rem;
+
+        /* Full-width band */
+        .reveal-band {
+            background: var(--text-dark);
+            color: #fff;
+            padding: 80px 24px;
         }
-        .diff-card h3 {
-            font-size: 1.15rem;
+
+        .reveal-band-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .reveal-band .reveal-section-tag { color: var(--color-gold); }
+        .reveal-band h2 { color: #fff; margin-bottom: 24px; }
+        .reveal-band p { color: rgba(255,255,255,0.6); max-width: 640px; line-height: 1.85; margin-bottom: 20px; font-size: 0.92rem; }
+        .reveal-band h3 { margin-top: 8px; margin-bottom: 24px; }
+
+        /* Stats */
+        .reveal-stats {
+            display: flex;
+            gap: 48px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .reveal-stat-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--text-dark);
+        }
+
+        .reveal-band .reveal-stat-num { color: #fff; }
+
+        .reveal-stat-label {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .reveal-band .reveal-stat-label { color: rgba(255,255,255,0.4); }
+
+        /* Process steps */
+        .reveal-steps {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        .reveal-step {
+            padding: 28px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: transform 0.2s ease;
+        }
+
+        .reveal-step:hover { transform: translateY(-2px); }
+
+        .reveal-step-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 12px;
+            opacity: 0.4;
+        }
+
+        .reveal-step:nth-child(1) .reveal-step-num { color: var(--color-values); }
+        .reveal-step:nth-child(2) .reveal-step-num { color: var(--color-strengths); }
+        .reveal-step:nth-child(3) .reveal-step-num { color: var(--color-skills); }
+        .reveal-step:nth-child(4) .reveal-step-num { color: var(--color-gold); }
+
+        .reveal-step-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
             font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+            color: var(--text-dark);
         }
-        .diff-card p {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
+
+        .reveal-step-desc {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
             line-height: 1.85;
         }
 
-        /* ========== SERVICES ========== */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-top: 2.5rem;
-        }
-        .service-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            padding: 2rem;
-            border-radius: 8px;
-            transition: all 0.3s;
-        }
-        .service-item:hover { border-color: var(--border-gold); transform: translateY(-3px); }
-        .service-icon {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        .service-item h4 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 0.6rem;
-            color: var(--text-primary);
-        }
-        .service-item p {
+        .reveal-step-detail {
+            font-family: var(--font-body);
             font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.7;
+            color: var(--text-light);
+            line-height: 1.85;
+            margin-top: 8px;
+            opacity: 0.7;
+            font-style: italic;
         }
 
-        /* ========== PROCESS ========== */
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-            position: relative;
-        }
-        .process-steps::before {
-            content: '';
-            position: absolute;
-            top: 32px;
-            left: 10%;
-            right: 10%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-gold), transparent);
-            opacity: 0.3;
-        }
-        .process-step { text-align: center; position: relative; }
-        .step-num {
-            width: 64px; height: 64px;
-            background: var(--bg-card);
-            border: 2px solid var(--accent-gold);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 1.3rem;
-            font-weight: 900;
-            color: var(--accent-gold);
-            position: relative;
-            z-index: 2;
-        }
-        .step-title {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 0.6rem;
-            color: var(--text-primary);
-        }
-        .step-desc {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-        }
-
-        /* ========== PACKAGES ========== */
-        .packages {
+        /* Services grid */
+        .reveal-services {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 3rem;
+            gap: 24px;
+            margin-top: 32px;
         }
-        .package-group h3 {
+
+        .reveal-service {
+            padding: 24px;
+            border-left: 2px solid;
+        }
+
+        .reveal-service:nth-child(1) { border-color: var(--color-values); }
+        .reveal-service:nth-child(2) { border-color: var(--color-strengths); }
+        .reveal-service:nth-child(3) { border-color: var(--color-skills); }
+        .reveal-service:nth-child(4) { border-color: var(--color-gold); }
+
+        .reveal-service-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .reveal-service-desc {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.85;
+        }
+
+        /* Team grid */
+        .reveal-team {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 36px;
+            margin-top: 32px;
+            margin-left: -24px;
+            margin-right: -24px;
+        }
+
+        .reveal-team-card {
+            text-align: left;
+            padding: 24px 12px;
+        }
+
+        .reveal-team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 0 16px;
+            overflow: hidden;
+        }
+
+        .reveal-team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reveal-team-name {
+            font-family: var(--font-display);
             font-size: 1.1rem;
             font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.8rem;
-            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 4px;
+            color: var(--text-dark);
         }
-        .package-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s;
-        }
-        .package-card:hover { border-color: var(--border-gold); }
-        .package-card.featured {
-            border-color: var(--accent-gold);
-            box-shadow: 0 0 40px rgba(212,168,83,0.08);
-        }
-        .package-name {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            letter-spacing: 1px;
+
+        .reveal-team-role {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            color: var(--text-light);
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            font-weight: 500;
+            margin-bottom: 14px;
         }
-        .package-price {
-            font-size: 2.2rem;
-            font-weight: 900;
-            color: var(--accent-gold);
-            margin: 0.3rem 0 0.8rem;
-        }
-        .package-price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
-        .package-desc {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-bottom: 1rem;
-        }
-        .package-tag {
-            display: inline-block;
-            font-size: 0.7rem;
-            padding: 0.25rem 0.8rem;
-            border-radius: 3px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-        }
-        .tag-hk { background: rgba(78,205,196,0.12); color: var(--accent-teal); }
-        .tag-uk { background: rgba(139,106,174,0.15); color: #A78BCC; }
-        .tag-guarantee { background: rgba(212,168,83,0.15); color: var(--accent-gold); }
 
-        /* ========== METHODOLOGY ========== */
-        .method-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 2.5rem;
+        .reveal-team-bio {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.85;
+            margin-bottom: 12px;
         }
-        .method-item {
-            padding: 2rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
+
+        /* Final CTA */
+        .reveal-final-cta {
+            text-align: center;
+            padding: 80px 24px 100px;
+            max-width: 640px;
+            margin: 0 auto;
+            width: 100%;
         }
-        .method-item h4 {
-            font-size: 1rem;
+
+        .reveal-final-cta h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
             font-weight: 700;
-            color: var(--accent-gold);
-            margin-bottom: 0.8rem;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            color: var(--text-dark);
         }
-        .method-item p {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
+
+        .reveal-final-cta p {
+            font-family: var(--font-body);
+            font-size: 0.92rem;
+            color: var(--text-light);
             line-height: 1.8;
+            margin-bottom: 36px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        /* ========== TEAM ========== */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 2rem;
-            margin-top: 2.5rem;
-        }
-        .team-card {
-            text-align: center;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            padding: 2.5rem 1.5rem;
-            border-radius: 10px;
-            transition: all 0.3s;
-        }
-        .team-card:hover { border-color: var(--border-gold); transform: translateY(-4px); }
-        .team-avatar {
-            width: 80px; height: 80px;
-            border-radius: 50%;
-            background: var(--accent-gold-dim);
-            border: 2px solid var(--border-gold);
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 1.2rem;
-            font-size: 1.8rem;
-            color: var(--accent-gold);
-            font-weight: 700;
-        }
-        .team-name {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 0.3rem;
-        }
-        .team-role {
-            font-size: 0.8rem;
-            color: var(--accent-gold);
-            margin-bottom: 0.8rem;
-            font-weight: 500;
-        }
-        .team-bio {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-        }
-
-        /* ========== CTA / CONTACT ========== */
-        .cta-section {
-            text-align: center;
-            padding: 6rem 2.5rem;
-            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-        }
-        .cta-section h2 {
-            font-size: clamp(1.8rem, 4vw, 2.4rem);
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-        .cta-section p {
-            color: var(--text-secondary);
-            max-width: 500px;
-            margin: 0 auto 2rem;
-            font-size: 1rem;
-        }
-        .cta-btn {
-            display: inline-block;
-            padding: 1rem 3rem;
-            background: var(--accent-gold);
-            color: var(--bg-primary);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.95rem;
-            border-radius: 4px;
-            transition: all 0.3s;
-            letter-spacing: 0.3px;
-        }
-        .cta-btn:hover {
-            background: var(--accent-gold-light);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(212,168,83,0.3);
-        }
-        .cta-contact {
-            margin-top: 2rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-        .cta-contact a { color: var(--accent-gold); text-decoration: none; }
-
-        /* ========== FOOTER ========== */
-        .footer {
-            padding: 2.5rem;
-            border-top: 1px solid var(--border-subtle);
+        /* Site footer */
+        .site-footer {
+            background: var(--text-dark);
+            color: rgba(255,255,255,0.4);
+            padding: 40px 32px;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1100px;
-            margin: 0 auto;
-            font-size: 0.78rem;
-            color: var(--text-muted);
+            letter-spacing: 0.04em;
         }
-        .footer a { color: var(--text-secondary); text-decoration: none; }
-        .footer a:hover { color: var(--accent-gold); }
-        .footer-links { display: flex; gap: 1.5rem; }
 
-        /* ========== RESPONSIVE ========== */
-        @media (max-width: 900px) {
-            .section { padding: 4rem 1.5rem; }
-            .about-grid, .diff-cards, .packages { grid-template-columns: 1fr; }
-            .services-grid, .method-grid { grid-template-columns: 1fr 1fr; }
-            .process-steps { grid-template-columns: 1fr 1fr; }
-            .process-steps::before { display: none; }
-            .hero-stats { gap: 2rem; }
+        .site-footer a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.2s ease;
         }
-        @media (max-width: 640px) {
-            .nav-links { display: none; }
-            .nav-links.open {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 100%; left: 0; right: 0;
-                background: var(--bg-primary);
-                border-bottom: 1px solid var(--border-subtle);
-                padding: 1.5rem;
-                gap: 1rem;
+
+        .site-footer a:hover { color: #fff; }
+
+        .site-footer-links { display: flex; gap: 24px; }
+
+        @media (max-width: 768px) {
+            .reveal-steps { grid-template-columns: 1fr; }
+            .reveal-services { grid-template-columns: 1fr; }
+            .reveal-team { grid-template-columns: 1fr; }
+            .reveal-stats { gap: 24px; }
+            .reveal-section .two-col { grid-template-columns: 1fr; gap: 24px; }
+            .reveal-band-inner .two-col,
+            [style*="grid-template-columns:1fr 1fr 1fr"],
+            [style*="grid-template-columns: 1fr 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
             }
-            .nav-toggle { display: block; }
-            .services-grid, .method-grid { grid-template-columns: 1fr; }
-            .process-steps { grid-template-columns: 1fr; }
-            .hero-stats { flex-direction: column; gap: 1.5rem; }
-            .hero h1 { font-size: 2rem; }
-            .footer { flex-direction: column; gap: 1rem; text-align: center; }
+            .site-nav-links { gap: 16px; }
+            .site-nav-links a { font-size: 0.6rem; }
+            .site-footer { flex-direction: column; gap: 16px; text-align: center; }
+        }
+
+        /* ===== HIDDEN INFO BOXES ===== */
+        .info-triggers {
+            position: fixed;
+            bottom: 48px;
+            right: 20px;
+            display: flex;
+            gap: 6px;
+            z-index: 90;
+        }
+
+        .info-trigger {
+            font-family: var(--font-body);
+            font-size: 0.55rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-outline);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px 8px;
+            transition: color 0.3s ease;
+        }
+
+        .info-trigger:hover {
+            color: var(--text-light);
+        }
+
+        .info-trigger::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: currentColor;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        /* Info Panel Overlay */
+        .info-panel {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 400px;
+            max-width: 90vw;
+            height: calc(100vh - 36px);
+            background: rgba(250, 248, 245, 0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(0,0,0,0.06);
+            z-index: 95;
+            padding: 60px 36px 40px;
+            overflow-y: auto;
+            transition: right 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .info-panel.open {
+            right: 0;
+        }
+
+        .info-panel-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s ease;
+        }
+
+        .info-panel-close:hover { color: var(--text-dark); }
+
+        .info-panel-tag {
+            font-family: var(--font-body);
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .info-panel h2 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .info-panel p {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .info-panel .divider {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-values), var(--color-strengths), var(--color-skills));
+            margin: 28px 0;
+            opacity: 0.3;
+            border-radius: 1px;
+        }
+
+        .info-panel h3 {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .info-panel .step {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .info-panel .step-num {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-outline);
+            line-height: 1;
+            min-width: 28px;
+        }
+
+        .info-panel .step:nth-child(1) .step-num { color: var(--color-values); opacity: 0.5; }
+        .info-panel .step:nth-child(2) .step-num { color: var(--color-strengths); opacity: 0.5; }
+        .info-panel .step:nth-child(3) .step-num { color: var(--color-skills); opacity: 0.5; }
+        .info-panel .step:nth-child(4) .step-num { color: var(--color-gold); opacity: 0.5; }
+        .info-panel .step:nth-child(5) .step-num { color: var(--color-values); opacity: 0.5; }
+
+        .info-panel .step-text {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .info-panel .step-text strong {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .info-panel .contact-line {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            margin-top: 8px;
+        }
+
+        .info-panel .contact-line a {
+            color: var(--text-dark);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: var(--color-gold);
+        }
+
+        /* Panel overlay backdrop */
+        .panel-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.08);
+            z-index: 94;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .panel-backdrop.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* ===== LOGO ===== */
+        .logo {
+            position: fixed;
+            top: 28px;
+            left: 28px;
+            z-index: 90;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-dark);
+            opacity: 0.25;
+            transition: opacity 0.3s ease;
+            cursor: default;
+        }
+
+        .logo:hover { opacity: 0.6; }
+        .logo span { font-weight: 400; font-style: italic; opacity: 0.6; }
+
+        /* ===== TRANSITIONS ===== */
+        .screen {
+            animation: none;
+        }
+
+        .screen.slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .screen.slide-in-left {
+            animation: slideInLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-60px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-delay {
+            animation: fadeIn 0.6s ease forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        /* Scroll-triggered fade-up for reveal page sections */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .choice-container { flex-direction: column; }
+            .choice-divider {
+                width: 40%;
+                height: 1px;
+                left: 30%;
+                top: 50%;
+            }
+            .choice-word {
+                font-size: clamp(2.5rem, 12vw, 4.5rem);
+            }
+            .info-panel {
+                width: 100vw;
+                max-width: 100vw;
+                right: -100vw;
+            }
+            .info-triggers {
+                right: 12px;
+                bottom: 44px;
+            }
         }
     </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav class="nav" id="nav">
-    <a href="#" class="nav-logo">Lo/Be <span>Story</span></a>
-    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="菜单">
-        <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links">
-        <a href="#about">关于</a>
-        <a href="#why-different">优势</a>
-        <a href="#services">服务</a>
-        <a href="#process">流程</a>
-        <a href="#packages">套餐</a>
-        <a href="#team">团队</a>
-        <a href="#contact">联系</a>
-        <a href="https://www.lo-be-story.com/" class="nav-lang">EN</a>
-    </div>
-</nav>
+    <!-- LOGO -->
+    <div class="logo">Lo/Be <span>Story</span></div>
 
-<!-- HERO -->
-<section class="hero section visible">
-    <div class="hero-badge">研究生申请咨询 · 香港 & 英国</div>
-    <h1>用 <em>叙事设计</em><br>讲述你的申请故事</h1>
-    <p class="hero-sub">Lo/Be Story 由创始人 Seth Looper 亲自带领，通过叙事设计框架帮助学生进入香港及英国顶尖研究生院校。</p>
-    <div class="hero-stats">
-        <div class="hero-stat">
-            <span class="hero-stat-num">460+</span>
-            <span class="hero-stat-label">成功录取学生</span>
-        </div>
-        <div class="hero-stat">
-            <span class="hero-stat-num">2012</span>
-            <span class="hero-stat-label">创立年份</span>
-        </div>
-        <div class="hero-stat">
-            <span class="hero-stat-num">1:1</span>
-            <span class="hero-stat-label">创始人亲自指导</span>
+    <!-- HIDDEN INFO TRIGGERS -->
+    <div class="info-triggers">
+        <button class="info-trigger" onclick="openPanel('about')">About</button>
+        <button class="info-trigger" onclick="openPanel('process')">Process</button>
+        <button class="info-trigger" onclick="openPanel('story')">Story</button>
+    </div>
+
+    <!-- PANEL BACKDROP -->
+    <div class="panel-backdrop" id="panelBackdrop" onclick="closePanel()"></div>
+
+    <!-- ABOUT PANEL -->
+    <div class="info-panel" id="panel-about">
+        <button class="info-panel-close" onclick="closePanel()">&times;</button>
+        <div class="info-panel-tag">About</div>
+        <h2>We help people find the words that matter</h2>
+        <p>Lo/Be Story is a narrative design studio. We work with universities, organizations, and individuals who need a better way to tell their professional stories.</p>
+        <p>Our methodology — Narrative by Design — was built with the Dartmouth College Center for Career Design. It takes everything you could say about yourself and compresses it into something focused and true.</p>
+        <div class="divider"></div>
+        <p>We believe the best stories aren't long. They're clear. And clarity starts with knowing which word — one word — sits at the center of what you do.</p>
+        <div class="divider"></div>
+        <div class="contact-line">
+            <a href="mailto:seth@lo-be-story.com">seth@lo-be-story.com</a>
         </div>
     </div>
-    <a href="#contact" class="hero-cta">预约初次咨询</a>
-</section>
 
-<!-- ABOUT -->
-<div class="divider"></div>
-<section class="section" id="about">
-    <span class="section-label">关于我们</span>
-    <h2>我们的故事</h2>
-    <div class="about-grid">
-        <div class="about-text">
-            <p>Lo/Be Story 由 <strong>Seth Looper</strong> 于2012年创立。作为叙事设计领域的专家，Seth 在普林斯顿大学和罗德岛设计学院的学术背景使他深刻理解顶尖院校对申请者的期望。</p>
-            <p>我们专注于帮助学生申请<strong>香港及英国</strong>的顶尖研究生项目，涵盖交互媒体、用户体验设计、建筑、艺术、城市规划及商科等多元专业方向。</p>
-            <p>不同于传统留学机构，我们相信每位学生都有独特的故事。我们的工作是帮助你发现、塑造并完美呈现属于你的叙事。</p>
-        </div>
-        <div class="about-highlight">
-            <h3>我们的理念</h3>
-            <p>申请不只是填表和写文书——它是一次自我发现和战略表达的过程。通过叙事设计，我们帮助学生将个人经历、学术热情和职业愿景编织成一个有说服力的完整故事。</p>
-        </div>
-    </div>
-</section>
-
-<!-- WHY DIFFERENT -->
-<div class="divider"></div>
-<section class="section" id="why-different">
-    <span class="section-label">为什么选择我们</span>
-    <h2>我们与其他留学机构的不同</h2>
-    <p class="section-desc">很多留学机构承诺很多，但实际服务往往由初级顾问完成。我们不一样。</p>
-    <div class="diff-cards">
-        <div class="diff-card">
-            <div class="diff-card-icon">👤</div>
-            <h3>创始人亲自指导，而非初级顾问</h3>
-            <p>您的孩子将每周与 Lo/Be Story 创始人 Seth Looper 进行一对一会议。从第一天到最后一天，您的孩子都将直接与公司创始人合作——而不是被转交给助理或初级顾问。每次会议根据您孩子的进度量身定制，涵盖策略规划、进度评估、创意方向和下一步计划。</p>
-        </div>
-        <div class="diff-card">
-            <div class="diff-card-icon">🎓</div>
-            <h3>导师式辅导，而非代写代做</h3>
-            <p>许多留学机构会代写文书、代做申请，但这并不能真正帮助学生成长。我们的角色是导师和指导者——就像研究生院的教授一样。我们不会代写文书、不会代做作品、不会代填申请。您孩子的原创作品始终属于他们自己。这确保了成果的真实性，也让学生在录取后真正具备成功的能力。</p>
-        </div>
-    </div>
-</section>
-
-<!-- SERVICES -->
-<div class="divider"></div>
-<section class="section" id="services">
-    <span class="section-label">完整服务范围</span>
-    <h2>我们能为你做什么</h2>
-    <p class="section-desc">每个套餐均包含所有服务，无隐藏费用。</p>
-    <div class="services-grid">
-        <div class="service-item">
-            <div class="service-icon">📝</div>
-            <h4>申请陈述 (SOP)</h4>
-            <p>指导起草、修改和完善申请陈述，清晰表达学术目标。</p>
-        </div>
-        <div class="service-item">
-            <div class="service-icon">💬</div>
-            <h4>个人陈述 (PS)</h4>
-            <p>打造引人入胜的个人叙述，展示独特背景和未来愿景。</p>
-        </div>
-        <div class="service-item">
-            <div class="service-icon">📄</div>
-            <h4>简历 (CV/Resume)</h4>
-            <p>制作符合设计类研究生项目标准的专业简历。</p>
-        </div>
-        <div class="service-item">
-            <div class="service-icon">✉️</div>
-            <h4>推荐信策略与编辑</h4>
-            <p>指导选择推荐人，提供内容建议并编辑草稿。</p>
-        </div>
-        <div class="service-item">
-            <div class="service-icon">🎨</div>
-            <h4>作品集开发</h4>
-            <p>策划、开发和完善作品集，达到顶尖项目标准。</p>
-        </div>
-        <div class="service-item">
-            <div class="service-icon">🌐</div>
-            <h4>个人网站开发</h4>
-            <p>指导建立精美的在线作品展示平台。</p>
-        </div>
-        <div class="service-item">
-            <div class="service-icon">✅</div>
-            <h4>网申审核</h4>
-            <p>提交前检查每份申请表，确保信息准确完整。</p>
-        </div>
-        <div class="service-item">
-            <div class="service-icon">🏫</div>
-            <h4>院校选择与策略规划</h4>
-            <p>根据目标和职业规划选择合适项目并制定长期策略。</p>
-        </div>
-        <div class="service-item">
-            <div class="service-icon">💼</div>
-            <h4>实习与职业支持</h4>
-            <p>简历、求职信、机会搜寻、邮件指导和美国职业策略。</p>
-        </div>
-    </div>
-</section>
-
-<!-- PROCESS -->
-<div class="divider"></div>
-<section class="section" id="process">
-    <span class="section-label">我们的流程</span>
-    <h2>叙事设计的四个阶段</h2>
-    <p class="section-desc">结构化、个性化的申请路径，从发现自我到提交申请。</p>
-    <div class="process-steps">
-        <div class="process-step">
+    <!-- PROCESS PANEL -->
+    <div class="info-panel" id="panel-process">
+        <button class="info-panel-close" onclick="closePanel()">&times;</button>
+        <div class="info-panel-tag">Process</div>
+        <h2>Narrative Compression</h2>
+        <p>Our process takes everything you could say and distills it down to the one thing that matters. Here's how it works:</p>
+        <div class="divider"></div>
+        <div class="step">
             <div class="step-num">1</div>
-            <div class="step-title">发现</div>
-            <div class="step-desc">深入了解你的经历、兴趣和目标，找到你的核心叙事。</div>
+            <div class="step-text"><strong>Intake</strong> — We start with everything. Your full experience, your messy history, the paragraph version of who you are.</div>
         </div>
-        <div class="process-step">
+        <div class="step">
             <div class="step-num">2</div>
-            <div class="step-title">构建</div>
-            <div class="step-desc">围绕核心叙事制定策略，设计院校清单和申请方案。</div>
+            <div class="step-text"><strong>Categorize</strong> — We map your experiences across three dimensions: Values (what matters), Strengths (what you're wired for), and Skills (what you do).</div>
         </div>
-        <div class="process-step">
+        <div class="step">
             <div class="step-num">3</div>
-            <div class="step-title">创作</div>
-            <div class="step-desc">打磨文书、作品集和简历，确保每个元素讲述同一个故事。</div>
+            <div class="step-text"><strong>Compress</strong> — Paragraph becomes sentence. Sentence becomes phrase. Phrase becomes one word. This is where the magic happens.</div>
         </div>
-        <div class="process-step">
+        <div class="step">
             <div class="step-num">4</div>
-            <div class="step-title">提交</div>
-            <div class="step-desc">全面审核每份申请，确保完美无误后正式提交。</div>
+            <div class="step-text"><strong>Rewrite</strong> — Using your one word as a lens, we rewrite your story — resume, pitch, bio — with focus and intention.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-text"><strong>Reflect</strong> — Your one word isn't a permanent label. It's a tool for decision-making that evolves as you do.</div>
+        </div>
+        <div class="divider"></div>
+        <p>The quiz you just experienced is a playful taste of this process. The real thing goes much deeper.</p>
+    </div>
+
+    <!-- STORY PANEL -->
+    <div class="info-panel" id="panel-story">
+        <button class="info-panel-close" onclick="closePanel()">&times;</button>
+        <div class="info-panel-tag">Story</div>
+        <h2>Born at Dartmouth, built for everyone</h2>
+        <p>Narrative by Design started as a workshop at Dartmouth's Center for Career Design. Students had rich, complex experiences but couldn't explain them clearly. Sound familiar?</p>
+        <p>The usual advice — write a better resume, polish your elevator pitch — wasn't cutting it. Students didn't need more words. They needed fewer. The right ones.</p>
+        <div class="divider"></div>
+        <p>So we built a process that works in reverse. Instead of adding more, we compress. We use card sorts from Knowdell Career Values, CliftonStrengths, and Motivated Skills to map what matters. Then we keep compressing until one word comes out — a word that becomes a filter for every story you tell.</p>
+        <p>That process is now Lo/Be Story. The quiz you just took is the tiniest version of what we build for schools and individuals.</p>
+        <div class="divider"></div>
+        <div class="contact-line">
+            <a href="mailto:seth@lo-be-story.com">Let's talk about your story →</a>
         </div>
     </div>
-</section>
 
-<!-- METHODOLOGY -->
-<div class="divider"></div>
-<section class="section" id="methodology">
-    <span class="section-label">教学方法</span>
-    <h2>实践性、结构化、个性化</h2>
-    <p class="section-desc">最好的成果来自与经验丰富的导师直接合作。</p>
-    <div class="method-grid">
-        <div class="method-item">
-            <h4>每周一对一会议</h4>
-            <p>每周与创始人 Seth Looper 进行一对一会议。每次会议根据您的进度量身定制，包括策略、进度评估、创意方向和下一步计划。</p>
-        </div>
-        <div class="method-item">
-            <h4>每周作业</h4>
-            <p>每次会议后您将收到具体作业。按时完成至关重要，我们期望您全力以赴。</p>
-        </div>
-        <div class="method-item">
-            <h4>软件培训与编辑支持</h4>
-            <p>当您开始制作作品集时，我们的专业技术助理将提供实践指导。专业编辑团队将帮助精炼您的文书和作品集描述。</p>
-        </div>
+    <!-- ===== SCREEN 1: INTRO ===== -->
+    <div class="screen active" id="screen-intro">
+        <!-- Faint floating background words -->
+        <div class="intro-bg-words" id="introBgWords" aria-hidden="true"></div>
+        <a href="cn.html" style="position:relative;z-index:1;font-family:var(--font-body);font-size:0.78rem;color:var(--color-gold);text-decoration:none;letter-spacing:0.04em;margin-bottom:20px;padding:6px 16px;border:1px solid rgba(232,200,72,0.3);border-radius:3px;transition:all 0.2s ease;" onmouseover="this.style.background='var(--color-gold)';this.style.color='var(--text-dark)';this.style.borderColor='var(--color-gold)'" onmouseout="this.style.background='transparent';this.style.color='var(--color-gold)';this.style.borderColor='rgba(232,200,72,0.3)'">中文版 · 留学申请咨询</a>
+        <span class="intro-tag">Welcome to Lo/Be Story</span>
+        <h1 class="intro-title"><span id="introTyped"></span><span class="typing-cursor">|</span></h1>
+        <p class="intro-sub" id="introSub" style="opacity:0;">6 choices. 60 seconds. 1 word that changes everything.</p>
+        <button class="intro-start" id="introBtn" style="opacity:0;" onclick="startGame()">Begin</button>
+        <button class="intro-skip" id="introSkip" style="opacity:0;" onclick="skipToSite()">Skip to Lo/Be Story</button>
     </div>
-</section>
 
-<!-- PACKAGES -->
-<div class="divider"></div>
-<section class="section" id="packages">
-    <span class="section-label">费用与服务套餐</span>
-    <h2>选择适合你的套餐</h2>
-    <p class="section-desc">每个套餐均包含以上所有服务，无隐藏费用。请根据目标和预算选择最适合的套餐。</p>
-    <div class="packages">
-        <div class="package-group">
-            <h3>精英套餐（非保录取）</h3>
-            <div class="package-card">
-                <span class="package-tag tag-hk">仅香港院校</span>
-                <div class="package-price">$7,500 <span>USD</span></div>
-                <p class="package-desc">包含以上所有服务。仅适用于香港院校。最多5个项目。</p>
+    <!-- ===== SCREENS 2-7: CHOICES ===== -->
+    <div class="screen" id="screen-q1" data-bg="#FBF0F0" data-dim="values">
+        <div class="quiz-progress-bar" id="qpb-1"></div>
+        <div class="round-indicator" id="dots-1"></div>
+        <div class="round-counter" id="rc-1">1 / 6</div>
+        <div class="dimension-label">Values</div>
+        <div class="choice-container">
+            <div class="choice" onclick="choose(1, 'BUILD')">
+                <span class="choice-word filled">BUILD</span>
             </div>
-            <div class="package-card">
-                <span class="package-tag tag-uk">香港 + 英国</span>
-                <div class="package-price">$10,000 <span>USD</span></div>
-                <p class="package-desc">包含以上所有服务。适用于香港和英国院校。最多8个项目。</p>
-            </div>
-        </div>
-        <div class="package-group">
-            <h3>保录取套餐</h3>
-            <div class="package-card featured">
-                <span class="package-tag tag-guarantee">保录取 · 香港</span>
-                <div class="package-price">$10,000 <span>USD</span></div>
-                <p class="package-desc">保证录取前3志愿香港院校。含所有服务及额外支持。未录取可获60%退款。</p>
-            </div>
-            <div class="package-card featured">
-                <span class="package-tag tag-guarantee">保录取 · 英国</span>
-                <div class="package-price">$13,000 <span>USD</span></div>
-                <p class="package-desc">保证录取前3志愿英国院校。含所有服务及额外支持。未录取可获60%退款。</p>
+            <div class="choice-divider"></div>
+            <div class="choice" onclick="choose(1, 'DISCOVER')">
+                <span class="choice-word outlined">DISCOVER</span>
             </div>
         </div>
     </div>
-</section>
 
-<!-- TEAM -->
-<div class="divider"></div>
-<section class="section" id="team">
-    <span class="section-label">顾问团队</span>
-    <h2>Lo/Be Story 团队</h2>
-    <div class="team-grid">
-        <div class="team-card">
-            <div class="team-avatar">S</div>
-            <div class="team-name">Seth Looper</div>
-            <div class="team-role">创始人 · 首席顾问</div>
-            <div class="team-bio">普林斯顿大学、罗德岛设计学院背景。2012年创立 Lo/Be Story，亲自指导每一位学生。</div>
-        </div>
-        <div class="team-card">
-            <div class="team-avatar">编</div>
-            <div class="team-name">专业编辑团队</div>
-            <div class="team-role">文书编辑支持</div>
-            <div class="team-bio">帮助精炼文书和作品集描述，确保语言表达准确得体。您的想法和风格始终属于您。</div>
-        </div>
-        <div class="team-card">
-            <div class="team-avatar">技</div>
-            <div class="team-name">技术助理团队</div>
-            <div class="team-role">软件与作品集支持</div>
-            <div class="team-bio">提供设计软件的实践指导，帮助您掌握制作专业作品集所需的技术技能。</div>
+    <div class="screen" id="screen-q2" data-bg="#F4F0F8" data-dim="strengths">
+        <div class="quiz-progress-bar" id="qpb-2"></div>
+        <div class="round-indicator" id="dots-2"></div>
+        <div class="round-counter" id="rc-2">2 / 6</div>
+        <div class="dimension-label">Strengths</div>
+        <div class="choice-container">
+            <div class="choice" onclick="choose(2, 'LEAD')">
+                <span class="choice-word outlined">LEAD</span>
+            </div>
+            <div class="choice-divider"></div>
+            <div class="choice" onclick="choose(2, 'SUPPORT')">
+                <span class="choice-word filled">SUPPORT</span>
+            </div>
         </div>
     </div>
-</section>
 
-<!-- CTA / CONTACT -->
-<div class="divider"></div>
-<section class="cta-section section" id="contact">
-    <span class="section-label">联系我们</span>
-    <h2>准备好书写你的申请故事了吗？</h2>
-    <p>我们强烈建议您尽早开始。合作时间越长，申请就越强。提前报名可享受套餐费用折扣。</p>
-    <a href="mailto:seth@lobestory.com" class="cta-btn">预约初次咨询</a>
-    <div class="cta-contact">
-        <p>seth@lobestory.com · lo-be-story.com · 603-443-7183</p>
+    <div class="screen" id="screen-q3" data-bg="#EDF8F7" data-dim="skills">
+        <div class="quiz-progress-bar" id="qpb-3"></div>
+        <div class="round-indicator" id="dots-3"></div>
+        <div class="round-counter" id="rc-3">3 / 6</div>
+        <div class="dimension-label">Skills</div>
+        <div class="choice-container">
+            <div class="choice" onclick="choose(3, 'CREATE')">
+                <span class="choice-word filled">CREATE</span>
+            </div>
+            <div class="choice-divider"></div>
+            <div class="choice" onclick="choose(3, 'ANALYZE')">
+                <span class="choice-word outlined">ANALYZE</span>
+            </div>
+        </div>
     </div>
-</section>
 
-<!-- FOOTER -->
-<footer class="footer">
-    <span>&copy; 2026 Lo/Be Studio LLC. 保密文件。</span>
-    <div class="footer-links">
-        <a href="https://www.lo-be-story.com/">English Site</a>
-        <a href="mailto:seth@lobestory.com">联系我们</a>
+    <div class="screen" id="screen-q4" data-bg="#F5DFDF" data-dim="values">
+        <div class="quiz-progress-bar" id="qpb-4"></div>
+        <div class="round-indicator" id="dots-4"></div>
+        <div class="round-counter" id="rc-4">4 / 6</div>
+        <div class="dimension-label">Values</div>
+        <div class="choice-container">
+            <div class="choice" onclick="choose(4, 'DEPTH')">
+                <span class="choice-word outlined">DEPTH</span>
+            </div>
+            <div class="choice-divider"></div>
+            <div class="choice" onclick="choose(4, 'BREADTH')">
+                <span class="choice-word filled">BREADTH</span>
+            </div>
+        </div>
     </div>
-</footer>
 
-<!-- SCRIPTS -->
-<script>
-// Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+    <div class="screen" id="screen-q5" data-bg="#E8E0F0" data-dim="strengths">
+        <div class="quiz-progress-bar" id="qpb-5"></div>
+        <div class="round-indicator" id="dots-5"></div>
+        <div class="round-counter" id="rc-5">5 / 6</div>
+        <div class="dimension-label">Strengths</div>
+        <div class="choice-container">
+            <div class="choice" onclick="choose(5, 'SPEAK')">
+                <span class="choice-word filled">SPEAK</span>
+            </div>
+            <div class="choice-divider"></div>
+            <div class="choice" onclick="choose(5, 'LISTEN')">
+                <span class="choice-word outlined">LISTEN</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="screen-q6" data-bg="#DAF0ED" data-dim="skills">
+        <div class="quiz-progress-bar" id="qpb-6"></div>
+        <div class="round-indicator" id="dots-6"></div>
+        <div class="round-counter" id="rc-6">6 / 6</div>
+        <div class="dimension-label">Skills</div>
+        <div class="choice-container">
+            <div class="choice" onclick="choose(6, 'STRUCTURE')">
+                <span class="choice-word outlined">STRUCTURE</span>
+            </div>
+            <div class="choice-divider"></div>
+            <div class="choice" onclick="choose(6, 'FLOW')">
+                <span class="choice-word filled">FLOW</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCREEN 8: COMPRESSION ===== -->
+    <div class="screen" id="screen-compress" data-bg="#1A1A1A">
+        <div class="compression-container" id="compressionArea">
+            <div class="result-word" id="resultWord"></div>
+        </div>
+        <div class="result-description" id="resultDesc">
+            <p id="resultDescText"></p>
+            <p class="method-note">You just experienced narrative compression — the core of our methodology.</p>
+        </div>
+        <div class="dimension-breakdown" id="dimBreakdown"></div>
+    </div>
+
+    <!-- ===== SCREEN 9: WORD CLOUD NAV ===== -->
+    <div class="screen" id="screen-wordcloud" data-bg="#F9F7F4">
+        <div id="wordCloudContainer" style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;">
+            <div id="wordCloudHint" style="position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font-family:var(--font-body);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-outline);z-index:2;pointer-events:none;transition:opacity 0.5s ease;">Click any word to explore</div>
+            <!-- Section labels at top -->
+            <div id="wcLegend" style="position:absolute;top:24px;left:50%;transform:translateX(-50%);display:flex;gap:24px;z-index:3;pointer-events:none;">
+                <span style="font-family:var(--font-body);font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-values);opacity:0.7;">About</span>
+                <span style="font-family:var(--font-body);font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-skills);opacity:0.7;">Process</span>
+                <span style="font-family:var(--font-body);font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-strengths);opacity:0.7;">Team</span>
+                <span style="font-family:var(--font-body);font-size:0.55rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-gold);opacity:0.7;">Services</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCREEN 10: FULL WEBSITE ===== -->
+    <!-- GLOBAL NAV — always visible -->
+    <nav class="site-nav" id="siteNav">
+        <div class="site-nav-logo">Lo/Be <span>Story</span></div>
+        <div class="site-nav-links">
+            <a href="#about">About</a>
+            <a href="#story">Story</a>
+            <a href="#process">Process</a>
+            <a href="#services">Services</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+            <a href="cn.html" style="color:var(--color-gold);border:1px solid var(--color-gold);padding:4px 12px;border-radius:3px;transition:all 0.2s ease;" onmouseover="this.style.background='var(--color-gold)';this.style.color='var(--text-dark)'" onmouseout="this.style.background='transparent';this.style.color='var(--color-gold)'">中文</a>
+        </div>
+    </nav>
+
+    <div class="screen" id="screen-reveal" data-bg="#F9F7F4">
+
+        <!-- SCROLL PROGRESS -->
+        <div class="scroll-progress" id="scrollProgress">
+            <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+        </div>
+
+        <!-- HERO: Your Word Result -->
+        <div class="reveal-hero" id="revealHero">
+            <div class="reveal-word-small" id="revealWordSmall"></div>
+            <div class="reveal-hero-word" id="revealHeroWord"></div>
+            <p class="reveal-hero-desc" id="revealHeroDesc"></p>
+            <p class="reveal-hero-method">Now discover the method behind the magic.</p>
+            <div>
+                <button class="reveal-cta" onclick="goToWordCloud()">Explore Lo/Be Story</button>
+                <button class="reveal-cta-outline" onclick="resetGame()">Play Again</button>
+            </div>
+            <button class="share-btn" id="shareBtn" onclick="shareResult()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                Share Your Word
+            </button>
+            <div class="reveal-scroll-hint">Scroll to learn more ↓</div>
+        </div>
+
+        <!-- ——— ABOUT ——— -->
+        <div class="reveal-divider"></div>
+        <div class="reveal-section scroll-reveal" id="sect-about">
+            <div class="reveal-section-tag tag-values">About</div>
+            <h2>Design Your Career Like a Story</h2>
+            <p>Stop following someone else's script. Your experiences, skills, and aspirations aren't just a list of credentials — they're the material of a story that's yours to write. Lo/Be Story helps you shape that material into something clear, strategic, and real.</p>
+            <p>Our Narrative Design Framework pulls from psychology, design thinking, and reflective practice. We don't give career advice. We give you a process for figuring out what you actually want to say about yourself — and how to say it well.</p>
+            <p>We started Lo/Be Story because we kept seeing the same thing: talented people who couldn't explain what made them different. We built a methodology that fixes that — part research, part creative strategy, part honest conversation.</p>
+            <div class="reveal-divider-left"></div>
+            <div class="reveal-stats">
+                <div class="reveal-stat">
+                    <div class="reveal-stat-num">500+</div>
+                    <div class="reveal-stat-label">Narratives Designed</div>
+                </div>
+                <div class="reveal-stat">
+                    <div class="reveal-stat-num">95%</div>
+                    <div class="reveal-stat-label">Graduate Admission Success</div>
+                </div>
+                <div class="reveal-stat">
+                    <div class="reveal-stat-num">200+</div>
+                    <div class="reveal-stat-label">Career Journeys Reimagined</div>
+                </div>
+                <div class="reveal-stat">
+                    <div class="reveal-stat-num">15</div>
+                    <div class="reveal-stat-label">Years in Design & Education</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ——— STORY ——— -->
+        <div class="reveal-band scroll-reveal">
+            <div class="reveal-band-inner" id="sect-story">
+                <div class="reveal-section-tag">Our Story</div>
+                <h2>We Started Lo/Be Story Because We Kept Seeing the Same Problem</h2>
+                <p>Brilliant students who could ace any exam but couldn't answer a simple question: "What do you actually want?" They'd spent years meeting other people's expectations, and when those scripts ran out at graduation, they felt lost — not because they lacked talent, but because nobody had taught them how to tell their own story.</p>
+                <p>We noticed something else, too. The students who did well after college weren't always the ones with the best GPAs. They were the ones who could explain who they were and where they were going. They had a narrative. And yet no one was teaching students how to build one.</p>
+                <div class="reveal-divider-left"></div>
+                <h3 style="color:#fff; margin-bottom: 24px;">The Story Behind "Lo/Be"</h3>
+                <div class="two-col" style="display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:8px;">
+                    <div>
+                        <p><strong style="color:var(--color-values);">Lo</strong> stands for <em>Look</em> — taking stock of where you are right now. Your experiences, your skills, your situation. It starts with seeing your starting point clearly, without judgment.</p>
+                    </div>
+                    <div>
+                        <p><strong style="color:var(--color-skills);">Be</strong> stands for <em>Become</em> — the person you're working toward through the choices you make. Not a fixed destination, but a direction you keep shaping.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 24px;">And the slash? That's the work itself — the experimenting, reflecting, and rewriting that happens between where you are and where you're headed. It's where you stop living someone else's story and start writing your own.</p>
+            </div>
+        </div>
+
+        <!-- ——— PROCESS ——— -->
+        <div class="reveal-section scroll-reveal" id="sect-process">
+            <div class="reveal-section-tag tag-skills">Process</div>
+            <h2>The Four Phases of Narrative Design</h2>
+            <p>This isn't a one-size-fits-all program. It's a process that adapts to you — grounded in design thinking and reflective practice, and built to move you from "I don't know what to say" to "here's my story."</p>
+            <div class="reveal-steps">
+                <div class="reveal-step">
+                    <div class="reveal-step-num">01</div>
+                    <div class="reveal-step-title">Discovery & Framing</div>
+                    <div class="reveal-step-desc">We start with the big questions: Who am I? What do I care about? What story am I already living? Using assessments, narrative analysis, and energy mapping, we help you see the values and patterns you've been too close to notice.</div>
+                </div>
+                <div class="reveal-step">
+                    <div class="reveal-step-num">02</div>
+                    <div class="reveal-step-title">Prototyping & Exploration</div>
+                    <div class="reveal-step-desc">What futures excite you? What can you try before committing? We help you build Odyssey Plans — three different life trajectories — and design small experiments like informational interviews, micro-projects, and field observations to test them.</div>
+                </div>
+                <div class="reveal-step">
+                    <div class="reveal-step-num">03</div>
+                    <div class="reveal-step-title">Sense-Making & Integration</div>
+                    <div class="reveal-step-desc">What did you learn? What surprised you? We sit with you in the mess of it, help you find the patterns, and figure out what it all means for your next move.</div>
+                </div>
+                <div class="reveal-step">
+                    <div class="reveal-step-num">04</div>
+                    <div class="reveal-step-title">Narrative Construction</div>
+                    <div class="reveal-step-desc">How do your experiences connect into a bigger story? We help you build a Core Narrative Document, prepare stories for interviews and applications, and tie your past to a future that actually makes sense to you.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ——— SERVICES ——— -->
+        <div class="reveal-divider"></div>
+        <div class="reveal-section scroll-reveal" id="sect-services">
+            <div class="reveal-section-tag tag-gold">Services</div>
+            <h2>What We Do</h2>
+            <p>Career strategy, personal branding, application support, and workshops — all built around one idea: your story is your most valuable professional asset. Here's how we help you tell it.</p>
+            <div class="reveal-services">
+                <div class="reveal-service">
+                    <div class="reveal-service-title">Narrative Design Coaching</div>
+                    <div class="reveal-service-desc">You have a lot of experiences. We help you turn them into a story that makes sense — one that shows who you are and where you're going. This is our core offering, and it's what everything else builds on.</div>
+                </div>
+                <div class="reveal-service">
+                    <div class="reveal-service-title">Personal Branding & Profiles</div>
+                    <div class="reveal-service-desc">Your LinkedIn, your portfolio, your bio — they should all sound like the same person. We help you figure out what that person sounds like, then make sure every platform reflects it.</div>
+                </div>
+                <div class="reveal-service">
+                    <div class="reveal-service-title">Graduate & Career Applications</div>
+                    <div class="reveal-service-desc">Statements of purpose, CVs, cover letters — we help you write the kind of application that makes a reader stop and pay attention. Not because it's flashy, but because it's specific and true.</div>
+                </div>
+                <div class="reveal-service">
+                    <div class="reveal-service-title">Story-Driven Workshops</div>
+                    <div class="reveal-service-desc">Group sessions for teams, classes, or cohorts. We teach people how to design, draft, and deliver their professional story — for interviews, networking, or any moment where it matters.</div>
+                </div>
+            </div>
+            <div class="reveal-divider-left"></div>
+            <h3>Who We Work With</h3>
+            <div class="two-col" style="grid-template-columns:1fr 1fr 1fr; gap:24px; margin-top:16px;">
+                <div>
+                    <p style="max-width:none;"><strong style="color:var(--text-dark);">Students & Graduates</strong><br>You're preparing for internships, jobs, or grad school and need to figure out what makes you different. We help you find it and learn how to talk about it.</p>
+                </div>
+                <div>
+                    <p style="max-width:none;"><strong style="color:var(--text-dark);">Career Changers</strong><br>You're making a pivot and your old story doesn't fit anymore. We help you connect what you've done to what you want to do next — in a way that's honest and makes sense to others.</p>
+                </div>
+                <div>
+                    <p style="max-width:none;"><strong style="color:var(--text-dark);">High-Achievers Seeking Direction</strong><br>You've accomplished a lot, but you're not sure what it adds up to. We help you step back, see the through-line, and tell a story that actually represents what you care about.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ——— TEAM ——— -->
+        <div class="reveal-divider"></div>
+        <div class="reveal-section scroll-reveal" id="sect-team">
+            <div class="reveal-section-tag tag-strengths">Team</div>
+            <h2>Lo/Be Story Team</h2>
+            <p>Scholars, designers, and educators who've spent their careers helping people figure out what they want to say — and how to say it.</p>
+            <div class="reveal-team">
+                <div class="reveal-team-card">
+                    <div class="reveal-team-avatar"><img src="team-seth.jpg" alt="Seth Looper" loading="lazy"></div>
+                    <div class="reveal-team-name">Seth Looper</div>
+                    <div class="reveal-team-role">Founder</div>
+                    <div class="reveal-team-bio">Seth is an educator and designer whose work sits at the intersection of architecture, technology, and how people grow. He started in architecture studios, where he learned that the best designs come from paying attention to what people actually need.</div>
+                    <div class="reveal-team-bio">At Dartmouth's Center for Career Design, he leads the Career Design Lab — a space where students treat career exploration like a design project. His approach mixes design thinking, reflective practice, and hands-on learning to help students sketch out, test, and refine what they want their lives to look like.</div>
+                    <div class="reveal-team-bio">He runs workshops like Mind Mapping for Career Exploration, Value-Based Career Design, and Pathway Simulations, and builds the digital tools that make them work. His goal is simple: get students to stop passively planning their careers and start actively building them.</div>
+                </div>
+                <div class="reveal-team-card">
+                    <div class="reveal-team-avatar"><img src="team-krause.jpg" alt="Peter Krause" loading="lazy"></div>
+                    <div class="reveal-team-name">Peter Krause, Ph.D.</div>
+                    <div class="reveal-team-role">Senior Consultant</div>
+                    <div class="reveal-team-bio">Peter has spent his career teaching, advising, and managing programs for graduate students — helping them at every stage from research to professional development to figuring out what comes after. He holds a Ph.D. from Fordham, an M.A. from NYU, and a B.A. from Goucher College.</div>
+                    <div class="reveal-team-bio">From Fordham to Dartmouth to Princeton's GradFUTURES, he's been focused on the same thing: helping students think clearly about academic job markets, get serious about networking, and find unexpected ways to use their graduate training. At Princeton, he manages six experiential fellowship programs as Assistant Director of Graduate Experiential Programs.</div>
+                    <div class="reveal-team-bio">Before Princeton, he advised students at Dartmouth's Center for Professional Development, directed writing centers at Fordham, and taught composition. He operates on a simple belief: most people will say yes to a cold email from a curious student.</div>
+                </div>
+                <div class="reveal-team-card">
+                    <div class="reveal-team-avatar"><img src="team-shahab.jpg" alt="Shahab Albahar" loading="lazy"></div>
+                    <div class="reveal-team-name">Shahab Albahar, Ph.D.</div>
+                    <div class="reveal-team-role">Senior Consultant</div>
+                    <div class="reveal-team-bio">Shahab's work covers urban policy, environmental design, ecological restoration, and social advocacy. He holds a Ph.D. in City/Urban, Community and Regional Planning from the University of Virginia, an M.L.A. from Harvard, and dual B.Arch/B.F.A. degrees from RISD.</div>
+                    <div class="reveal-team-bio">His doctoral research at UVA used queer ethnography to study how urban spaces are built, negotiated, and reclaimed — with a focus on communities that urban studies tends to overlook.</div>
+                    <div class="reveal-team-bio">Before his doctorate, Shahab taught architectural design and theory at Kuwait University, co-founded Parallel Studio — a practice with projects across Kuwait and Saudi Arabia — and ran workshops in 3D modeling and visual representation. He sees design as a tool for changing systems, not just buildings.</div>
+                </div>
+                <div class="reveal-team-card">
+                    <div class="reveal-team-avatar"><img src="team-brandon.jpg" alt="Brandon Green" loading="lazy"></div>
+                    <div class="reveal-team-name">Brandon Green, Ph.D.</div>
+                    <div class="reveal-team-role">Senior Consultant</div>
+                    <div class="reveal-team-bio">Brandon has spent nearly eight years in higher education as a scholar, instructor, and mentor. As a Career Coach at Dartmouth, he helps students explore what's out there, figure out what they're good at, and start building professional experiences that actually mean something to them.</div>
+                    <div class="reveal-team-bio">He thinks career development is a liberal arts problem — it takes reflection, storytelling, and a willingness to try things. He's volunteered as a mentor and writing consultant for McNair Scholars, working with first-generation and underrepresented students on graduate research, writing, and personal statements.</div>
+                    <div class="reveal-team-bio">Brandon's job, the way he sees it, is helping students go from "What should I do?" to "Here's what I'm doing and why." He wants them to see their career as a story they're writing, not a path they're following.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ——— CONTACT ——— -->
+        <div class="reveal-divider"></div>
+        <div class="reveal-final-cta scroll-reveal" id="sect-contact">
+            <div class="reveal-section-tag tag-gold">Contact</div>
+            <h2>Ready to Start?</h2>
+            <p>Book a free consultation. We'll talk about where you are, where you want to go, and how your story can get you there.</p>
+            <a href="mailto:seth@lo-be-story.com" class="reveal-cta">Get a Free Consultation</a>
+            <p style="margin-top: 24px; font-size: 0.85rem; color: var(--text-light);">seth@lo-be-story.com</p>
+            <br>
+            <button class="reveal-secondary" onclick="resetGame()">Take the quiz again</button>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="site-footer">
+            <div>© 2026 Lo/Be Story. All rights reserved.</div>
+            <div class="site-footer-links">
+                <a href="https://www.lo-be-story.com/" target="_blank">lo-be-story.com</a>
+                <a href="mailto:seth@lo-be-story.com">seth@lo-be-story.com</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+        <div class="marquee-inner">
+            <span class="marquee-item">Lo/Be Story</span>
+            <span class="marquee-item">Narrative by Design</span>
+            <span class="marquee-item">What's Your One Word?</span>
+            <span class="marquee-item">Lo/Be Story</span>
+            <span class="marquee-item">Narrative by Design</span>
+            <span class="marquee-item">What's Your One Word?</span>
+            <span class="marquee-item">Lo/Be Story</span>
+            <span class="marquee-item">Narrative by Design</span>
+            <span class="marquee-item">What's Your One Word?</span>
+            <span class="marquee-item">Lo/Be Story</span>
+            <span class="marquee-item">Narrative by Design</span>
+            <span class="marquee-item">What's Your One Word?</span>
+            <span class="marquee-item">Lo/Be Story</span>
+            <span class="marquee-item">Narrative by Design</span>
+            <span class="marquee-item">What's Your One Word?</span>
+            <span class="marquee-item">Lo/Be Story</span>
+            <span class="marquee-item">Narrative by Design</span>
+            <span class="marquee-item">What's Your One Word?</span>
+        </div>
+    </div>
+
+    <!-- SEO: Crawlable content for search engines that don't execute JS -->
+    <noscript>
+    <div style="max-width:900px;margin:80px auto;padding:24px;font-family:sans-serif;color:#1A1A1A;">
+        <h1>Lo/Be Story — Narrative Design & Graduate Admissions Consulting</h1>
+        <p>Lo/Be Story is a narrative design studio and graduate admissions consulting firm. We help students craft compelling personal narratives for top university applications.</p>
+        <h2>Our Track Record</h2>
+        <p>460+ students admitted since 2012. 95% graduate admission success rate. Students accepted to Harvard, MIT, Columbia, Yale, Princeton, Stanford, Cornell, Penn, Carnegie Mellon, NYU, and 20+ other top universities.</p>
+        <h2>Services</h2>
+        <p>Narrative Design Coaching, Personal Branding & Profiles, Graduate & Career Applications, Story-Driven Workshops.</p>
+        <h2>Our Process: The Four Phases of Narrative Design</h2>
+        <p>1. Discovery & Framing — Uncover your core values and patterns. 2. Prototyping & Exploration — Test different futures with Odyssey Plans. 3. Sense-Making & Integration — Find patterns and build strategy. 4. Narrative Construction — Build your Core Narrative Document.</p>
+        <h2>Team</h2>
+        <p>Seth Looper (Founder) — Educator and designer at the intersection of architecture, technology, and human growth. Leads the Career Design Lab at Dartmouth.</p>
+        <p>Peter Krause, Ph.D. (Senior Consultant) — Ph.D. from Fordham, manages experiential fellowship programs at Princeton's GradFUTURES.</p>
+        <p>Shahab Albahar, Ph.D. (Senior Consultant) — Ph.D. from UVA, M.L.A. from Harvard, dual degrees from RISD.</p>
+        <p>Brandon Green, Ph.D. (Senior Consultant) — Career Coach at Dartmouth with nearly eight years in higher education.</p>
+        <h2>Contact</h2>
+        <p>Book a free consultation: <a href="mailto:seth@lo-be-story.com">seth@lo-be-story.com</a></p>
+        <p><a href="cn.html">中文版 — 留学申请咨询</a></p>
+    </div>
+    </noscript>
+
+    <script>
+        // ===== GAME STATE =====
+        let choices = [];
+        let currentRound = 0;
+        const totalRounds = 6;
+
+        // ===== INTRO TYPING ANIMATION =====
+        (function initIntro() {
+            const typedEl = document.getElementById('introTyped');
+            const subEl = document.getElementById('introSub');
+            const btnEl = document.getElementById('introBtn');
+            const cursor = document.querySelector('.typing-cursor');
+
+            // Floating background words
+            const bgWords = ['story', 'clarity', 'purpose', 'narrative', 'design', 'values', 'strengths',
+                'career', 'identity', 'discover', 'author', 'chapter', 'future', 'transform',
+                'confidence', 'direction', 'framework', 'coaching', 'strategy', 'branding'];
+            const bgContainer = document.getElementById('introBgWords');
+            bgWords.forEach((word, i) => {
+                const el = document.createElement('span');
+                el.className = 'intro-bg-word';
+                el.textContent = word;
+                el.style.fontSize = (0.8 + Math.random() * 2.5) + 'rem';
+                el.style.left = (Math.random() * 90 + 2) + '%';
+                el.style.top = (Math.random() * 85 + 5) + '%';
+                el.style.transform = 'rotate(' + (Math.random() * 16 - 8) + 'deg)';
+                bgContainer.appendChild(el);
+            });
+
+            // Typing sequences
+            const sequences = [
+                { text: "What's your story?", isDelete: false },
+                { text: "What's your story?", isDelete: true },
+                { text: "What's your\none word?", isDelete: false, isFinal: true }
+            ];
+
+            const typeSpeed = 95;
+            const deleteSpeed = 45;
+            const pauseAfterType = 1200;
+            const pauseAfterDelete = 400;
+
+            let seqIdx = 0;
+
+            function formatText(text, isFinal) {
+                if (isFinal) {
+                    // Wrap "one word?" in em for gradient
+                    return text.replace('one word?', '<br><em>one word?</em>');
+                }
+                return text;
+            }
+
+            function typeText(text, charIdx, cb) {
+                if (charIdx <= text.length) {
+                    const display = text.slice(0, charIdx);
+                    const seq = sequences[seqIdx];
+                    typedEl.innerHTML = formatText(display, seq.isFinal);
+                    setTimeout(() => typeText(text, charIdx + 1, cb), typeSpeed);
+                } else {
+                    cb();
+                }
+            }
+
+            function deleteText(text, charIdx, cb) {
+                if (charIdx >= 0) {
+                    const display = text.slice(0, charIdx);
+                    typedEl.innerHTML = display;
+                    setTimeout(() => deleteText(text, charIdx - 1, cb), deleteSpeed);
+                } else {
+                    cb();
+                }
+            }
+
+            function runSequence() {
+                if (seqIdx >= sequences.length) {
+                    // All done — show subtitle + button
+                    setTimeout(() => {
+                        subEl.style.opacity = '1';
+                        setTimeout(() => {
+                            btnEl.style.opacity = '1';
+                            setTimeout(() => {
+                                document.getElementById('introSkip').style.opacity = '1';
+                            }, 300);
+                        }, 400);
+                    }, 300);
+                    return;
+                }
+
+                const seq = sequences[seqIdx];
+                if (seq.isDelete) {
+                    deleteText(seq.text, seq.text.length, () => {
+                        seqIdx++;
+                        setTimeout(runSequence, pauseAfterDelete);
+                    });
+                } else {
+                    typeText(seq.text, 0, () => {
+                        seqIdx++;
+                        if (seq.isFinal) {
+                            setTimeout(runSequence, 0);
+                        } else {
+                            setTimeout(runSequence, pauseAfterType);
+                        }
+                    });
+                }
+            }
+
+            // Start after a brief pause
+            setTimeout(runSequence, 600);
+        })();
+
+        // ===== RESULT MAPPING =====
+        const resultMap = {
+            'BUILD-LEAD-CREATE-DEPTH-SPEAK-STRUCTURE': { word: 'ARCHITECT', desc: 'You build systems with intention. You lead by making the invisible visible — designing structures that let others do their best work.' },
+            'BUILD-LEAD-CREATE-DEPTH-SPEAK-FLOW': { word: 'VISIONARY', desc: 'You see what doesn\'t exist yet and speak it into being. Your gift is turning abstract possibility into tangible direction.' },
+            'BUILD-LEAD-CREATE-DEPTH-LISTEN-STRUCTURE': { word: 'ENGINEER', desc: 'You listen deeply, then build precisely. Every structure you create reflects an understanding of what people actually need.' },
+            'BUILD-LEAD-CREATE-DEPTH-LISTEN-FLOW': { word: 'CULTIVATOR', desc: 'You grow things — ideas, teams, possibilities. Your leadership is quiet but generative, creating conditions for others to thrive.' },
+            'BUILD-LEAD-CREATE-BREADTH-SPEAK-STRUCTURE': { word: 'DIRECTOR', desc: 'You orchestrate complexity. Your range of creative vision combined with structural thinking makes you the one who turns chaos into cohesion.' },
+            'BUILD-LEAD-CREATE-BREADTH-SPEAK-FLOW': { word: 'CATALYST', desc: 'You ignite change across boundaries. Your energy is infectious and your creative instincts open doors others didn\'t see.' },
+            'BUILD-LEAD-CREATE-BREADTH-LISTEN-STRUCTURE': { word: 'DESIGNER', desc: 'You shape experiences with care. You lead by synthesizing input from everywhere into solutions that are both beautiful and functional.' },
+            'BUILD-LEAD-CREATE-BREADTH-LISTEN-FLOW': { word: 'WEAVER', desc: 'You connect threads others miss. Your creative leadership comes from seeing how different worlds relate and bringing them together.' },
+            'BUILD-LEAD-ANALYZE-DEPTH-SPEAK-STRUCTURE': { word: 'STRATEGIST', desc: 'You think in systems and communicate with precision. Your leadership comes from seeing the deep architecture beneath the surface.' },
+            'BUILD-LEAD-ANALYZE-DEPTH-SPEAK-FLOW': { word: 'TRANSLATOR', desc: 'You take complex ideas and make them move. Your gift is turning deep analysis into language that inspires action.' },
+            'BUILD-LEAD-ANALYZE-DEPTH-LISTEN-STRUCTURE': { word: 'SCHOLAR', desc: 'You build knowledge with rigor and patience. Your depth of understanding becomes the foundation others build upon.' },
+            'BUILD-LEAD-ANALYZE-DEPTH-LISTEN-FLOW': { word: 'SAGE', desc: 'You hold wisdom lightly. Your deep understanding flows naturally into guidance — not through authority, but through insight.' },
+            'BUILD-LEAD-ANALYZE-BREADTH-SPEAK-STRUCTURE': { word: 'COMMANDER', desc: 'You see the whole board and move decisively. Your analytical breadth and clear communication make you a natural leader of complex operations.' },
+            'BUILD-LEAD-ANALYZE-BREADTH-SPEAK-FLOW': { word: 'PIONEER', desc: 'You chart new territory by reading the landscape. Your broad analytical mind and persuasive voice open paths that didn\'t exist before.' },
+            'BUILD-LEAD-ANALYZE-BREADTH-LISTEN-STRUCTURE': { word: 'CURATOR', desc: 'You select what matters. From the noise of everything, you identify what belongs and arrange it with intention and care.' },
+            'BUILD-LEAD-ANALYZE-BREADTH-LISTEN-FLOW': { word: 'SYNTHESIZER', desc: 'You absorb everything, then distill. Your leadership emerges from the rare ability to find pattern in chaos and share it gently.' },
+            'BUILD-SUPPORT-CREATE-DEPTH-SPEAK-STRUCTURE': { word: 'CRAFTSPERSON', desc: 'You create with precision and pride. Your deep focus and structured approach produce work that speaks for itself.' },
+            'BUILD-SUPPORT-CREATE-DEPTH-SPEAK-FLOW': { word: 'STORYTELLER', desc: 'You shape raw experience into meaning. Your creative depth and natural voice turn the ordinary into something people remember.' },
+            'BUILD-SUPPORT-CREATE-DEPTH-LISTEN-STRUCTURE': { word: 'ARTISAN', desc: 'You build beautiful, lasting things through careful attention. Your work is quiet, deep, and unmistakably yours.' },
+            'BUILD-SUPPORT-CREATE-DEPTH-LISTEN-FLOW': { word: 'NURTURER', desc: 'You grow things with patience and presence. Your creativity flows from deep listening and a genuine care for what emerges.' },
+            'BUILD-SUPPORT-CREATE-BREADTH-SPEAK-STRUCTURE': { word: 'PRODUCER', desc: 'You make things happen across domains. Your organized creativity and collaborative voice bring ambitious projects to life.' },
+            'BUILD-SUPPORT-CREATE-BREADTH-SPEAK-FLOW': { word: 'SPARK', desc: 'You light up rooms and possibilities. Your wide creative energy and authentic voice make everything around you more alive.' },
+            'BUILD-SUPPORT-CREATE-BREADTH-LISTEN-STRUCTURE': { word: 'BUILDER', desc: 'You construct quietly and broadly. Your gift is creating the infrastructure — physical or emotional — that holds everything together.' },
+            'BUILD-SUPPORT-CREATE-BREADTH-LISTEN-FLOW': { word: 'GARDENER', desc: 'You plant seeds everywhere and trust the process. Your broad creative instincts and patient presence create abundance naturally.' },
+            'BUILD-SUPPORT-ANALYZE-DEPTH-SPEAK-STRUCTURE': { word: 'ADVISOR', desc: 'You study deeply and share wisely. People trust your analysis because it comes from genuine understanding, not performance.' },
+            'BUILD-SUPPORT-ANALYZE-DEPTH-SPEAK-FLOW': { word: 'MENTOR', desc: 'You see potential in people and help them name it. Your deep insight flows naturally into guidance that changes trajectories.' },
+            'BUILD-SUPPORT-ANALYZE-DEPTH-LISTEN-STRUCTURE': { word: 'ANCHOR', desc: 'You hold steady when everything moves. Your quiet depth and structural mind make you the person everyone counts on.' },
+            'BUILD-SUPPORT-ANALYZE-DEPTH-LISTEN-FLOW': { word: 'GUARDIAN', desc: 'You protect what matters through understanding. Your deep, patient analysis serves the people and things you care about.' },
+            'BUILD-SUPPORT-ANALYZE-BREADTH-SPEAK-STRUCTURE': { word: 'ORGANIZER', desc: 'You bring order to complexity with care. Your broad analytical mind and clear communication create systems that serve people.' },
+            'BUILD-SUPPORT-ANALYZE-BREADTH-SPEAK-FLOW': { word: 'CONNECTOR', desc: 'You see relationships everywhere. Your wide perspective and warm communication bridge gaps between people, ideas, and possibilities.' },
+            'BUILD-SUPPORT-ANALYZE-BREADTH-LISTEN-STRUCTURE': { word: 'STEWARD', desc: 'You take care of what\'s been built and make it better. Your broad awareness and quiet diligence preserve what matters.' },
+            'BUILD-SUPPORT-ANALYZE-BREADTH-LISTEN-FLOW': { word: 'NAVIGATOR', desc: 'You find the way through. Your patient attention to the full landscape helps others move forward with confidence.' },
+            'DISCOVER-LEAD-CREATE-DEPTH-SPEAK-STRUCTURE': { word: 'INVENTOR', desc: 'You discover new possibilities and give them form. Your creative leadership turns deep curiosity into structured innovation.' },
+            'DISCOVER-LEAD-CREATE-DEPTH-SPEAK-FLOW': { word: 'MUSE', desc: 'You inspire through exploration. Your deep creative wandering and magnetic voice pull others into new ways of seeing.' },
+            'DISCOVER-LEAD-CREATE-DEPTH-LISTEN-STRUCTURE': { word: 'RESEARCHER', desc: 'You uncover what\'s hidden and give it structure. Your creative analysis reveals patterns that reshape understanding.' },
+            'DISCOVER-LEAD-CREATE-DEPTH-LISTEN-FLOW': { word: 'MYSTIC', desc: 'You access insights others can\'t reach. Your deep creative exploration and intuitive listening reveal what lies beneath the surface.' },
+            'DISCOVER-LEAD-CREATE-BREADTH-SPEAK-STRUCTURE': { word: 'IMPRESARIO', desc: 'You curate experiences across worlds. Your wide creative vision and commanding voice make ambitious productions possible.' },
+            'DISCOVER-LEAD-CREATE-BREADTH-SPEAK-FLOW': { word: 'EXPLORER', desc: 'You venture into the unknown and bring back stories. Your boundless curiosity and expressive energy make discovery contagious.' },
+            'DISCOVER-LEAD-CREATE-BREADTH-LISTEN-STRUCTURE': { word: 'MAPPER', desc: 'You chart territories no one has named. Your wide creative instincts and careful listening create frameworks for the uncharted.' },
+            'DISCOVER-LEAD-CREATE-BREADTH-LISTEN-FLOW': { word: 'ALCHEMIST', desc: 'You transform the ordinary into the extraordinary. Your wide-ranging curiosity and intuitive creativity produce unexpected magic.' },
+            'DISCOVER-LEAD-ANALYZE-DEPTH-SPEAK-STRUCTURE': { word: 'THEORIST', desc: 'You see the deep structure of things and name it. Your analytical leadership turns discovery into frameworks others can use.' },
+            'DISCOVER-LEAD-ANALYZE-DEPTH-SPEAK-FLOW': { word: 'PHILOSOPHER', desc: 'You question everything beautifully. Your deep analytical mind and eloquent voice make the biggest questions feel approachable.' },
+            'DISCOVER-LEAD-ANALYZE-DEPTH-LISTEN-STRUCTURE': { word: 'DETECTIVE', desc: 'You find what others miss. Your methodical curiosity and deep listening reveal truths hidden in plain sight.' },
+            'DISCOVER-LEAD-ANALYZE-DEPTH-LISTEN-FLOW': { word: 'ORACLE', desc: 'You sense what\'s coming. Your deep analytical intuition and patient listening give you foresight that feels almost supernatural.' },
+            'DISCOVER-LEAD-ANALYZE-BREADTH-SPEAK-STRUCTURE': { word: 'ARCHITECT', desc: 'You design systems for the unknown. Your analytical breadth and clear voice create blueprints for territories yet to be explored.' },
+            'DISCOVER-LEAD-ANALYZE-BREADTH-SPEAK-FLOW': { word: 'FUTURIST', desc: 'You see around corners. Your wide analytical curiosity and persuasive voice help others prepare for what hasn\'t happened yet.' },
+            'DISCOVER-LEAD-ANALYZE-BREADTH-LISTEN-STRUCTURE': { word: 'CARTOGRAPHER', desc: 'You map complexity with care. Your broad analysis and attentive listening create order in uncharted space.' },
+            'DISCOVER-LEAD-ANALYZE-BREADTH-LISTEN-FLOW': { word: 'PATHFINDER', desc: 'You discover routes where none exist. Your wide awareness and gentle intuition guide others through unfamiliar terrain.' },
+            'DISCOVER-SUPPORT-CREATE-DEPTH-SPEAK-STRUCTURE': { word: 'INTERPRETER', desc: 'You translate the undiscovered into the understood. Your deep creative insight and clear voice bridge the gap between worlds.' },
+            'DISCOVER-SUPPORT-CREATE-DEPTH-SPEAK-FLOW': { word: 'POET', desc: 'You find beauty in the unnoticed. Your deep creative sensitivity and authentic voice give language to what others feel but can\'t say.' },
+            'DISCOVER-SUPPORT-CREATE-DEPTH-LISTEN-STRUCTURE': { word: 'KEEPER', desc: 'You preserve what others overlook. Your deep creative attention and quiet care protect the delicate things that matter.' },
+            'DISCOVER-SUPPORT-CREATE-DEPTH-LISTEN-FLOW': { word: 'HEALER', desc: 'You restore through presence and creativity. Your deep listening and gentle making help people reconnect with what they\'ve lost.' },
+            'DISCOVER-SUPPORT-CREATE-BREADTH-SPEAK-STRUCTURE': { word: 'DOCENT', desc: 'You make the unknown accessible. Your wide creative knowledge and warm communication invite everyone into discovery.' },
+            'DISCOVER-SUPPORT-CREATE-BREADTH-SPEAK-FLOW': { word: 'WANDERER', desc: 'You find gold in unexpected places. Your wide creative curiosity and open spirit turn every encounter into possibility.' },
+            'DISCOVER-SUPPORT-CREATE-BREADTH-LISTEN-STRUCTURE': { word: 'ARCHIVIST', desc: 'You collect and preserve with intention. Your wide creative attention and careful listening build repositories of meaning.' },
+            'DISCOVER-SUPPORT-CREATE-BREADTH-LISTEN-FLOW': { word: 'COMPANION', desc: 'You walk alongside others into the unknown. Your wide creative spirit and deep listening make every journey feel safe and exciting.' },
+            'DISCOVER-SUPPORT-ANALYZE-DEPTH-SPEAK-STRUCTURE': { word: 'GUIDE', desc: 'You illuminate the path with clarity. Your deep analysis and supportive voice help others see what was there all along.' },
+            'DISCOVER-SUPPORT-ANALYZE-DEPTH-SPEAK-FLOW': { word: 'WITNESS', desc: 'You see clearly and name gently. Your deep attention and honest voice give others the gift of being truly understood.' },
+            'DISCOVER-SUPPORT-ANALYZE-DEPTH-LISTEN-STRUCTURE': { word: 'SENTINEL', desc: 'You watch carefully and protect wisely. Your deep analytical patience and quiet attention keep what matters safe.' },
+            'DISCOVER-SUPPORT-ANALYZE-DEPTH-LISTEN-FLOW': { word: 'LISTENER', desc: 'You hear what isn\'t said. Your deep analytical intuition and extraordinary patience reveal the story beneath the story.' },
+            'DISCOVER-SUPPORT-ANALYZE-BREADTH-SPEAK-STRUCTURE': { word: 'LIBRARIAN', desc: 'You organize knowledge for others. Your wide analytical mind and clear communication make the complex feel navigable.' },
+            'DISCOVER-SUPPORT-ANALYZE-BREADTH-SPEAK-FLOW': { word: 'BRIDGE', desc: 'You connect worlds that don\'t know they need each other. Your broad understanding and warm voice create unlikely and beautiful links.' },
+            'DISCOVER-SUPPORT-ANALYZE-BREADTH-LISTEN-STRUCTURE': { word: 'OBSERVER', desc: 'You notice everything and impose nothing. Your wide analytical attention and quiet presence reveal the truth of how things work.' },
+            'DISCOVER-SUPPORT-ANALYZE-BREADTH-LISTEN-FLOW': { word: 'COMPASS', desc: 'You point toward true north. Your broad awareness and gentle intuition help others find direction when everything feels uncertain.' },
+        };
+
+        // Fallback for any unmapped combo
+        const fallbackResult = { word: 'SEEKER', desc: 'You\'re drawn to meaning in all its forms. Your unique combination of instincts makes you someone who finds clarity in unexpected places.' };
+
+        // ===== FUNCTIONS =====
+        function startGame() {
+            choices = [];
+            currentRound = 0;
+            showScreen('screen-q1');
         }
-    });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-document.querySelectorAll('.section:not(.visible)').forEach(el => observer.observe(el));
+        function skipToSite() {
+            // Set a default result so the reveal hero has content
+            const resultWord = 'DESIGNER';
+            const resultDesc = 'Welcome to Lo/Be Story — a narrative design studio helping you author your career with intention.';
 
-// Nav scroll effect
-let lastScroll = 0;
-window.addEventListener('scroll', () => {
-    const nav = document.getElementById('nav');
-    if (window.scrollY > 60) {
-        nav.classList.add('scrolled');
-    } else {
-        nav.classList.remove('scrolled');
-    }
-});
+            document.getElementById('revealHeroWord').textContent = 'Lo/Be Story';
+            document.getElementById('revealHeroDesc').textContent = resultDesc;
+            const wordSmall = document.getElementById('revealWordSmall');
+            if (wordSmall) wordSmall.textContent = '';
 
-// Smooth scroll for nav links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            document.querySelector('.nav-links').classList.remove('open');
+            // Hide the hero result-specific elements, show the site content
+            const heroMethod = document.querySelector('.reveal-hero-method');
+            if (heroMethod) heroMethod.style.display = 'none';
+            const shareBtn = document.getElementById('shareBtn');
+            if (shareBtn) shareBtn.style.display = 'none';
+            const playAgainBtns = document.querySelectorAll('.reveal-cta-outline');
+            playAgainBtns.forEach(b => { if (b.textContent.includes('Play Again')) b.textContent = 'Take the Quiz'; });
+
+            showScreen('screen-reveal');
+            document.getElementById('screen-reveal').scrollTop = 0;
         }
-    });
-});
-</script>
+
+        function choose(round, word) {
+            choices.push(word);
+            currentRound = round;
+
+            if (round < totalRounds) {
+                showScreen('screen-q' + (round + 1));
+            } else {
+                showCompression();
+            }
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => {
+                s.classList.remove('active', 'slide-in', 'slide-in-left');
+            });
+
+            const screen = document.getElementById(id);
+            // Alternate slide direction for quiz rounds
+            const qMatch = id.match(/^screen-q(\d)$/);
+            const slideClass = (qMatch && parseInt(qMatch[1]) % 2 === 0) ? 'slide-in-left' : 'slide-in';
+            screen.classList.add('active', slideClass);
+
+            // Update background
+            const bg = screen.dataset.bg;
+            if (bg) document.body.style.backgroundColor = bg;
+
+            // Hide info triggers & marquee on reveal (content is inline)
+            const triggers = document.querySelector('.info-triggers');
+            const marquee = document.querySelector('.marquee');
+            if (id === 'screen-reveal' || id === 'screen-wordcloud') {
+                triggers.style.display = 'none';
+                marquee.style.display = 'none';
+                screen.style.bottom = '0';
+            } else {
+                triggers.style.display = '';
+                marquee.style.display = '';
+                screen.style.bottom = '';
+            }
+
+            // Update dots
+            updateDots();
+        }
+
+        const dotDimensions = ['values', 'strengths', 'skills', 'values', 'strengths', 'skills'];
+        const dimColorMap = { values: 'var(--color-values)', strengths: 'var(--color-strengths)', skills: 'var(--color-skills)' };
+
+        function updateDots() {
+            for (let q = 1; q <= totalRounds; q++) {
+                const dotsContainer = document.getElementById('dots-' + q);
+                if (dotsContainer) {
+                    dotsContainer.innerHTML = '';
+                    for (let d = 0; d < totalRounds; d++) {
+                        const dot = document.createElement('div');
+                        if (d < currentRound) {
+                            dot.className = 'round-dot color-' + dotDimensions[d];
+                        } else if (d === currentRound) {
+                            dot.className = 'round-dot current color-' + dotDimensions[d];
+                        } else {
+                            dot.className = 'round-dot';
+                        }
+                        dotsContainer.appendChild(dot);
+                    }
+                }
+
+                // Update progress bar
+                const qpb = document.getElementById('qpb-' + q);
+                if (qpb) {
+                    const pct = (q / totalRounds) * 100;
+                    qpb.style.width = pct + '%';
+                    qpb.style.backgroundColor = dimColorMap[dotDimensions[q - 1]];
+                }
+
+                // Update counter color
+                const rc = document.getElementById('rc-' + q);
+                if (rc) {
+                    rc.style.color = dimColorMap[dotDimensions[q - 1]];
+                }
+            }
+        }
+
+        // Dimension colors for floating words
+        const dimColors = ['values', 'strengths', 'skills', 'values', 'strengths', 'skills'];
+
+        function showCompression() {
+            showScreen('screen-compress');
+            document.body.style.backgroundColor = '#1A1A1A';
+
+            // Update logo & info triggers for dark bg
+            document.querySelector('.logo').style.color = '#fff';
+            document.querySelectorAll('.info-trigger').forEach(t => t.style.color = 'rgba(255,255,255,0.15)');
+
+            const area = document.getElementById('compressionArea');
+
+            // Create floating words with dimension colors
+            const positions = [
+                { left: '15%', top: '20%', size: '2.2rem' },
+                { left: '70%', top: '15%', size: '1.8rem' },
+                { left: '25%', top: '65%', size: '2rem' },
+                { left: '65%', top: '70%', size: '2.4rem' },
+                { left: '10%', top: '42%', size: '1.6rem' },
+                { left: '78%', top: '45%', size: '2rem' },
+            ];
+
+            choices.forEach((word, i) => {
+                const el = document.createElement('div');
+                el.className = 'floating-word dim-' + dimColors[i];
+                el.textContent = word;
+                el.style.left = positions[i].left;
+                el.style.top = positions[i].top;
+                el.style.fontSize = positions[i].size;
+                el.id = 'fw-' + i;
+                area.appendChild(el);
+            });
+
+            // Animate compression after a beat
+            setTimeout(() => {
+                document.querySelectorAll('.floating-word').forEach(el => {
+                    el.classList.add('compressed');
+                });
+            }, 1400);
+
+            // Dramatic pause — words vanish, screen holds dark and empty
+            setTimeout(() => {
+                document.querySelectorAll('.floating-word').forEach(el => el.remove());
+            }, 3200);
+
+            // Show result word in gold after the empty beat
+            setTimeout(() => {
+                const key = choices.join('-');
+                const result = resultMap[key] || fallbackResult;
+
+                const resultWord = document.getElementById('resultWord');
+                resultWord.textContent = result.word;
+                resultWord.style.color = '#E8C848';
+                resultWord.classList.add('visible');
+
+                document.getElementById('resultDescText').textContent = result.desc;
+
+                setTimeout(() => {
+                    document.getElementById('resultDesc').classList.add('visible');
+                }, 700);
+
+                // Show dimension breakdown chips
+                setTimeout(() => {
+                    const breakdown = document.getElementById('dimBreakdown');
+                    breakdown.innerHTML = '';
+                    const dimLabels = ['Values', 'Strengths', 'Skills'];
+                    const dimCSSColors = ['#E8585A', '#8B6AAE', '#3BBFB2'];
+                    // Show pairs: rounds 1&4 = Values, 2&5 = Strengths, 3&6 = Skills
+                    const pairs = [
+                        { label: dimLabels[0], words: [choices[0], choices[3]], color: dimCSSColors[0] },
+                        { label: dimLabels[1], words: [choices[1], choices[4]], color: dimCSSColors[1] },
+                        { label: dimLabels[2], words: [choices[2], choices[5]], color: dimCSSColors[2] }
+                    ];
+                    pairs.forEach(p => {
+                        const chip = document.createElement('div');
+                        chip.className = 'dim-chip';
+                        chip.style.color = p.color;
+                        chip.style.borderColor = p.color;
+                        chip.textContent = p.label + ': ' + p.words.join(' + ');
+                        breakdown.appendChild(chip);
+                    });
+                    breakdown.classList.add('visible');
+                }, 1200);
+
+                setTimeout(() => {
+                    document.getElementById('revealWordSmall').textContent = 'Your word is';
+                    document.getElementById('revealHeroWord').textContent = result.word;
+                    document.getElementById('revealHeroDesc').textContent = result.desc;
+                }, 900);
+
+                // Auto-advance: hold for 3.5s, then cinematic zoom-fade into reveal
+                setTimeout(() => {
+                    const compressScreen = document.getElementById('screen-compress');
+                    compressScreen.classList.add('cinematic-out');
+
+                    // After the zoom-fade animation completes, switch screens
+                    setTimeout(() => {
+                        compressScreen.classList.remove('cinematic-out');
+                        showScreen('screen-reveal');
+                        document.body.style.backgroundColor = '#F9F7F4';
+                        document.getElementById('screen-reveal').scrollTop = 0;
+                        document.querySelector('.logo').style.color = '';
+                        document.querySelectorAll('.info-trigger').forEach(t => t.style.color = '');
+                    }, 1400);
+                }, 3500);
+            }, 4000);
+        }
+
+        function resetGame() {
+            // Clean up compression elements
+            document.querySelectorAll('.floating-word').forEach(el => el.remove());
+            document.getElementById('resultWord').classList.remove('visible');
+            document.getElementById('resultWord').textContent = '';
+            document.getElementById('resultDesc').classList.remove('visible');
+
+            // Clear reveal hero
+            document.getElementById('revealWordSmall').textContent = '';
+            document.getElementById('revealHeroWord').textContent = '';
+            document.getElementById('revealHeroDesc').textContent = '';
+
+            // Reset background
+            document.body.style.backgroundColor = '#F2F0ED';
+
+            // Reset logo & triggers for light bg
+            document.querySelector('.logo').style.color = '';
+            document.querySelectorAll('.info-trigger').forEach(t => t.style.color = '');
+
+            // Reset cinematic class and dimension breakdown
+            document.getElementById('screen-compress').classList.remove('cinematic-out');
+            const db = document.getElementById('dimBreakdown');
+            db.classList.remove('visible');
+            db.innerHTML = '';
+
+            // Scroll reveal back to top for next play
+            document.getElementById('screen-reveal').scrollTop = 0;
+
+            // Reset word cloud
+            resetWordCloud();
+
+            // Reset intro to final state (no re-typing)
+            document.getElementById('introTyped').innerHTML = "What's your<br><em>one word?</em>";
+            document.getElementById('introSub').style.opacity = '1';
+            document.getElementById('introBtn').style.opacity = '1';
+            document.getElementById('introSkip').style.opacity = '1';
+
+            // Reset scroll-reveal sections for next play
+            document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.remove('visible'));
+
+            choices = [];
+            currentRound = 0;
+
+            showScreen('screen-intro');
+        }
+
+        // ===== INFO PANELS =====
+        function openPanel(name) {
+            closePanel();
+            setTimeout(() => {
+                document.getElementById('panel-' + name).classList.add('open');
+                document.getElementById('panelBackdrop').classList.add('visible');
+            }, 50);
+        }
+
+        function closePanel() {
+            document.querySelectorAll('.info-panel').forEach(p => p.classList.remove('open'));
+            document.getElementById('panelBackdrop').classList.remove('visible');
+        }
+
+        // ESC to close panels
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePanel();
+        });
+
+        // ===== NAV & SMOOTH SCROLL =====
+        const revealScreen = document.getElementById('screen-reveal');
+        const siteNav = document.getElementById('siteNav');
+
+        // Smooth scroll for nav links — works from any screen
+        document.querySelectorAll('.site-nav-links a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const hash = link.getAttribute('href').replace('#', '');
+                const sectionMap = { about: 'sect-about', story: 'sect-story', process: 'sect-process', services: 'sect-services', team: 'sect-team', contact: 'sect-contact' };
+                const targetId = sectionMap[hash];
+                if (!targetId) return;
+
+                history.replaceState(null, '', '#' + hash);
+
+                // If not on reveal screen, skip to it first
+                const revealActive = document.getElementById('screen-reveal').classList.contains('active');
+                if (!revealActive) {
+                    skipToSite();
+                    setTimeout(() => {
+                        const target = document.getElementById(targetId);
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 400);
+                } else {
+                    const target = document.getElementById(targetId);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== SCROLL-REVEAL OBSERVER =====
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { root: revealScreen, threshold: 0.12 });
+
+        document.querySelectorAll('#screen-reveal .scroll-reveal').forEach(el => {
+            scrollObserver.observe(el);
+        });
+
+        // ===== WORD CLOUD NAVIGATION =====
+        // Words categorized by section — each word links to its section
+        const wcSections = {
+            about: {
+                color: '#E8585A',
+                target: 'sect-about',
+                words: [
+                    'Design', 'Career', 'Story', 'Narrative',
+                    'Authentic', 'Strategic', 'Transform',
+                    'Achievements', 'Compelling', 'Framework',
+                    'Psychology', 'Thinking', 'Confidence',
+                    'Clarity', 'Mission', 'Uncertainty',
+                    'Lo/Be', 'Designed', 'Belief',
+                    'Purpose', 'Identity', 'Belonging',
+                    'Growth', 'Vision', 'Intentional'
+                ]
+            },
+            process: {
+                color: '#3BBFB2',
+                target: 'sect-process',
+                words: [
+                    'Discovery', 'Framing', 'Prototyping',
+                    'Exploration', 'Sense-Making', 'Integration',
+                    'Construction', 'Articulation', 'Values',
+                    'Patterns', 'Themes', 'Odyssey',
+                    'Experiment', 'Reflect', 'Synthesize',
+                    'Iterate', 'Research', 'Strategy',
+                    'Mapping', 'Alignment', 'Reframe',
+                    'Mindset', 'Blueprint', 'Ideation'
+                ]
+            },
+            team: {
+                color: '#8B6AAE',
+                target: 'sect-team',
+                words: [
+                    'Seth', 'Peter', 'Shahab', 'Brandon',
+                    'Dartmouth', 'Architecture', 'Princeton',
+                    'Harvard', 'RISD', 'Fordham',
+                    'Scholars', 'Coaching', 'Authorship',
+                    'Liberal Arts', 'Storytelling', 'Courage',
+                    'Systemic', 'Equity', 'Mentor',
+                    'Community', 'Interdisciplinary',
+                    'Pedagogy', 'Design Thinking', 'Advocacy'
+                ]
+            },
+            services: {
+                color: '#E8C848',
+                target: 'sect-services',
+                words: [
+                    'Workshops', 'Retreats', 'Curriculum',
+                    'Consulting', 'Keynote', 'Programs',
+                    'Portfolio', 'Branding', 'Leadership',
+                    'One-on-One'
+                ]
+            }
+        };
+
+        let wcEls = [];
+        let wcAnimId = null;
+        let wcDone = false;
+        let wcMouseX = -1000;
+        let wcMouseY = -1000;
+
+        function initWordCloud() {
+            const box = document.getElementById('wordCloudContainer');
+            if (!box) return;
+            const w = box.offsetWidth;
+            const h = box.offsetHeight;
+            if (w === 0 || h === 0) return;
+
+            // Clear any previous
+            wcEls.forEach(el => el.remove());
+            wcEls = [];
+            wcDone = false;
+            wcMouseX = -1000;
+            wcMouseY = -1000;
+            const hint = document.getElementById('wordCloudHint');
+            if (hint) hint.style.opacity = '1';
+            const legend = document.getElementById('wcLegend');
+            if (legend) legend.style.opacity = '1';
+
+            // Remove old ripple if any
+            const oldRipple = box.querySelector('.wc-ripple');
+            if (oldRipple) oldRipple.remove();
+
+            // Depth layers: 0=back (blurry, slow), 1=mid, 2=front (sharp, large)
+            const depthConfig = [
+                { sizes: [0.55, 0.65, 0.75], blur: 3, opacity: [0.08, 0.14], speed: 0.15 },
+                { sizes: [0.85, 1.0, 1.2, 1.4], blur: 0.5, opacity: [0.2, 0.45], speed: 0.35 },
+                { sizes: [1.6, 1.9, 2.3, 2.7], blur: 0, opacity: [0.35, 0.7], speed: 0.18 }
+            ];
+
+            // Build flat array
+            const allWords = [];
+            Object.keys(wcSections).forEach(key => {
+                const sec = wcSections[key];
+                sec.words.forEach(word => {
+                    allWords.push({ text: word, color: sec.color, target: sec.target, section: key });
+                });
+            });
+
+            // Shuffle
+            for (let i = allWords.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allWords[i], allWords[j]] = [allWords[j], allWords[i]];
+            }
+
+            allWords.forEach((item, i) => {
+                const el = document.createElement('div');
+                el.textContent = item.text;
+
+                // Assign depth layer (roughly 30% back, 40% mid, 30% front)
+                const rand = Math.random();
+                const depth = rand < 0.3 ? 0 : rand < 0.7 ? 1 : 2;
+                const dc = depthConfig[depth];
+
+                const fontSize = dc.sizes[Math.floor(Math.random() * dc.sizes.length)];
+                const baseOpacity = dc.opacity[0] + Math.random() * (dc.opacity[1] - dc.opacity[0]);
+
+                el.style.cssText = 'position:absolute;font-family:var(--font-display);font-weight:700;text-transform:uppercase;white-space:nowrap;cursor:pointer;user-select:none;will-change:transform,filter;';
+                el.style.color = item.color;
+                el.style.fontSize = fontSize + 'rem';
+                el.style.opacity = baseOpacity.toFixed(2);
+                el.style.filter = dc.blur > 0 ? 'blur(' + dc.blur + 'px)' : '';
+                el.style.zIndex = depth;
+
+                const x = Math.random() * (w - 140) + 40;
+                const y = 55 + Math.random() * (h - 120);
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+
+                el._x = x;
+                el._y = y;
+                el._vx = (Math.random() - 0.5) * dc.speed * 2;
+                el._vy = (Math.random() - 0.5) * dc.speed * 1.4;
+                el._w = w;
+                el._h = h;
+                el._depth = depth;
+                el._baseOpacity = baseOpacity;
+                el._baseBlur = dc.blur;
+                el._section = item.section;
+                el._target = item.target;
+                el._magnetStrength = depth === 2 ? 0.06 : depth === 1 ? 0.03 : 0.01;
+
+                // Click: navigate to that section with ripple
+                el.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navigateFromCloud(item.target, item.color, el._x, el._y);
+                });
+
+                // Tooltip on hover (desktop only)
+                el.addEventListener('mouseenter', function() {
+                    if (wcDone) return;
+                    let tooltip = document.getElementById('wcTooltip');
+                    if (!tooltip) {
+                        tooltip = document.createElement('div');
+                        tooltip.className = 'wc-tooltip';
+                        tooltip.id = 'wcTooltip';
+                        box.appendChild(tooltip);
+                    }
+                    tooltip.textContent = wcSectionDescriptions[item.section] || '';
+                    tooltip.style.left = el._x + 'px';
+                    tooltip.style.top = (el._y - 30) + 'px';
+                    tooltip.classList.add('visible');
+                });
+                el.addEventListener('mouseleave', function() {
+                    const tooltip = document.getElementById('wcTooltip');
+                    if (tooltip) tooltip.classList.remove('visible');
+                });
+
+                box.appendChild(el);
+                wcEls.push(el);
+            });
+
+            // Track mouse position for magnetic effect
+            box.addEventListener('mousemove', function(e) {
+                const rect = box.getBoundingClientRect();
+                wcMouseX = e.clientX - rect.left;
+                wcMouseY = e.clientY - rect.top;
+            });
+
+            box.addEventListener('mouseleave', function() {
+                wcMouseX = -1000;
+                wcMouseY = -1000;
+            });
+
+            // Drift animation with magnetic cursor + depth layers
+            function drift() {
+                if (wcDone) return;
+
+                for (let i = 0; i < wcEls.length; i++) {
+                    const el = wcEls[i];
+
+                    // Base drift
+                    el._x += el._vx;
+                    el._y += el._vy;
+
+                    // Magnetic cursor pull
+                    if (wcMouseX > 0) {
+                        const dx = wcMouseX - el._x;
+                        const dy = wcMouseY - el._y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        const magnetRadius = 180;
+
+                        if (dist < magnetRadius && dist > 5) {
+                            const force = el._magnetStrength * (1 - dist / magnetRadius);
+                            el._x += dx * force;
+                            el._y += dy * force;
+
+                            // Brighten near cursor
+                            const glow = Math.min(1, el._baseOpacity + (1 - dist / magnetRadius) * 0.5);
+                            el.style.opacity = glow.toFixed(2);
+
+                            // Sharpen blurry words near cursor
+                            if (el._baseBlur > 0) {
+                                const sharpness = el._baseBlur * (dist / magnetRadius);
+                                el.style.filter = 'blur(' + sharpness.toFixed(1) + 'px)';
+                            }
+                        } else {
+                            el.style.opacity = el._baseOpacity.toFixed(2);
+                            if (el._baseBlur > 0) {
+                                el.style.filter = 'blur(' + el._baseBlur + 'px)';
+                            }
+                        }
+                    } else {
+                        el.style.opacity = el._baseOpacity.toFixed(2);
+                        if (el._baseBlur > 0) {
+                            el.style.filter = 'blur(' + el._baseBlur + 'px)';
+                        }
+                    }
+
+                    // Bounce off edges
+                    if (el._x < 25 || el._x > el._w - 130) el._vx *= -1;
+                    if (el._y < 50 || el._y > el._h - 45) el._vy *= -1;
+                    el._x = Math.max(25, Math.min(el._x, el._w - 130));
+                    el._y = Math.max(50, Math.min(el._y, el._h - 45));
+
+                    el.style.left = el._x + 'px';
+                    el.style.top = el._y + 'px';
+                }
+                wcAnimId = requestAnimationFrame(drift);
+            }
+            wcAnimId = requestAnimationFrame(drift);
+        }
+
+        function navigateFromCloud(targetId, accentColor, clickX, clickY) {
+            if (wcDone) return;
+            wcDone = true;
+            if (wcAnimId) cancelAnimationFrame(wcAnimId);
+
+            // Hide hint & legend
+            const hint = document.getElementById('wordCloudHint');
+            if (hint) hint.style.opacity = '0';
+            const legend = document.getElementById('wcLegend');
+            if (legend) legend.style.opacity = '0';
+
+            const box = document.getElementById('wordCloudContainer');
+            const cx = clickX || box.offsetWidth / 2;
+            const cy = clickY || box.offsetHeight / 2;
+
+            // Create ripple effect at click point
+            const ripple = document.createElement('div');
+            ripple.className = 'wc-ripple';
+            ripple.style.cssText = 'position:absolute;border-radius:50%;pointer-events:none;z-index:5;border:2px solid ' + accentColor + ';';
+            ripple.style.left = cx + 'px';
+            ripple.style.top = cy + 'px';
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.opacity = '0.6';
+            ripple.style.transform = 'translate(-50%,-50%)';
+            ripple.style.transition = 'all 0.8s cubic-bezier(0.22, 1, 0.36, 1)';
+            box.appendChild(ripple);
+
+            // Expand ripple
+            requestAnimationFrame(() => {
+                const maxDim = Math.max(box.offsetWidth, box.offsetHeight) * 2.5;
+                ripple.style.width = maxDim + 'px';
+                ripple.style.height = maxDim + 'px';
+                ripple.style.opacity = '0';
+            });
+
+            // Animate words: ripple pushes outward, matching words swirl to center
+            wcEls.forEach((el, i) => {
+                const dx = el._x - cx;
+                const dy = el._y - cy;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                const angle = Math.atan2(dy, dx);
+                const delay = Math.min(dist * 0.8, 300);
+
+                el.style.transition = 'all ' + (0.7 + Math.random() * 0.4).toFixed(2) + 's cubic-bezier(0.22, 1, 0.36, 1) ' + delay.toFixed(0) + 'ms';
+                el.style.filter = '';
+
+                if (el._target === targetId) {
+                    // Swirl toward center then converge
+                    const swirlAngle = angle + Math.PI * 0.6;
+                    const midX = cx + Math.cos(swirlAngle) * 80;
+                    const midY = cy + Math.sin(swirlAngle) * 80;
+                    el.style.left = midX + 'px';
+                    el.style.top = midY + 'px';
+                    el.style.opacity = '1';
+                    el.style.fontSize = '0.6rem';
+                } else {
+                    // Blast outward from click point
+                    const blastDist = Math.max(box.offsetWidth, box.offsetHeight);
+                    el.style.left = (cx + Math.cos(angle) * blastDist) + 'px';
+                    el.style.top = (cy + Math.sin(angle) * blastDist) + 'px';
+                    el.style.opacity = '0';
+                    el.style.fontSize = '0.3rem';
+                }
+            });
+
+            // After animation, transition to reveal screen scrolled to section
+            setTimeout(() => {
+                showScreen('screen-reveal');
+                document.body.style.backgroundColor = '#F9F7F4';
+                const revealScreen = document.getElementById('screen-reveal');
+                revealScreen.scrollTop = 0;
+
+                setTimeout(() => {
+                    const target = document.getElementById(targetId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        // Section highlight pulse
+                        setTimeout(() => {
+                            target.style.color = accentColor;
+                            target.classList.add('section-pulse');
+                            setTimeout(() => {
+                                target.classList.remove('section-pulse');
+                                target.style.color = '';
+                            }, 1200);
+                        }, 600);
+                    }
+                }, 300);
+            }, 1100);
+        }
+
+        function goToWordCloud() {
+            showScreen('screen-wordcloud');
+            document.body.style.backgroundColor = '#F9F7F4';
+            setTimeout(initWordCloud, 200);
+        }
+
+        function goToFullSite() {
+            showScreen('screen-reveal');
+            document.body.style.backgroundColor = '#F9F7F4';
+            document.getElementById('screen-reveal').scrollTop = 0;
+        }
+
+        function resetWordCloud() {
+            wcDone = false;
+            if (wcAnimId) cancelAnimationFrame(wcAnimId);
+            wcEls.forEach(el => el.remove());
+            wcEls = [];
+            wcMouseX = -1000;
+            wcMouseY = -1000;
+            const box = document.getElementById('wordCloudContainer');
+            if (box) { box.style.opacity = '1'; box.style.transition = ''; }
+            const hint = document.getElementById('wordCloudHint');
+            if (hint) hint.style.opacity = '1';
+            const legend = document.getElementById('wcLegend');
+            if (legend) legend.style.opacity = '1';
+            // Remove tooltip if lingering
+            const tt = document.getElementById('wcTooltip');
+            if (tt) tt.remove();
+        }
+
+        // ===== SHARE RESULT =====
+        function shareResult() {
+            const word = document.getElementById('revealHeroWord').textContent;
+            const text = 'My word is ' + word + '. What\'s yours?\nDiscover your one word → lo-be-story.com';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const btn = document.getElementById('shareBtn');
+                    btn.classList.add('copied');
+                    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied to clipboard!';
+                    setTimeout(() => {
+                        btn.classList.remove('copied');
+                        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg> Share Your Word';
+                    }, 2500);
+                });
+            }
+        }
+
+        // ===== SCROLL PROGRESS INDICATOR =====
+        (function initScrollProgress() {
+            const revealScreen = document.getElementById('screen-reveal');
+            const progressBar = document.getElementById('scrollProgressBar');
+
+            // Section color mapping for progress bar
+            const sectionColors = [
+                { id: 'sect-about', color: '#E8585A' },
+                { id: 'sect-story', color: '#E8585A' },
+                { id: 'sect-process', color: '#3BBFB2' },
+                { id: 'sect-services', color: '#E8C848' },
+                { id: 'sect-team', color: '#8B6AAE' }
+            ];
+
+            revealScreen.addEventListener('scroll', function() {
+                const scrollTop = revealScreen.scrollTop;
+                const scrollHeight = revealScreen.scrollHeight - revealScreen.clientHeight;
+                const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+                progressBar.style.width = pct + '%';
+
+                // Color based on current section
+                for (let i = sectionColors.length - 1; i >= 0; i--) {
+                    const el = document.getElementById(sectionColors[i].id);
+                    if (el && el.getBoundingClientRect().top < revealScreen.clientHeight * 0.5) {
+                        progressBar.style.backgroundColor = sectionColors[i].color;
+                        break;
+                    }
+                }
+
+                // Nav is always visible — no toggle needed
+            });
+        })();
+
+        // ===== WORD CLOUD TOOLTIPS =====
+        const wcSectionDescriptions = {
+            about: 'Learn about our narrative design approach',
+            process: 'Explore our four-phase methodology',
+            team: 'Meet the scholars behind Lo/Be Story',
+            services: 'Discover our coaching and workshop offerings'
+        };
+
+        // ===== MOBILE TOUCH SUPPORT FOR WORD CLOUD =====
+        (function initMobileWordCloud() {
+            const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+            if (!isTouchDevice) return;
+
+            const box = document.getElementById('wordCloudContainer');
+            if (!box) return;
+
+            // On touch devices, use touch position for magnetic effect
+            box.addEventListener('touchmove', function(e) {
+                if (e.touches.length === 1) {
+                    const rect = box.getBoundingClientRect();
+                    wcMouseX = e.touches[0].clientX - rect.left;
+                    wcMouseY = e.touches[0].clientY - rect.top;
+                }
+            }, { passive: true });
+
+            box.addEventListener('touchend', function() {
+                // Let magnetic effect linger briefly, then reset
+                setTimeout(() => {
+                    wcMouseX = -1000;
+                    wcMouseY = -1000;
+                }, 500);
+            });
+        })();
+
+        // ===== HASH-BASED DEEP LINKING =====
+        // Allows direct URLs like lo-be-story.com/#about, /#services, /#team, etc.
+        (function initDeepLinks() {
+            const validSections = {
+                'about': 'sect-about',
+                'story': 'sect-story',
+                'process': 'sect-process',
+                'services': 'sect-services',
+                'team': 'sect-team',
+                'contact': 'sect-contact'
+            };
+
+            function handleHash() {
+                const hash = window.location.hash.replace('#', '').toLowerCase();
+                if (!hash || !validSections.hasOwnProperty(hash)) return false;
+
+                // Skip quiz and go to reveal screen
+                skipToSite();
+
+                // Scroll to the target section after screen transition
+                setTimeout(() => {
+                    const targetId = validSections[hash];
+                    const target = document.getElementById(targetId);
+                    const revealScreen = document.getElementById('screen-reveal');
+                    if (target && revealScreen) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 400);
+
+                return true;
+            }
+
+            // Check hash on page load
+            if (window.location.hash) {
+                // Wait for intro typing to not conflict
+                setTimeout(handleHash, 100);
+            }
+
+            // Listen for hash changes
+            window.addEventListener('hashchange', function() {
+                const hash = window.location.hash.replace('#', '').toLowerCase();
+                if (hash && validSections.hasOwnProperty(hash) && hash !== 'contact') {
+                    const targetId = validSections[hash];
+                    const target = document.getElementById(targetId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+
+            // Nav link click handlers — scroll within reveal screen
+            document.querySelectorAll('.site-nav-links a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const hash = this.getAttribute('href').replace('#', '');
+                    if (validSections.hasOwnProperty(hash) && hash !== 'contact') {
+                        e.preventDefault();
+                        history.replaceState(null, '', '#' + hash);
+                        const target = document.getElementById(validSections[hash]);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+
+            // Update hash as user scrolls through sections
+            const revealScreen = document.getElementById('screen-reveal');
+            const sectionIds = ['sect-contact', 'sect-team', 'sect-services', 'sect-process', 'sect-story', 'sect-about'];
+            let hashUpdateTimeout;
+
+            revealScreen.addEventListener('scroll', function() {
+                clearTimeout(hashUpdateTimeout);
+                hashUpdateTimeout = setTimeout(() => {
+                    // Only update hash if reveal screen is active
+                    if (!revealScreen.classList.contains('active')) return;
+
+                    for (let i = 0; i < sectionIds.length; i++) {
+                        const el = document.getElementById(sectionIds[i]);
+                        if (el) {
+                            const rect = el.getBoundingClientRect();
+                            if (rect.top < revealScreen.clientHeight * 0.4) {
+                                const shortName = sectionIds[i].replace('sect-', '');
+                                if (window.location.hash !== '#' + shortName) {
+                                    history.replaceState(null, '', '#' + shortName);
+                                }
+                                return;
+                            }
+                        }
+                    }
+                }, 150);
+            });
+        })();
+    </script>
+
 </body>
 </html>
