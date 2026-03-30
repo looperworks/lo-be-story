@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lo/Be Story â ç ç©¶çç³è¯·å¨è¯¢æå¡</title>
+    <meta name="description" content="Lo/Be Story ç ç©¶çç³è¯·å¨è¯¢æå¡ãåå§äººäº²èªæå¯¼ï¼å¸®å©å­¦çè¿å¥é¦æ¸¯åè±å½é¡¶å°é¢æ ¡ã">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0B1120;
+            --bg-secondary: #111827;
+            --bg-card: #1A2332;
+            --bg-card-hover: #1F2B3D;
+            --accent-gold: #D4A853;
+            --accent-gold-light: #E8C97A;
+            --accent-gold-dim: rgba(212, 168, 83, 0.15);
+            --accent-teal: #4ECDC4;
+            --accent-coral: #E8585A;
+            --text-primary: #F1F1F1;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            --border-subtle: rgba(255,255,255,0.06);
+            --border-gold: rgba(212, 168, 83, 0.3);
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1.25rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(11, 17, 32, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+        .nav.scrolled { padding: 0.75rem 2.5rem; }
+        .nav-logo {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+        .nav-logo span { color: var(--accent-gold); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-gold); }
+        .nav-lang {
+            color: var(--accent-gold) !important;
+            border: 1px solid var(--border-gold);
+            padding: 0.3rem 0.9rem;
+            border-radius: 4px;
+            font-size: 0.8rem !important;
+            font-weight: 500 !important;
+        }
+        .nav-lang:hover { background: var(--accent-gold-dim); }
+
+        /* Mobile nav */
+        .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+        .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--text-primary); margin: 5px 0; transition: 0.3s; }
+
+        /* ========== SECTIONS ========== */
+        .section {
+            padding: 6rem 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .section.visible { opacity: 1; transform: translateY(0); }
+        .section-wide { max-width: 100%; padding-left: 0; padding-right: 0; }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            border: 1px solid var(--border-gold);
+            padding: 0.35rem 1rem;
+            border-radius: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section h2 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            max-width: 680px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--accent-gold);
+            margin: 4rem auto;
+            opacity: 0.4;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2.5rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%; left: -20%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(212,168,83,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%; right: -15%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(78,205,196,0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            border: 1px solid var(--border-gold);
+            padding: 0.4rem 1.2rem;
+            border-radius: 2px;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+        .hero h1 em {
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-gold);
+            font-weight: 400;
+        }
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.9;
+            margin-bottom: 3rem;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 3.5rem;
+            margin-top: 1rem;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-num {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            display: block;
+            line-height: 1.2;
+        }
+        .hero-stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+        .hero-cta {
+            display: inline-block;
+            margin-top: 3rem;
+            padding: 0.9rem 2.5rem;
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .hero-cta:hover {
+            background: var(--accent-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212,168,83,0.25);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 2.5rem;
+            align-items: start;
+        }
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            line-height: 1.9;
+        }
+        .about-text strong { color: var(--text-primary); font-weight: 600; }
+        .about-highlight {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-gold);
+            padding: 2rem 2.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .about-highlight h3 {
+            font-size: 1rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .about-highlight p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ========== WHY DIFFERENT ========== */
+        .diff-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        .diff-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 2.5rem;
+            border-radius: 10px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .diff-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-teal));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .diff-card:hover { background: var(--bg-card-hover); border-color: var(--border-gold); }
+        .diff-card:hover::before { opacity: 1; }
+        .diff-card-icon {
+            width: 48px; height: 48px;
+            background: var(--accent-gold-dim);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        .diff-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        .diff-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.85;
+        }
+
+        /* ========== SERVICES ========== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .service-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .service-item:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+        .service-icon {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .service-item h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+        }
+        .service-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ========== PROCESS ========== */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 32px;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-gold), transparent);
+            opacity: 0.3;
+        }
+        .process-step { text-align: center; position: relative; }
+        .step-num {
+            width: 64px; height: 64px;
+            background: var(--bg-card);
+            border: 2px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            position: relative;
+            z-index: 2;
+        }
+        .step-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+        }
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ========== PACKAGES ========== */
+        .packages {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .package-group h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .package-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        .package-card:hover { border-color: var(--border-gold); }
+        .package-card.featured {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 40px rgba(212,168,83,0.08);
+        }
+        .package-name {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        .package-price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            margin: 0.3rem 0 0.8rem;
+        }
+        .package-price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        .package-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        .package-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            padding: 0.25rem 0.8rem;
+            border-radius: 3px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .tag-hk { background: rgba(78,205,196,0.12); color: var(--accent-teal); }
+        .tag-uk { background: rgba(139,106,174,0.15); color: #A78BCC; }
+        .tag-guarantee { background: rgba(212,168,83,0.15); color: var(--accent-gold); }
+
+        /* ========== METHODOLOGY ========== */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        .method-item {
+            padding: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+        }
+        .method-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.8rem;
+        }
+        .method-item p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ========== TEAM ========== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        .team-card {
+            text-align: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 2.5rem 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        .team-card:hover { border-color: var(--border-gold); transform: translateY(-4px); }
+        .team-avatar {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: var(--accent-gold-dim);
+            border: 2px solid var(--border-gold);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+        .team-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        .team-role {
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+        .team-bio {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ========== CTA / CONTACT ========== */
+        .cta-section {
+            text-align: center;
+            padding: 6rem 2.5rem;
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        .cta-section h2 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            font-size: 1rem;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            letter-spacing: 0.3px;
+        }
+        .cta-btn:hover {
+            background: var(--accent-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212,168,83,0.3);
+        }
+        .cta-contact {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .cta-contact a { color: var(--accent-gold); text-decoration: none; }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 2.5rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .footer a { color: var(--text-secondary); text-decoration: none; }
+        .footer a:hover { color: var(--accent-gold); }
+        .footer-links { display: flex; gap: 1.5rem; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .section { padding: 4rem 1.5rem; }
+            .about-grid, .diff-cards, .packages { grid-template-columns: 1fr; }
+            .services-grid, .method-grid { grid-template-columns: 1fr 1fr; }
+            .process-steps { grid-template-columns: 1fr 1fr; }
+            .process-steps::before { display: none; }
+            .hero-stats { gap: 2rem; }
+        }
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--bg-primary);
+                border-bottom: 1px solid var(--border-subtle);
+                padding: 1.5rem;
+                gap: 1rem;
+            }
+            .nav-toggle { display: block; }
+            .services-grid, .method-grid { grid-template-columns: 1fr; }
+            .process-steps { grid-template-columns: 1fr; }
+            .hero-stats { flex-direction: column; gap: 1.5rem; }
+            .hero h1 { font-size: 2rem; }
+            .footer { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <a href="#" class="nav-logo">Lo/Be <span>Story</span></a>
+    <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="èå">
+        <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+        <a href="#about">å³äº</a>
+        <a href="#why-different">ä¼å¿</a>
+        <a href="#services">æå¡</a>
+        <a href="#process">æµç¨</a>
+        <a href="#packages">å¥é¤</a>
+        <a href="#team">å¢é</a>
+        <a href="#contact">èç³»</a>
+        <a href="https://www.lo-be-story.com/" class="nav-lang">EN</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero section visible">
+    <div class="hero-badge">ç ç©¶çç³è¯·å¨è¯¢ Â· é¦æ¸¯ & è±å½</div>
+    <h1>ç¨ <em>åäºè®¾è®¡</em><br>è®²è¿°ä½ çç³è¯·æäº</h1>
+    <p class="hero-sub">Lo/Be Story ç±åå§äºº Seth Looper äº²èªå¸¦é¢ï¼éè¿åäºè®¾è®¡æ¡æ¶å¸®å©å­¦çè¿å¥é¦æ¸¯åè±å½é¡¶å°ç ç©¶çé¢æ ¡ã</p>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <span class="hero-stat-num">460+</span>
+            <span class="hero-stat-label">æåå½åå­¦ç</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num">2012</span>
+            <span class="hero-stat-label">åç«å¹´ä»½</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num">1:1</span>
+            <span class="hero-stat-label">åå§äººäº²èªæå¯¼</span>
+        </div>
+    </div>
+    <a href="#contact" class="hero-cta">é¢çº¦åæ¬¡å¨è¯¢</a>
+</section>
+
+<!-- ABOUT -->
+<div class="divider"></div>
+<section class="section" id="about">
+    <span class="section-label">å³äºæä»¬</span>
+    <h2>æä»¬çæäº</h2>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>Lo/Be Story ç± <strong>Seth Looper</strong> äº2012å¹´åç«ãä½ä¸ºåäºè®¾è®¡é¢åçä¸å®¶ï¼Seth å¨æ®ææ¯é¡¿å¤§å­¦åç½å¾·å²è®¾è®¡å­¦é¢çå­¦æ¯èæ¯ä½¿ä»æ·±å»çè§£é¡¶å°é¢æ ¡å¯¹ç³è¯·èçææã</p>
+            <p>æä»¬ä¸æ³¨äºå¸®å©å­¦çç³è¯·<strong>é¦æ¸¯åè±å½</strong>çé¡¶å°ç ç©¶çé¡¹ç®ï¼æ¶µçäº¤äºåªä½ãç¨æ·ä½éªè®¾è®¡ãå»ºç­ãèºæ¯ãåå¸è§åååç§ç­å¤åä¸ä¸æ¹åã</p>
+            <p>ä¸åäºä¼ ç»çå­¦æºæï¼æä»¬ç¸ä¿¡æ¯ä½å­¦çé½æç¬ç¹çæäºãæä»¬çå·¥ä½æ¯å¸®å©ä½ åç°ãå¡é å¹¶å®ç¾åç°å±äºä½ çåäºã</p>
+        </div>
+        <div class="about-highlight">
+            <h3>æä»¬ççå¿µ</h3>
+            <p>ç³è¯·ä¸åªæ¯å¡«è¡¨ååæä¹¦ââå®æ¯ä¸æ¬¡èªæåç°åæç¥è¡¨è¾¾çè¿ç¨ãéè¿åäºè®¾è®¡ï¼æä»¬å¸®å©å­¦çå°ä¸ªäººç»åãå­¦æ¯ç­æåèä¸æ¿æ¯ç¼ç»æä¸ä¸ªæè¯´æåçå®æ´æäºã</p>
+        </div>
+    </div>
+</section>
+
+<!-- WHY DIFFERENT -->
+<div class="divider"></div>
+<section class="section" id="why-different">
+    <span class="section-label">ä¸ºä»ä¹éæ©æä»¬</span>
+    <h2>æä»¬ä¸å¶ä»çå­¦æºæçä¸å</h2>
+    <p class="section-desc">å¾å¤çå­¦æºææ¿è¯ºå¾å¤ï¼ä½å®éæå¡å¾å¾ç±åçº§é¡¾é®å®æãæä»¬ä¸ä¸æ ·ã</p>
+    <div class="diff-cards">
+        <div class="diff-card">
+            <div class="diff-card-icon">ð¤</div>
+            <h3>åå§äººäº²èªæå¯¼ï¼èéåçº§é¡¾é®</h3>
+            <p>æ¨çå­©å­å°æ¯å¨ä¸ Lo/Be Story åå§äºº Seth Looper è¿è¡ä¸å¯¹ä¸ä¼è®®ãä»ç¬¬ä¸å¤©å°æåä¸å¤©ï¼æ¨çå­©å­é½å°ç´æ¥ä¸å¬å¸åå§äººåä½ââèä¸æ¯è¢«è½¬äº¤ç»å©çæåçº§é¡¾é®ãæ¯æ¬¡ä¼è®®æ ¹æ®æ¨å­©å­çè¿åº¦éèº«å®å¶ï¼æ¶µçç­ç¥è§åãè¿åº¦è¯ä¼°ãåææ¹ååä¸ä¸æ­¥è®¡åã</p>
+        </div>
+        <div class="diff-card">
+            <div class="diff-card-icon">ð</div>
+            <h3>å¯¼å¸å¼è¾å¯¼ï¼èéä»£åä»£å</h3>
+            <p>è®¸å¤çå­¦æºæä¼ä»£åæä¹¦ãä»£åç³è¯·ï¼ä½è¿å¹¶ä¸è½çæ­£å¸®å©å­¦çæé¿ãæä»¬çè§è²æ¯å¯¼å¸åæå¯¼èââå°±åç ç©¶çé¢çææä¸æ ·ãæä»¬ä¸ä¼ä»£åæä¹¦ãä¸ä¼ä»£åä½åãä¸ä¼ä»£å¡«ç³è¯·ãæ¨å­©å­çååä½åå§ç»å±äºä»ä»¬èªå·±ãè¿ç¡®ä¿äºææççå®æ§ï¼ä¹è®©å­¦çå¨å½ååçæ­£å·å¤æåçè½åã</p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<div class="divider"></div>
+<section class="section" id="services">
+    <span class="section-label">å®æ´æå¡èå´</span>
+    <h2>æä»¬è½ä¸ºä½ åä»ä¹</h2>
+    <p class="section-desc">æ¯ä¸ªå¥é¤ååå«æææå¡ï¼æ éèè´¹ç¨ã</p>
+    <div class="services-grid">
+        <div class="service-item">
+            <div class="service-icon">ð</div>
+            <h4>ç³è¯·éè¿° (SOP)</h4>
+            <p>æå¯¼èµ·èãä¿®æ¹åå®åç³è¯·éè¿°ï¼æ¸æ°è¡¨è¾¾å­¦æ¯ç®æ ã</p>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">ð¬</div>
+            <h4>ä¸ªäººéè¿° (PS)</h4>
+            <p>æé å¼äººå¥èçä¸ªäººåè¿°ï¼å±ç¤ºç¬ç¹èæ¯åæªæ¥æ¿æ¯ã</p>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">ð</div>
+            <h4>ç°¡å (CV/Resume)</h4>
+            <p>å¶ä½ç¬¦åè®¾è®¡ç±»ç ç©¶çé¡¹ç®æ åçä¸ä¸ç®åã</p>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">âï¸</div>
+            <h4>æ¨èä¿¡ç­ç¥ä¸ç¼è¾</h4>
+            <p>æå¯¼éæ©æ¨èäººï¼æä¾åå®¹å»ºè®®å¹¶ç¼è¾èç¨¿ã</p>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">ð¨</div>
+            <h4>ä½åéå¼å</h4>
+            <p>ç­åãå¼ååå®åä½åéï¼è¾¾å°é¡¶å°é¡¹ç®æ åã</p>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">ð</div>
+            <h4>ä¸ªäººç½ç«å¼å</h4>
+            <p>æå¯¼å»ºç«ç²¾ç¾çå¨çº¿ä½åå±ç¤ºå¹³å°ã</p>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">â</div>
+            <h4>ç½ç³å®¡æ ¸</h4>
+            <p>æäº¤åæ£æ¥æ¯ä»½ç³è¯·è¡¨ï¼ç¡®ä¿ä¿¡æ¯åç¡®å®æ´ã</p>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">ð«</div>
+            <h4>é¢æ ¡éæ©ä¸ç­ç¥è§å</h4>
+            <p>æ ¹æ®ç®æ åèä¸è§åéæ©åéé¡¹ç®å¹¶å¶å®é¿æç­ç¥ã</p>
+        </div>
+        <div class="service-item">
+            <div class="service-icon">ð¼</div>
+            <h4>å®ä¹ ä¸èä¸æ¯æ</h4>
+            <p>ç¬åãæ±èä¿¡ãæºä¼æå¯»ãé®ä»¶æå¯¼åç¾å½èä¸ç­ç¥ã</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<div class="divider"></div>
+<section class="section" id="process">
+    <span class="section-label">æä»¬çæµç¨</span>
+    <h2>åäºè®¾è®¡çåä¸ªé¶æ®µ</h2>
+    <p class="section-desc">ç»æåãä¸ªæ§åçç³è¯·è·¯å¾ï¼ä»åç°èªæå°æäº¤ç³è¯·ã</p>
+    <div class="process-steps">
+        <div class="process-step">
+            <div class="step-num">1</div>
+            <div class="step-title">åç°</div>
+            <div class="step-desc">æ·±å¥äºè§£ä½ çç»åãå´è¶£åç®æ ï¼æ¾å°ä½ çæ ¸å¿åäºã</div>
+        </div>
+        <div class="process-step">
+            <div class="step-num">2</div>
+            <div class="step-title">æå»º</div>
+            <div class="step-desc">å´ç»æ ¸å¿åäºå¶å®ç­ç¥ï¼è®¾è®¡é¢æ ¡æ¸ååç³è¯·æ¹æ¡ã</div>
+        </div>
+        <div class="process-step">
+            <div class="step-num">3</div>
+            <div class="step-title">åä½</div>
+            <div class="step-desc">æç£¨æä¹¦ãä½åéåç®åï¼ç¡®ä¿æ¯ä¸ªåç´ è®²è¿°åä¸ä¸ªæäºã</div>
+        </div>
+        <div class="process-step">
+            <div class="step-num">4</div>
+            <div class="step-title">æäº¤</div>
+            <div class="step-desc">å¨é¢å®¡æ ¸æ¯ä»½ç³è¯·ï¼ç¡®ä¿å®ç¾æ è¯¯åæ­£å¼æäº¤ã</div>
+        </div>
+    </div>
+</section>
+
+<!-- METHODOLOGY -->
+<div class="divider"></div>
+<section class="section" id="methodology">
+    <span class="section-label">æå­¦æ¹æ³</span>
+    <h2>å®è·µæ§ãç»æåãä¸ªæ§å</h2>
+    <p class="section-desc">æå¥½çæææ¥èªä¸ç»éªä¸°å¯çå¯¼å¸ç´æ¥åä½ã</p>
+    <div class="method-grid">
+        <div class="method-item">
+            <h4>æ¯å¨ä¸å¯¹ä¸ä¼è®®</h4>
+            <p>æ¯å¨ä¸åå§äºº Seth Looper è¿è¡ä¸å¯¹ä¸ä¼è®®ãæ¯æ¬¡ä¼è®®æ ¹æ®æ¨çè¿åº¦éèº«å®å¶ï¼åæ¬ç­ç¥ãè¿åº¦è¯ä¼°ãåææ¹ååä¸ä¸æ­¥è®¡åã</p>
+        </div>
+        <div class="method-item">
+            <h4>æ¯å¨ä½ä¸</h4>
+            <p>æ¯æ¬¡ä¼è®®åæ¨å°æ¶å°å·ä½ä½ä¸ãææ¶å®æè³å³éè¦ï¼æä»¬æææ¨å¨åä»¥èµ´ã</p>
+        </div>
+        <div class="method-item">
+            <h4>è½¯ä»¶å¹è®­ä¸ç¼è¾æ¯æ</h4>
+            <p>å½æ¨å¼å§å¶ä½ä½åéæ¶ï¼æä»¬çä¸ä¸ææ¯å©çå°æä¾å®è·µæå¯¼ãä¸ä¸ç¼è¾å¢éå°å¸®å©ç²¾ç¼æ¨çæä¹¦åä½åéæè¿°ã</p>
+        </div>
+    </div>
+</section>
+
+<!-- PACKAGES -->
+<div class="divider"></div>
+<section class="section" id="packages">
+    <span class="section-label">è´¹ç¨ä¸æå¡å¥é¤</span>
+    <h2>éæ©éåä½ çå¥é¤</h2>
+    <p class="section-desc">æ¯ä¸ªå¥é¤ååå«ä»¥ä¸æææå¡ï¼æ éèè´¹ç¨ãè¯·æ ¹æ®ç®æ åé¢ç®éæ©æéåçå¥é¤ã</p>
+    <div class="packages">
+        <div class="package-group">
+            <h3>ç²¾è±å¥é¤ï¼éä¿å½åï¼</h3>
+            <div class="package-card">
+                <span class="package-tag tag-hk">ä»é¦æ¸¯é¢æ ¡</span>
+                <div class="package-price">$7,500 <span>USD</span></div>
+                <p class="package-desc">åå«ä»¥ä¸æææå¡ãä»éç¨äºé¦æ¸¯é¢æ ¡ãæå¤5ä¸ªé¡¹ç®ã</p>
+            </div>
+            <div class="package-card">
+                <span class="package-tag tag-uk">é¦æ¸¯ + è±å½</span>
+                <div class="package-price">$10,000 <span>USD</span></div>
+                <p class="package-desc">åå«ä»¥ä¸æææå¡ãéç¨äºé¦æ¸¯åè±å½é¢æ ¡ãæå¤8ä¸ªé¡¹ç®ã</p>
+            </div>
+        </div>
+        <div class="package-group">
+            <h3>ä¿å½åå¥é¤</h3>
+            <div class="package-card featured">
+                <span class="package-tag tag-guarantee">ä¿å½å Â· é¦æ¸¯</span>
+                <div class="package-price">$10,000 <span>USD</span></div>
+                <p class="package-desc">ä¿è¯å½åå3å¿æ¿é¦æ¸¯é¢æ ¡ãå«æææå¡åé¢å¤æ¯æãæªå½åå¯è·60%éæ¬¾ã</p>
+            </div>
+            <div class="package-card featured">
+                <span class="package-tag tag-guarantee">ä¿å½å Â· èµå½</span>
+                <div class="package-price">$13,000 <span>USD</span></div>
+                <p class="package-desc">ä¿è¯å½åå3å¿æ¿èµå½é¢æ ¡ãå«æææå¡åé¢å¤æ¯æãæªå½åå¯è·60%éæ¬¾ã</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<div class="divider"></div>
+<section class="section" id="team">
+    <span class="section-label">é¡¾é®å¢é</span>
+    <h2>Lo/Be Story å¢é</h2>
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-avatar">S</div>
+            <div class="team-name">Seth Looper</div>
+            <div class="team-role">åå§äºº Â· é¦å¸­é¡¾é®</div>
+            <div class="team-bio">æ®ææ¯é¡¿å¤§å­¦ãç½å¾·å²è®¾è®¡å­¦é¢èæ¯ã2012å¹´åç« Lo/Be Storyï¼äº²èªæå¯¼æ¯ä¸ä½å­¦çã</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">ç¼</div>
+            <div class="team-name">ä¸ä¸ç¼è¾å¢é</div>
+            <div class="team-role">æä¹¦ç¼è¾æ¯æ</div>
+            <div class="team-bio">å¸®å©ç²¾ç¼æä¹¦åä½åéæè¿°ï¼ç¡®ä¿è¯­è¨è¡¨è¾¾åç¡®å¾ä½ãæ¨çæ³æ³åé£æ ¼å§ç»å±äºæ¨ã</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">æ</div>
+            <div class="team-name">ææ¯å©çå¢é</div>
+            <div class="team-role">è½¯ä»¶ä¸ä½åéæ¯æ</div>
+            <div class="team-bio">æä¾è®¾è®¡è½¯ä»¶çå®è·µæå¯¼ï¼å¸®å©æ¨ææ¡å¶ä½ä¸ä¸ä½åéæéçææ¯æè½ã</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<div class="divider"></div>
+<section class="cta-section section" id="contact">
+    <span class="section-label">èç³»æä»¬</span>
+    <h2>åå¤å¥½ä¹¦åä½ çç³è¯·æäºäºåï¼</h2>
+    <p>æä»¬å¼ºçå»ºè®®æ¨å°½æ©å¼å§ãåä½æ¶é´è¶é¿ï¼ç³è¯·å°±è¶å¼ºãæåæ¥åå¯äº«åå¥é¤è´¹ç¨ææ£ã</p>
+    <a href="mailto:seth@lobestory.com" class="cta-btn">é¢çº¦åæ¬¡å¨è¯¢</a>
+    <div class="cta-contact">
+        <p>seth@lobestory.com Â· lo-be-story.com Â· 603-443-7183</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <span>&copy; 2026 Lo/Be Studio LLC. ä¿å¯æä»¶ã</span>
+    <div class="footer-links">
+        <a href="https://www.lo-be-story.com/">English Site</a>
+        <a href="mailto:seth@lobestory.com">èç³»æä»¬</a>
+    </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.section:not(.visible)').forEach(el => observer.observe(el));
+
+// Nav scroll effect
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+    const nav = document.getElementById('nav');
+    if (window.scrollY > 60) {
+        nav.classList.add('scrolled');
+    } else {
+        nav.classList.remove('scrolled');
+    }
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelector('.nav-links').classList.remove('open');
+        }
+    });
+});
+</script>
+</body>
+</html>
