@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lo/Be Story — 叙事设计工作室</title>
+    <meta name="description" content="Lo/Be Story 是一家叙事设计工作室。我们帮助人们为职业转型、专业品牌和创意表达打造有说服力的个人叙事。">
+    <meta property="og:title" content="Lo/Be Story — 叙事设计工作室">
+    <meta property="og:description" content="我们帮助人们为职业转型、专业品牌和创意表达打造有说服力的个人叙事。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.lo-be-story.com/cn/">
+    <meta property="og:image" content="https://www.lo-be-story.com/og-image.png">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lo/Be Story — 叙事设计工作室">
+    <meta name="twitter:description" content="我们帮助人们为职业转型、专业品牌和创意表达打造有说服力的个人叙事。">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <style>
+        :root {
+            --bg: #FAF9F6;
+            --text: #1A1A1A;
+            --text-light: #6B6B6B;
+            --gold: #C4A55A;
+            --border: #E5E2DC;
+            --card-bg: #FFFFFF;
+            --font-head: 'Georgia', serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav */
+        .nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-logo {
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+        }
+        .nav-links a {
+            margin-left: 24px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 100px 40px 80px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-family: var(--font-head);
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 24px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        /* Section */
+        .section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+        .section h2 {
+            font-family: var(--font-head);
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+        .section p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        .section-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .divider {
+            max-width: 900px;
+            margin: 0 auto;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin: 40px 0;
+        }
+        .stat-num {
+            font-family: var(--font-head);
+            font-size: 2.4rem;
+            font-weight: 700;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Services grid */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 32px 0;
+        }
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+        }
+        .service-card h3 {
+            font-family: var(--font-head);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin: 32px 0;
+        }
+        .team-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+        .team-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 16px;
+        }
+        .team-name {
+            font-family: var(--font-head);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .team-role {
+            font-size: 0.8rem;
+            color: var(--gold);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .team-bio {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: left;
+            margin-bottom: 8px;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 80px 40px;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: var(--text);
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-top: 24px;
+        }
+        .cta-btn:hover { background: #333; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+        }
+        .footer a { color: var(--text-light); text-decoration: none; }
+        .footer a:hover { color: var(--gold); }
+
+        .en-sub { font-size: 0.7em; color: var(--text-light); font-weight: 400; }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2rem; }
+            .stats { grid-template-columns: 1fr; }
+            .services { grid-template-columns: 1fr; }
+            .team-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="nav">
+        <a href="../" class="nav-logo">Lo/Be Story</a>
+        <div class="nav-links">
+            <a href="#about">关于</a>
+            <a href="#services">服务</a>
+            <a href="#team">团队</a>
+            <a href="#contact">联系</a>
+            <a href="../">English</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>用叙事设计<br>讲述你的职业故事</h1>
+        <p>Lo/Be Story 是一家叙事设计工作室。我们帮助人们发现、塑造并清晰表达属于自己的个人叙事——无论是职业转型、个人品牌，还是创意表达。</p>
+        <a href="#contact" class="cta-btn">联系我们 Get in Touch</a>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="divider"></div>
+    <div class="section" id="about">
+        <div class="section-tag">ABOUT 关于我们</div>
+        <h2>像设计一样经营你的职业 <span class="en-sub">Design Your Career Like a Story</span></h2>
+        <p>不要再按别人的剧本生活。你的经历、技能和愿望不仅仅是一份简历——它们是一个属于你的故事的素材。Lo/Be Story 帮助你将这些素材塑造成清晰、有策略、真实的叙事。</p>
+        <p>我们的叙事设计框架融合了心理学、设计思维和反思实践。我们不提供简单的职业建议——我们给你一套方法，帮你弄清楚你真正想说什么，以及如何说好它。</p>
+
+        <div class="stats">
+            <div>
+                <div class="stat-num">500+</div>
+                <div class="stat-label">叙事设计作品<br>Narratives Designed</div>
+            </div>
+            <div>
+                <div class="stat-num">200+</div>
+                <div class="stat-label">职业旅程重新定义<br>Career Journeys Reimagined</div>
+            </div>
+            <div>
+                <div class="stat-num">12+</div>
+                <div class="stat-label">设计与教育经验<br>Years in Design & Education</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="divider"></div>
+    <div class="section" id="services">
+        <div class="section-tag">SERVICES 服务</div>
+        <h2>我们的服务 <span class="en-sub">What We Offer</span></h2>
+        <p>职业策略、个人品牌、专业写作和工作坊——一切围绕一个核心理念：你的故事是你最有价值的职业资产。</p>
+
+        <div class="services">
+            <div class="service-card">
+                <h3>叙事设计辅导 <span class="en-sub">Narrative Design Coaching</span></h3>
+                <p>你有丰富的经历。我们帮你把它们编织成一个有意义的故事——一个展示你是谁、你要去哪里的故事。这是我们的核心服务。</p>
+            </div>
+            <div class="service-card">
+                <h3>个人品牌与形象 <span class="en-sub">Personal Branding & Profiles</span></h3>
+                <p>你的LinkedIn、作品集、个人简介——它们应该听起来像同一个人。我们帮你找到那个声音，然后确保每个平台都能体现它。</p>
+            </div>
+            <div class="service-card">
+                <h3>专业写作与文档 <span class="en-sub">Professional Writing & Documents</span></h3>
+                <p>简历、求职信、个人陈述——我们帮你写出让人停下来仔细阅读的文档。不是因为它华丽，而是因为它具体且真实。</p>
+            </div>
+            <div class="service-card">
+                <h3>故事驱动工作坊 <span class="en-sub">Story-Driven Workshops</span></h3>
+                <p>面向团队、班级或群体的小组课程。我们教人们如何设计、撰写和表达自己的职业故事——用于面试、社交或任何重要时刻。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEAM -->
+    <div class="divider"></div>
+    <div class="section" id="team">
+        <div class="section-tag">TEAM 团队</div>
+        <h2>认识我们的团队 <span class="en-sub">Meet the Team</span></h2>
+
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="../team-seth.jpg" alt="Seth Looper" loading="lazy">
+                <div class="team-name">Seth Looper</div>
+                <div class="team-role">创始人 Founder</div>
+                <div class="team-bio">Seth 是一位教育者和设计师，他的工作处于建筑、技术和人类成长的交汇点。他从建筑工作室起步，在那里他学到了最好的设计来自对人们真实需求的关注。</div>
+                <div class="team-bio">在达特茅斯学院职业设计中心，他领导着职业设计实验室——一个让学生将职业探索当作设计项目来对待的空间。他的方法融合了设计思维、反思实践和动手学习。</div>
+                <div class="team-bio">他开设了思维导图职业探索、价值观驱动职业设计、路径模拟等工作坊，并构建了支持这些工作坊的数字工具。</div>
+            </div>
+
+            <div class="team-card">
+                <img src="../team-krause.jpg" alt="Peter Krause" loading="lazy">
+                <div class="team-name">Peter Krause, Ph.D.</div>
+                <div class="team-role">协作者 Collaborator</div>
+                <div class="team-bio">Peter 的职业生涯一直在教学、指导和管理研究生项目——帮助学生从科研到专业发展，再到规划未来方向。他拥有 Fordham 大学博士学位、NYU 硕士学位和 Goucher College 学士学位。</div>
+                <div class="team-bio">从 Fordham 到达特茅斯再到普林斯顿的 GradFUTURES，他始终专注于同一件事：帮助学生清晰思考学术就业市场，认真对待人脉建设，并找到意想不到的方式运用他们的研究生训练。</div>
+                <div class="team-bio">在普林斯顿，他作为研究生体验项目副主任管理六个体验式奖学金项目。他的信念很简单：大多数人会回复一位好奇学生的陌生邮件。</div>
+            </div>
+
+            <div class="team-card">
+                <img src="../team-shahab.jpg" alt="Shahab Albahar" loading="lazy">
+                <div class="team-name">Shahab Albahar, Ph.D.</div>
+                <div class="team-role">协作者 Collaborator</div>
+                <div class="team-bio">Shahab 的研究涵盖城市政策、环境设计、生态修复和社会倡导。他拥有弗吉尼亚大学城市与区域规划博士学位、哈佛大学景观建筑硕士学位以及 RISD 的建筑/美术双学位。</div>
+                <div class="team-bio">他在 UVA 的博士研究运用酷儿民族志方法研究城市空间如何被建造、协商和重新定义——特别关注那些城市研究往往忽视的社区。</div>
+                <div class="team-bio">在攻读博士之前，Shahab 在科威特大学教授建筑设计与理论，联合创立了 Parallel Studio，并举办了3D建模和视觉表现的工作坊。他将设计视为改变系统的工具，而不仅仅是建筑。</div>
+            </div>
+
+            <div class="team-card">
+                <img src="../team-brandon.jpg" alt="Brandon Green" loading="lazy">
+                <div class="team-name">Brandon Green, Ph.D.</div>
+                <div class="team-role">协作者 Collaborator</div>
+                <div class="team-bio">Brandon 在高等教育领域有近八年的经验，作为学者、讲师和导师。作为达特茅斯的职业教练，他帮助学生探索外面的世界，发现自己的长处，并开始建立真正有意义的专业经历。</div>
+                <div class="team-bio">他认为职业发展是一个博雅教育的课题——它需要反思、讲故事和愿意尝试新事物的勇气。他曾为 McNair Scholars 担任导师和写作顾问，帮助第一代大学生和少数族裔学生进行研究和写作。</div>
+                <div class="team-bio">Brandon 的工作，正如他所理解的，就是帮助学生从"我该做什么？"转变为"这是我正在做的事，以及为什么。"</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="divider"></div>
+    <div class="cta-section" id="contact">
+        <div class="section-tag">CONTACT 联系我们</div>
+        <h2>准备好讲述你的故事了吗？ <span class="en-sub">Ready to Start Your Story?</span></h2>
+        <p style="color: var(--text-light); max-width: 500px; margin: 0 auto;">联系我们，我们会聊聊你的现状、你想去的方向，以及你的故事如何帮你到达那里。</p>
+        <a href="mailto:seth@lo-be-story.com" class="cta-btn">联系我们 Get in Touch</a>
+        <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-light);">seth@lo-be-story.com</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <div>&copy; 2026 Lo/Be Story. All rights reserved.</div>
+        <div style="margin-top: 8px;">
+            <a href="../">English</a>
+        </div>
+    </div>
+</body>
+</html>
