@@ -162,6 +162,7 @@
 
         /* ===== TESTIMONIALS ===== */
         .testimonials { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:40px 0; }
+        @media (max-width:1000px) { .testimonials { grid-template-columns:repeat(2,1fr); } }
         .testi { background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:32px; position:relative; transition:transform 0.3s; }
         .testi:hover { transform:translateY(-3px); }
         .testi::before { content:'\201C'; font-family:var(--font-head); font-size:4rem; color:var(--gold); opacity:0.25; position:absolute; top:10px; left:18px; line-height:1; }
@@ -310,6 +311,91 @@
     <p class="sr">我们的团队在<strong>美国、英国、欧洲大陆、香港、新加坡、中国大陆、科威特及沙特阿拉伯</strong>等多个国家和地区拥有丰富的教学、研究和专业实践经验。这意味着我们不仅了解不同院校的录取标准，更深刻理解跨文化背景下如何讲述一个有说服力的故事。</p>
 </section>
 
+
+<!-- TRACK RECORD -->
+<div class="divider"></div>
+<section class="section">
+    <div class="section-tag sr">TRACK RECORD 录取成果</div>
+    <h2 class="sr">460+ 学生成功录取 <span class="en-sub">Proven Track Record Since 2012</span></h2>
+    <p class="sr">自2012年以来，Lo/Be Story 已帮助460+学生成功录取超过20所顶尖大学，涵盖建筑、设计、工程、商科、人文等多个学科领域。</p>
+
+    <div class="hero-stats sr" style="max-width:600px; margin:32px auto;">
+        <div class="hero-stat">
+            <span class="hero-stat-num" style="color:var(--gold);">460+</span>
+            <span class="hero-stat-label">成功录取<br>Students Placed</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num" style="color:var(--gold);">95%</span>
+            <span class="hero-stat-label">录取成功率<br>Success Rate</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num" style="color:var(--gold);">20+</span>
+            <span class="hero-stat-label">顶尖大学<br>Top Universities</span>
+        </div>
+        <div class="hero-stat">
+            <span class="hero-stat-num" style="color:var(--gold);">15+</span>
+            <span class="hero-stat-label">年行业经验<br>Years of Expertise</span>
+        </div>
+    </div>
+
+    <div style="margin-top:36px; padding:32px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px;" class="sr">
+        <h3 style="font-family:var(--font-head); font-size:1.05rem; margin-bottom:20px; text-align:center;">各校录取人数 <span class="en-sub">Admissions by School</span></h3>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:16px;">
+            <span style="font-size:1.4rem; font-weight:700; font-family:var(--font-head); padding:8px 16px;">Harvard <sup style='font-size:0.6em; color:var(--gold);'>84</sup></span>
+            <span style="font-size:1.2rem; font-weight:700; font-family:var(--font-head); padding:8px 16px; color:var(--gold);">UPenn <sup style='font-size:0.6em;'>55</sup></span>
+            <span style="font-size:1.2rem; font-weight:700; font-family:var(--font-head); padding:8px 16px; color:var(--accent-3);">Columbia <sup style='font-size:0.6em;'>55</sup></span>
+            <span style="font-size:1.1rem; font-weight:700; font-family:var(--font-head); padding:8px 16px; color:var(--accent-2);">MIT <sup style='font-size:0.6em;'>29</sup></span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:0.95rem; font-weight:600; padding:6px 12px; color:var(--text-mid);">UT Austin <sup style='font-size:0.7em; color:var(--gold);'>7</sup></span>
+            <span style="font-size:0.95rem; font-weight:600; padding:6px 12px;">Yale <sup style='font-size:0.7em; color:var(--gold);'>6</sup></span>
+            <span style="font-size:0.95rem; font-weight:600; padding:6px 12px; color:var(--gold);">CMU <sup style='font-size:0.7em;'>4</sup></span>
+            <span style="font-size:0.95rem; font-weight:600; padding:6px 12px; color:var(--accent-2);">Cornell</span>
+            <span style="font-size:0.95rem; font-weight:600; padding:6px 12px; color:var(--text-light);">Syracuse</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            <span style="font-size:0.88rem; font-weight:500; padding:4px 10px; color:var(--text-mid);">NYU</span>
+            <span style="font-size:0.88rem; font-weight:500; padding:4px 10px;">Michigan</span>
+            <span style="font-size:0.88rem; font-weight:500; padding:4px 10px; color:var(--gold);">RISD</span>
+            <span style="font-size:0.88rem; font-weight:500; padding:4px 10px; color:var(--accent-2);">Georgia Tech</span>
+            <span style="font-size:0.88rem; font-weight:500; padding:4px 10px;">JHU</span>
+            <span style="font-size:0.88rem; font-weight:500; padding:4px 10px;">Stanford</span>
+            <span style="font-size:0.88rem; font-weight:500; padding:4px 10px; color:var(--gold);">Princeton</span>
+            <span style="font-size:0.88rem; font-weight:500; padding:4px 10px;">USC</span>
+        </div>
+        <p style="text-align:center; font-size:0.78rem; color:var(--text-light); margin-top:16px; font-style:italic;">所有录取均有存档的录取通知书可核实。涵盖学士、硕士及博士项目。</p>
+    </div>
+</section>
+
+<!-- FIELDS OF EXPERTISE -->
+<div class="divider"></div>
+<section class="section">
+    <div class="section-tag sr">EXPERTISE 专业领域</div>
+    <h2 class="sr">四大专业方向 <span class="en-sub">Fields of Expertise</span></h2>
+    <p class="sr">我们的录取成果涵盖以下四大专业领域，每个方向都有对应的顶尖院校录取记录。</p>
+    <div class="diff-cards">
+        <div class="diff-card sr d1">
+            <div class="diff-icon">🏛️</div>
+            <h3>建筑与城市规划</h3>
+            <p>Harvard GSD, MIT, UPenn, Cornell, Yale</p>
+        </div>
+        <div class="diff-card sr d2">
+            <div class="diff-icon">🎨</div>
+            <h3>设计与艺术</h3>
+            <p>RISD, Parsons, Carnegie Mellon, Syracuse</p>
+        </div>
+        <div class="diff-card sr d3">
+            <div class="diff-icon">⚙️</div>
+            <h3>工程与技术</h3>
+            <p>MIT, Georgia Tech, Stanford, CMU, UT Austin</p>
+        </div>
+        <div class="diff-card sr d4">
+            <div class="diff-icon">📚</div>
+            <h3>人文与社会科学</h3>
+            <p>Columbia, Yale, UPenn, Princeton, NYU</p>
+        </div>
+    </div>
+</section>
 <!-- WHAT SETS APART -->
 <div class="divider"></div>
 <section class="section">
@@ -501,6 +587,41 @@
     </div>
 </section>
 
+
+<!-- HOW WE WORK DETAILS -->
+<div class="divider"></div>
+<section class="section">
+    <div class="section-tag sr">HOW WE WORK 合作方式</div>
+    <h2 class="sr">每周一对一，创始人全程参与 <span class="en-sub">Weekly 1-on-1 with the Founder</span></h2>
+    <p class="sr">我们的服务不是一次性的材料修改，而是一个持续数月的深度合作过程。以下是我们合作的具体方式：</p>
+
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin:32px 0;">
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:28px;" class="sr d1">
+            <div style="font-size:1.3rem; margin-bottom:8px;">📋</div>
+            <h3 style="font-family:var(--font-head); font-size:1rem; margin-bottom:10px;">入学调查问卷</h3>
+            <p style="font-size:0.88rem; color:var(--text-light);">签约后，您将收到一份详细的职业问卷。这份30分钟的对话将帮助我们全面评估您的方向，确认我们是否是最佳合作伙伴。</p>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:28px;" class="sr d2">
+            <div style="font-size:1.3rem; margin-bottom:8px;">🗓️</div>
+            <h3 style="font-family:var(--font-head); font-size:1rem; margin-bottom:10px;">每周固定会议</h3>
+            <p style="font-size:0.88rem; color:var(--text-light);">每周与创始人 Seth 进行一对一视频会议。不是30分钟的敷衍对话——我们会花足够的时间深入讨论你的叙事、材料和策略。</p>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:28px;" class="sr d3">
+            <div style="font-size:1.3rem; margin-bottom:8px;">👨‍🎓</div>
+            <h3 style="font-family:var(--font-head); font-size:1rem; margin-bottom:10px;">博士编辑团队审核</h3>
+            <p style="font-size:0.88rem; color:var(--text-light);">你的每一份材料都由持有博士学位并在大学任职的编辑团队审核。他们不是自由职业者——他们是真正理解学术标准的学者。</p>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:28px;" class="sr d4">
+            <div style="font-size:1.3rem; margin-bottom:8px;">📐</div>
+            <h3 style="font-family:var(--font-head); font-size:1rem; margin-bottom:10px;">精品工作室模式</h3>
+            <p style="font-size:0.88rem; color:var(--text-light);">我们每年只服务10-15位学生。每位学生都能获得创始人的亲自指导和高级编辑的深度参与——这就是我们保持95%成功率的秘诀。</p>
+        </div>
+    </div>
+
+    <div style="background:var(--gold-light); border-radius:12px; padding:28px; margin-top:8px;" class="sr">
+        <p style="font-size:0.92rem; color:var(--text-mid); margin:0; text-align:center;"><strong>建议时间线：</strong>理想情况下提前6-12个月开始合作。合作时间越长，申请材料越强。但即使时间紧迫，我们也有针对4-8周冲刺申请的加速方案。</p>
+    </div>
+</section>
 <!-- NARRATIVE BY DESIGN FRAMEWORK -->
 <div class="divider"></div>
 <section class="section" id="methodology">
@@ -571,9 +692,52 @@
             <div class="testi-text">Seth在清华的工作坊改变了我的想法。我原本以为申请就是堆材料，但叙事设计让我重新理解了"我为什么要读研"这个问题。</div>
             <div class="testi-author"><strong>K.C.</strong> · 城市规划 · 录取UCL</div>
         </div>
+        <div class="testi sr d1">
+            <div class="testi-text">Seth帮我把零散的经历看成一个更大故事中的章节。重新构建叙事之后，Harvard GSD的录取几乎是水到渠成的事。这个过程从根本上改变了我对职业方向的思考。</div>
+            <div class="testi-author"><strong>J.C.</strong> · 建筑学 · 录取Harvard GSD硕士</div>
+        </div>
+        <div class="testi sr d2">
+            <div class="testi-text">我以为我需要的是一个更好的作品集。但最后我获得的是对自己身份和贡献方向的全新理解。叙事设计的过程给了我一种我不知道自己缺少的清晰感。</div>
+            <div class="testi-author"><strong>S.K.</strong> · 设计 · 录取RISD硕士</div>
+        </div>
+        <div class="testi sr d3">
+            <div class="testi-text">作为一个从金融转行城市规划的人，我曾经迷失方向。团队帮我把分析背景编织成一个关于"设计为什么对我重要"的叙事。最后我被三所目标院校同时录取。</div>
+            <div class="testi-author"><strong>R.T.</strong> · 跨专业申请 · 录取UPenn, Yale & Cornell</div>
+        </div>
     </div>
 </section>
 
+
+<!-- CAREER OUTCOMES -->
+<div class="divider"></div>
+<section class="section">
+    <div class="section-tag sr">OUTCOMES 毕业去向</div>
+    <h2 class="sr">录取之后：我们学生的职业发展 <span class="en-sub">Where Our Students End Up</span></h2>
+    <p class="sr">我们关注的不仅是录取——更关注学生毕业后的职业发展。Lo/Be Story 的校友正在全球顶尖公司和机构工作。</p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin:32px 0;" class="sr">
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:16px 24px; text-align:center; min-width:120px;">
+            <div style="font-size:1.6rem; margin-bottom:4px;">🔍</div>
+            <div style="font-size:0.92rem; font-weight:600;">Google</div>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:16px 24px; text-align:center; min-width:120px;">
+            <div style="font-size:1.6rem; margin-bottom:4px;">🍎</div>
+            <div style="font-size:0.92rem; font-weight:600;">Apple</div>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:16px 24px; text-align:center; min-width:120px;">
+            <div style="font-size:1.6rem; margin-bottom:4px;">🎬</div>
+            <div style="font-size:0.92rem; font-weight:600;">Warner Bros.</div>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:16px 24px; text-align:center; min-width:120px;">
+            <div style="font-size:1.6rem; margin-bottom:4px;">🎓</div>
+            <div style="font-size:0.92rem; font-weight:600;">Udemy</div>
+        </div>
+        <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:16px 24px; text-align:center; min-width:120px;">
+            <div style="font-size:1.6rem; margin-bottom:4px;">🏫</div>
+            <div style="font-size:0.92rem; font-weight:600;">UC Berkeley</div>
+        </div>
+    </div>
+    <p class="sr" style="text-align:center; font-size:0.9rem; color:var(--text-light);">我们的校友遍布科技、设计、学术和创意产业。申请只是起点——我们帮你设计的是完整的职业叙事。</p>
+</section>
 <!-- FAQ -->
 <div class="divider"></div>
 <section class="section" id="faq">
@@ -646,6 +810,36 @@
                 <p>我们强烈建议尽早开始——合作时间越长，申请材料越强。提前报名可享受费用折扣。</p>
             </div>
         </div>
+
+        <div class="faq-item sr">
+            <div class="faq-q">我想申请交互设计/UX方向，需要作品集吗？</div>
+            <div class="faq-a">
+                <p>这取决于具体项目。HCI/UX方向大致分为两类：</p>
+                <p><strong>设计导向型项目</strong>（如CMU MDes、SVA IxD、Pratt IxD）通常需要作品集。这些项目看重你的设计思维、视觉表达能力和项目过程文档。</p>
+                <p><strong>技术/研究导向型项目</strong>（如CMU MHCI、Georgia Tech MS-HCI、Michigan SI、UW HCDE）通常不需要传统作品集，但可能需要提交Writing Sample或研究经历描述。</p>
+                <p>我们会根据你的背景和目标院校，帮你制定最合适的材料策略。对于跨专业申请者（如非设计背景申请IxD），我们有专门的作品集从零构建方案。</p>
+            </div>
+        </div>
+
+        <div class="faq-item sr">
+            <div class="faq-q">跨专业申请（非科班背景）有优势吗？</div>
+            <div class="faq-a">
+                <p>绝对有。事实上，很多顶尖项目<strong>刻意招收</strong>跨专业学生。例如Harvard GSD的MDE项目、MIT Media Lab、CMU的跨学科项目，都在积极寻找来自不同领域的人。</p>
+                <p>关键在于<strong>如何讲述你的跨界故事</strong>。一位从金融转向UX设计的申请者，她的数据分析能力和用户洞察力可以成为独特优势。一位从工程转向建筑的学生，他的技术背景让他能解决其他申请者无法触及的问题。</p>
+                <p>我们的Narrative by Design框架特别擅长帮助跨专业申请者找到"你的独特背景恰好是这个项目稀缺资源"的角度。这正是叙事设计的核心力量。</p>
+            </div>
+        </div>
+
+        <div class="faq-item sr">
+            <div class="faq-q">你们的合作流程具体是怎样的？</div>
+            <div class="faq-a">
+                <p><strong>第一步：</strong>免费30分钟策略咨询。我们评估你的背景和目标，你也可以判断我们是否适合你。</p>
+                <p><strong>签约后：</strong>完成详细的入学调查问卷，包括学业背景、工作经历、研究兴趣和职业目标。</p>
+                <p><strong>每周会议：</strong>与创始人Seth进行一对一视频会议。每次会议都有明确的议程和交付成果——不是闲聊，而是有针对性地推进你的申请材料。</p>
+                <p><strong>材料审核：</strong>你的每一份文书和作品集都经过创始人指导和博士编辑团队审核，确保达到学术标准。</p>
+                <p><strong>提交前：</strong>全面检查每份网申表格，确保信息准确、材料齐全。提交后我们还会跟进面试准备和录取决策支持。</p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -655,6 +849,9 @@
     <div class="section-tag sr">TEAM 顾问团队</div>
     <h2 class="sr">认识我们的团队 <span class="en-sub">Meet the Team</span></h2>
     <p class="sr">我们的团队由来自美国顶尖高校的教育者和设计师组成，在职业发展、叙事设计和跨文化沟通方面拥有丰富经验。</p>
+    <div style="background:var(--gold-light); border-left:4px solid var(--gold); border-radius:0 12px 12px 0; padding:20px 24px; margin-bottom:32px;" class="sr">
+        <p style="font-size:0.9rem; color:var(--text-mid); margin:0;"><strong>内部视角优势：</strong>我们的团队成员在 Harvard、Princeton、Dartmouth、RISD 和 UVA 持有高级学位和在职职位。我们不只是了解精英录取——我们参与塑造你正在申请的项目。</p>
+    </div>
     <div class="team-grid">
         <div class="team-card sr d1">
             <img src="../team-seth.jpg" alt="Seth Looper" loading="lazy">
