@@ -105,9 +105,9 @@
         body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.8; -webkit-font-smoothing: antialiased; }
 
         /* ===== SCROLL REVEAL ===== */
-        .sr { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
-        .sr.visible { opacity: 1; transform: translateY(0); }
-        .sr.d1 { transition-delay: 0.1s; } .sr.d2 { transition-delay: 0.2s; } .sr.d3 { transition-delay: 0.3s; } .sr.d4 { transition-delay: 0.4s; }
+        /* scroll-reveal removed for reliability */
+        
+        
 
         /* ===== NAV ===== */
         .nav { display:flex; justify-content:space-between; align-items:center; padding:18px 40px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--bg); z-index:100; backdrop-filter:blur(8px); }
@@ -301,7 +301,7 @@
 
 <!-- NAV -->
 <nav class="nav">
-    <a href="../" class="nav-logo">Lo/Be Story</a>
+    <a href="/cn/" class="nav-logo">Lo/Be Story</a>
     <div class="nav-links">
         <a href="#about">关于</a>
         <a href="#founder">创始人</a>
@@ -309,7 +309,6 @@
         <a href="#process">流程</a>
         <a href="#team">团队</a>
         <a href="#contact">联系</a>
-        <a href="../">English</a>
     </div>
 </nav>
 
@@ -1000,30 +999,7 @@
 <!-- FOOTER -->
 <div class="footer">
     <div>&copy; 2026 Lo/Be Story. All rights reserved.</div>
-    <div style="margin-top:8px;"><a href="../">English</a></div>
 </div>
-
-<!-- SCROLL REVEAL JS -->
-<script>
-(function(){
-    var els = document.querySelectorAll('.sr');
-    var obs = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){
-            if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-    els.forEach(function(el){ obs.observe(el); });
-    // Immediately reveal elements already in viewport on page load
-    requestAnimationFrame(function(){
-        els.forEach(function(el){
-            var rect = el.getBoundingClientRect();
-            if(rect.top < window.innerHeight && rect.bottom > 0){
-                el.classList.add('visible');
-                obs.unobserve(el);
-            }
-        });
-    });
-})();
 
 // FAQ accordion
 document.querySelectorAll('.faq-q').forEach(function(q){
