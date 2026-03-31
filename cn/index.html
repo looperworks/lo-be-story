@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +14,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lo/Be Story — 研究生申请咨询">
     <meta name="twitter:description" content="叙事设计驱动的研究生申请咨询。500+学生成功录取。覆盖美国、欧洲、香港及新加坡。">
+    <meta name="keywords" content="留学咨询,研究生申请,硕士申请,博士申请,美国留学,英国留学,香港留学,新加坡留学,申请文书,SOP,PS,作品集,留学中介,Lo/Be Story,叙事设计,Harvard,MIT,Columbia,Yale,建筑留学,设计留学,商科留学,UX设计,交互设计">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Lo/Be Story - Seth Looper">
+    <link rel="canonical" href="https://www.lo-be-story.com/cn/">
+    <link rel="alternate" hreflang="en" href="https://www.lo-be-story.com/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.lo-be-story.com/cn/">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <script type="application/ld+json">
     {
@@ -26,6 +32,54 @@
         "email": "seth@lo-be-story.com",
         "serviceType": ["Graduate Admissions Consulting", "Narrative Design", "Portfolio Development"]
     }
+    </script>
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "你们同时做硕士和博士申请吗？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "是的。我们的核心方法——叙事设计框架——适用于硕士和博士申请，但两者的服务深度和方式非常不同。硕士申请侧重于个人叙事和文书打磨，博士申请则需要构建研究方向、撰写研究计划、导师套磁策略等。每个周期只接2-3位博士学生。"
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "以我的背景，能申请到什么层次的学校？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "我们会在Phase 1详细评估你的完整背景——成绩、工作经历、技能、研究潜力——然后给出诚实的定位建议。我们的特点是帮学生找到独特背景恰好是稀缺优势的项目。"
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "你们和其他留学机构有什么不同？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "创始人亲自指导而非初级顾问，导师制不代写，编辑团队全部持有博士学位并在高校任教。我们的学生现在在Google、Apple、Warner Bros.等公司工作。"
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "跨专业申请（非科班背景）有优势吗？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "很多顶尖项目刻意招收跨专业学生。关键在于如何讲述你的跨界故事。我们的Narrative by Design框架特别擅长帮助跨专业申请者找到独特的叙事角度。"
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "我想申请交互设计/UX方向，需要作品集吗？",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "取决于具体项目。设计导向型项目通常需要作品集，技术/研究导向型项目则可能需要Writing Sample。我们会根据你的背景和目标院校制定最合适的材料策略。"
+            }
+        }
+    ]
+}
     </script>
     <style>
         :root {
@@ -145,21 +199,6 @@
         .nbd-link a { color:var(--gold); text-decoration:none; font-size:0.9rem; font-weight:600; }
         .nbd-link a:hover { text-decoration:underline; }
 
-        /* ===== PACKAGES ===== */
-        .packages { display:grid; grid-template-columns:repeat(2,1fr); gap:32px; margin:32px 0; }
-        .pkg-group h3 { font-family:var(--font-head); font-size:1.1rem; margin-bottom:16px; color:var(--text-mid); }
-        .pkg { background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:28px; margin-bottom:16px; transition:transform 0.3s, box-shadow 0.3s; }
-        .pkg:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.06); }
-        .pkg.featured { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
-        .pkg-tag { display:inline-block; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; padding:4px 12px; border-radius:12px; margin-bottom:12px; font-weight:600; }
-        .tag-hk { background:#E8F5E9; color:#2E7D32; }
-        .tag-uk { background:#E3F2FD; color:#1565C0; }
-        .tag-sg { background:#FFF3E0; color:#E65100; }
-        .tag-guarantee { background:var(--gold-light); color:var(--accent-4); }
-        .pkg-price { font-family:var(--font-head); font-size:2rem; font-weight:700; margin-bottom:8px; }
-        .pkg-price span { font-size:0.8rem; font-weight:400; color:var(--text-light); }
-        .pkg-desc { font-size:0.88rem; color:var(--text-light); }
-
         /* ===== TESTIMONIALS ===== */
         .testimonials { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:40px 0; }
         @media (max-width:1000px) { .testimonials { grid-template-columns:repeat(2,1fr); } }
@@ -202,6 +241,31 @@
         .faq-a p { font-size:0.9rem; color:var(--text-light); margin-bottom:10px; }
         .faq-a strong { color:var(--text-mid); }
 
+
+        /* ===== STICKY MOBILE CTA ===== */
+        .sticky-cta { display:none; }
+        @media (max-width:800px) {
+            .sticky-cta {
+                display:flex; position:fixed; bottom:0; left:0; right:0; z-index:200;
+                background:var(--text); padding:12px 20px; gap:10px;
+                box-shadow:0 -4px 20px rgba(0,0,0,0.15);
+            }
+            .sticky-cta a {
+                flex:1; text-align:center; padding:12px 0; border-radius:8px;
+                text-decoration:none; font-size:0.88rem; font-weight:600;
+            }
+            .sticky-cta .cta-wechat {
+                background:#07C160; color:#fff;
+            }
+            .sticky-cta .cta-email {
+                background:var(--gold); color:#fff;
+            }
+            /* Add bottom padding to body so sticky doesn't cover content */
+            body { padding-bottom:70px; }
+        }
+        @media (min-width:801px) {
+            body { padding-bottom:0; }
+        }
         /* ===== RESPONSIVE ===== */
         @media (max-width:800px) {
             .hero { padding:80px 24px 60px; }
@@ -234,7 +298,6 @@
         <a href="#about">关于</a>
         <a href="#services">服务</a>
         <a href="#process">流程</a>
-        <a href="#packages">套餐</a>
         <a href="#team">团队</a>
         <a href="#contact">联系</a>
         <a href="../">English</a>
@@ -543,7 +606,7 @@
 <section class="section" id="services">
     <div class="section-tag sr">SERVICES 完整服务</div>
     <h2 class="sr">我们能为您做什么 <span class="en-sub">What We Do</span></h2>
-    <p class="sr">每个套餐均包含所有服务，无隐藏费用。</p>
+    <p class="sr">每个服务项目均包含在我们的完整申请辅导中。</p>
     <div class="services-grid">
         <div class="svc sr d1"><div class="svc-icon">📝</div><h3>申请陈述 (SOP)</h3><p>指导起草、修改和完善申请陈述，清晰表达学术目标。</p></div>
         <div class="svc sr d2"><div class="svc-icon">💬</div><h3>个人陈述 (PS)</h3><p>打造引人入胜的个人叙述，展示独特背景和未来愿景。</p></div>
@@ -636,42 +699,6 @@
         <div class="nbd sr"><div class="nbd-num">5</div><h3>重写叙事</h3><p>用指南针词和基础积木，写出描述你是谁、你要去哪里的核心叙事。</p></div>
     </div>
     <div class="nbd-link sr"><a href="https://narrative-by-design.vercel.app/" target="_blank" rel="noopener">体验 Narrative by Design 互动工具 →</a></div>
-</section>
-
-<!-- PACKAGES -->
-<div class="divider"></div>
-<section class="section" id="packages">
-    <div class="section-tag sr">PRICING 费用与套餐</div>
-    <h2 class="sr">选择适合您的套餐 <span class="en-sub">Choose Your Package</span></h2>
-    <p class="sr">每个套餐均包含以上所有服务，无隐藏费用。请根据目标和预算选择最适合的套餐。</p>
-    <div class="packages">
-        <div class="pkg-group sr d1">
-            <h3>精英套餐（非保录取）</h3>
-            <div class="pkg">
-                <span class="pkg-tag tag-hk">亚洲 · 香港 / 新加坡</span>
-                <div class="pkg-price">$7,500 <span>USD</span></div>
-                <p class="pkg-desc">包含以上所有服务。适用于香港及新加坡院校。最多5个项目。</p>
-            </div>
-            <div class="pkg">
-                <span class="pkg-tag tag-uk">全球 · US / EU / HK / SG</span>
-                <div class="pkg-price">$10,000 <span>USD</span></div>
-                <p class="pkg-desc">包含以上所有服务。适用于美国、欧洲、香港及新加坡院校。最多8个项目。</p>
-            </div>
-        </div>
-        <div class="pkg-group sr d2">
-            <h3>保录取套餐</h3>
-            <div class="pkg featured">
-                <span class="pkg-tag tag-guarantee">保录取 · 亚洲</span>
-                <div class="pkg-price">$10,000 <span>USD</span></div>
-                <p class="pkg-desc">保证录取前3志愿香港或新加坡院校。含所有服务及额外支持。未录取可获60%退款。</p>
-            </div>
-            <div class="pkg featured">
-                <span class="pkg-tag tag-guarantee">保录取 · 欧美</span>
-                <div class="pkg-price">$13,000 <span>USD</span></div>
-                <p class="pkg-desc">保证录取前3志愿美国或欧洲院校。含所有服务及额外支持。未录取可获60%退款。</p>
-            </div>
-        </div>
-    </div>
 </section>
 
 <!-- TESTIMONIALS -->
@@ -803,11 +830,11 @@
         </div>
 
         <div class="faq-item sr">
-            <div class="faq-q">费用包含哪些服务？有隐藏收费吗？</div>
+            <div class="faq-q">服务包含哪些内容？</div>
             <div class="faq-a">
-                <p>所有套餐均包含全部服务，无隐藏费用。具体包括：SOP/PS写作指导、简历制作、推荐信策略、作品集开发、网站开发、网申审核、院校选择策略，以及博士生的导师套磁和研究计划撰写。</p>
-                <p>保录取套餐额外包含更密集的支持和退款保障（未录取前3志愿可获60%退款）。</p>
-                <p>我们强烈建议尽早开始——合作时间越长，申请材料越强。提前报名可享受费用折扣。</p>
+                <p>我们的服务涵盖完整的申请流程：SOP/PS写作指导、简历制作、推荐信策略、作品集开发、个人网站开发、网申审核、院校选择策略，以及博士生的导师套磁和研究计划撰写。</p>
+                <p>具体费用和方案请通过微信或邮件联系我们，我们会根据您的情况提供个性化的建议。</p>
+                <p>我们强烈建议尽早开始——合作时间越长，申请材料越强。</p>
             </div>
         </div>
 
@@ -854,28 +881,28 @@
     </div>
     <div class="team-grid">
         <div class="team-card sr d1">
-            <img src="../team-seth.jpg" alt="Seth Looper" loading="lazy">
+            <img src="../team-seth.jpg" alt="Seth Looper - Lo/Be Story创始人兼首席顾问，达特茅斯学院职业设计中心" loading="lazy">
             <div class="team-name">Seth Looper</div>
             <div class="team-role">创始人 · 首席顾问</div>
             <div class="team-bio">教育者和设计师，工作处于建筑、技术和人类成长的交汇点。在达特茅斯学院职业设计中心领导职业设计实验室。RISD、Harvard GSD、Kent State 客座教授。</div>
             <div class="team-bio">曾在中国（清华、同济、浙大、哈工大、重庆大学）举办40+工作坊，并在美国、英国、欧洲和亚洲多国指导学生。Narrative by Design 框架创始人。500+学生，6部中国纪录片。</div>
         </div>
         <div class="team-card sr d2">
-            <img src="../team-krause.jpg" alt="Peter Krause" loading="lazy">
+            <img src="../team-krause.jpg" alt="Peter Krause博士 - 普林斯顿大学GradFUTURES高级顾问" loading="lazy">
             <div class="team-name">Peter Krause, Ph.D.</div>
             <div class="team-role">高级顾问</div>
             <div class="team-bio">职业生涯一直在教学、指导和管理研究生项目。拥有 Fordham 大学博士学位，目前在普林斯顿大学 GradFUTURES 担任研究生体验项目副主任，管理六个体验式奖学金项目。</div>
             <div class="team-bio">从 Fordham 到达特茅斯再到普林斯顿，始终专注于帮助学生清晰思考职业方向和人脉建设。</div>
         </div>
         <div class="team-card sr d3">
-            <img src="../team-shahab.jpg" alt="Shahab Albahar" loading="lazy">
+            <img src="../team-shahab.jpg" alt="Shahab Albahar博士 - 哈佛大学景观建筑硕士，RISD建筑双学位" loading="lazy">
             <div class="team-name">Shahab Albahar, Ph.D.</div>
             <div class="team-role">高级顾问</div>
             <div class="team-bio">研究涵盖城市政策、环境设计、生态修复和社会倡导。拥有弗吉尼亚大学城市与区域规划博士学位、哈佛大学景观建筑硕士学位以及 RISD 建筑/美术双学位。</div>
             <div class="team-bio">曾在科威特大学教授建筑设计与理论，联合创立 Parallel Studio（项目遍及科威特和沙特阿拉伯），并在中东地区举办设计工作坊。</div>
         </div>
         <div class="team-card sr d4">
-            <img src="../team-brandon.jpg" alt="Brandon Green" loading="lazy">
+            <img src="../team-brandon.jpg" alt="Brandon Green博士 - 达特茅斯学院职业教练，McNair Scholars导师" loading="lazy">
             <div class="team-name">Brandon Green, Ph.D.</div>
             <div class="team-role">高级顾问</div>
             <div class="team-bio">在高等教育领域有近八年经验。作为达特茅斯的职业教练，帮助学生探索外面的世界，发现自己的长处，建立有意义的专业经历。</div>
@@ -889,9 +916,15 @@
 <section class="cta-section" id="contact">
     <div class="section-tag sr">CONTACT 联系我们</div>
     <h2 class="sr">准备好书写您的申请故事了吗？ <span class="en-sub">Ready to Start Your Story?</span></h2>
-    <p class="sr" style="color:var(--text-light); max-width:540px; margin:0 auto;">我们强烈建议您尽早开始。合作时间越长，申请就越强。提前报名可享受套餐费用折扣。</p>
-    <a href="mailto:seth@lo-be-story.com" class="cta-btn sr">Book a Consultation 预约咨询</a>
-    <p class="sr" style="margin-top:16px; font-size:0.85rem; color:var(--text-light);">seth@lo-be-story.com</p>
+    <p class="sr" style="color:var(--text-light); max-width:540px; margin:0 auto;">我们强烈建议您尽早开始。合作时间越长，申请材料就越强。第一步是免费30分钟策略咨询。</p>
+    <div class="sr" style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+        <a href="mailto:seth@lo-be-story.com" class="cta-btn" style="margin:0;">✉️ 邮件咨询</a>
+    </div>
+    <p class="sr" style="margin-top:20px; font-size:0.85rem; color:var(--text-light);">seth@lo-be-story.com</p>
+    <div id="wechat-qr" class="sr" style="margin-top:24px;">
+        <p style="font-size:0.9rem; color:var(--text-mid); margin-bottom:8px;">📱 扫码添加微信，获取免费咨询</p>
+        <!-- WeChat QR code will be added here -->
+    </div>
 </section>
 
 <!-- FOOTER -->
@@ -924,5 +957,11 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     });
 });
 </script>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta">
+    <a href="#contact" class="cta-wechat">💬 微信咨询</a>
+    <a href="mailto:seth@lo-be-story.com" class="cta-email">✉️ 邮件联系</a>
+</div>
 </body>
 </html>
