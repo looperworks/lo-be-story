@@ -105,7 +105,7 @@
         body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.8; -webkit-font-smoothing: antialiased; }
 
         /* ===== SCROLL REVEAL ===== */
-        .sr { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1); }
+        .sr { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
         .sr.visible { opacity: 1; transform: translateY(0); }
         .sr.d1 { transition-delay: 0.1s; } .sr.d2 { transition-delay: 0.2s; } .sr.d3 { transition-delay: 0.3s; } .sr.d4 { transition-delay: 0.4s; }
 
@@ -314,7 +314,7 @@
 </nav>
 
 <!-- HERO -->
-<section class="hero sr">
+<section class="hero">
     <div class="hero-badge">Master's & PhD Admissions · 硕士与博士申请 · US · EU · HK · SG</div>
     <h1>用 <em>Narrative Design</em><br>讲述你的申请故事</h1>
     <p class="hero-sub">Lo/Be Story 是一家<strong>美国精品留学咨询工作室</strong>，由创始人 Seth Looper 亲自带领每一位学生。我们扎根美国高等教育体系，通过独创的 Narrative by Design 框架帮助学生进入美国、欧洲（含英国）、香港及新加坡的顶尖硕士和博士项目。</p>
@@ -1011,8 +1011,18 @@
         entries.forEach(function(e){
             if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
     els.forEach(function(el){ obs.observe(el); });
+    // Immediately reveal elements already in viewport on page load
+    requestAnimationFrame(function(){
+        els.forEach(function(el){
+            var rect = el.getBoundingClientRect();
+            if(rect.top < window.innerHeight && rect.bottom > 0){
+                el.classList.add('visible');
+                obs.unobserve(el);
+            }
+        });
+    });
 })();
 
 // FAQ accordion
