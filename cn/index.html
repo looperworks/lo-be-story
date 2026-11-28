@@ -205,10 +205,20 @@
         .faq-q::after { content:'+'; font-size:1.4rem; color:var(--gold); transition:transform 0.3s; flex-shrink:0; margin-left:16px; }
         .faq-item.open .faq-q::after { transform:rotate(45deg); }
         .faq-a { max-height:0; overflow:hidden; transition:max-height 0.4s ease, padding 0.3s ease; padding:0 28px; }
-        .faq-item.open .faq-a { max-height:600px; padding:0 28px 24px; }
+        .faq-item.open .faq-a { max-height:1500px; padding:0 28px 24px; }
         .faq-a p { font-size:0.9rem; color:var(--text-light); margin-bottom:10px; }
         .faq-a strong { color:var(--text-mid); }
 
+
+        html { scroll-behavior:smooth; }
+
+        /* ===== WECHAT CONTACT ===== */
+        .wechat-card { max-width:340px; margin:28px auto 0; background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:24px 20px; box-shadow:0 4px 16px rgba(0,0,0,0.05); }
+        .wechat-card .wc-title { font-family:var(--font-head); font-size:1.05rem; font-weight:700; color:var(--text); margin-bottom:14px; }
+        .wechat-card img { width:100%; max-width:220px; border-radius:12px; display:block; margin:0 auto; }
+        .wechat-card .wc-hint { font-size:0.82rem; color:var(--text-light); margin:14px 0 0; line-height:1.7; }
+        .email-row { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:20px; font-size:0.9rem; color:var(--text-mid); }
+        .copy-btn { font-size:0.8rem; padding:6px 14px; border:1px solid var(--gold); color:var(--gold); background:transparent; border-radius:16px; cursor:pointer; }
 
         /* ===== FOUNDER CREDENTIALS ===== */
         .founder-creds { list-style:none; margin:14px auto 0; padding:0; max-width:260px; text-align:left; border-top:1px solid var(--border); }
@@ -254,7 +264,8 @@
             .founder-grid { grid-template-columns:1fr !important; text-align:center; }
             .founder-grid > div:first-child img { max-width:200px !important; }
             .founder-grid > div:last-child { text-align:left; }
-            .founder-grid > div:last-child > div:nth-child(4) { grid-template-columns:1fr !important; }
+            .founder-grid > div:last-child > div:nth-child(4) { grid-template-columns:repeat(3,1fr) !important; gap:8px !important; }
+            .founder-grid > div:last-child > div:nth-child(4) > div { padding:12px 4px !important; }
         }
         /* ===== RESPONSIVE ===== */
         @media (max-width:800px) {
@@ -268,11 +279,20 @@
             .nbd-phases { grid-template-columns:repeat(2,1fr); }
             .services-grid { grid-template-columns:repeat(2,1fr); }
             .testimonials { grid-template-columns:1fr; }
-            .nav-links { display:none; }
+            .nav { flex-wrap:wrap; padding:10px 16px 0; }
+            .nav-logo { padding:2px 0 4px; }
+            .nav-links { display:flex; width:100%; overflow-x:auto; white-space:nowrap; -webkit-overflow-scrolling:touch; scrollbar-width:none; gap:6px; padding:4px 0 10px; }
+            .nav-links::-webkit-scrollbar { display:none; }
+            .nav-links a { margin:0; padding:6px 14px; font-size:0.85rem; color:var(--text-mid); background:var(--card-bg); border:1px solid var(--border); border-radius:16px; }
+            section[id] { scroll-margin-top:100px; }
+            .en-sub { display:block; font-size:0.5em; margin-top:4px; }
+            .section-tag, .hero-badge { font-size:0.75rem; }
+            .hero-stat-label { font-size:0.8rem; }
+            [style*="font-size:0.7rem"] { font-size:0.75rem !important; }
         }
         @media (max-width:500px) {
             .hero h1 { font-size:1.8rem; }
-            .hero-stats { grid-template-columns:1fr; }
+            .hero-stats { grid-template-columns:repeat(2,1fr); gap:24px 12px; }
             .process-steps { grid-template-columns:1fr; }
             .services-grid { grid-template-columns:1fr; }
             .nbd-phases { grid-template-columns:1fr; }
@@ -973,13 +993,17 @@
     <div class="section-tag">CONTACT 联系我们</div>
     <h2>准备好书写您的申请故事了吗？ <span class="en-sub">Ready to Start Your Story?</span></h2>
     <p style="color:var(--text-light); max-width:540px; margin:0 auto;">我们强烈建议您尽早开始。合作时间越长，申请材料就越强。第一步是免费30分钟策略咨询。</p>
-    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
-        <a href="mailto:seth@lo-be-story.com" class="cta-btn" style="margin:0;">邮件咨询</a>
+    <div id="wechat-qr" class="wechat-card">
+        <p class="wc-title">添加 Seth 微信，预约免费咨询</p>
+        <img src="wechat-qr.jpg" alt="扫码添加Seth Looper微信 - Lo/Be Story留学咨询" loading="lazy">
+        <p class="wc-hint">在微信中打开：长按二维码，选择“识别图中的二维码”<br>在其他浏览器中：截图保存，用微信“扫一扫”从相册识别</p>
     </div>
-    <p style="margin-top:20px; font-size:0.85rem; color:var(--text-light);">seth@lo-be-story.com</p>
-    <div id="wechat-qr" style="margin-top:24px;">
-        <p style="font-size:0.9rem; color:var(--text-mid); margin-bottom:12px;">扫码添加微信，获取免费咨询</p>
-        <img src="wechat-qr.jpg" alt="扫码添加Seth Looper微信 - Lo/Be Story留学咨询" style="max-width:220px; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.1);" loading="lazy">
+    <div class="email-row">
+        <span>邮箱：seth@lo-be-story.com</span>
+        <button type="button" class="copy-btn" onclick="copyEmail(this)">复制邮箱</button>
+    </div>
+    <div style="margin-top:16px;">
+        <a href="mailto:seth@lo-be-story.com" class="cta-btn" style="margin:0;">邮件咨询</a>
     </div>
 </section>
 
@@ -1007,5 +1031,13 @@ document.querySelectorAll('.faq-q').forEach(function(q){
     <a href="#wechat-qr" class="cta-wechat">微信咨询</a>
     <a href="mailto:seth@lo-be-story.com" class="cta-email">邮件联系</a>
 </div>
+<script>
+function copyEmail(btn){
+    var t='seth@lo-be-story.com';
+    function done(){ btn.textContent='已复制'; setTimeout(function(){ btn.textContent='复制邮箱'; },2000); }
+    function fallback(){ var a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); try{ document.execCommand('copy'); done(); }catch(e){} document.body.removeChild(a); }
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(done, fallback); } else { fallback(); }
+}
+</script>
 </body>
 </html>
