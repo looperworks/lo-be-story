@@ -30,6 +30,9 @@
     </script>
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"FAQPage","mainEntity": [
+        {"@type":"Question","name":"你们能保证录取吗？","acceptedAnswer": {"@type":"Answer","text":"不能，任何正规机构都无法保证。美国大学的录取由各校招生委员会独立决定。我们帮助学生制定合理的选校梯度，并把每一份申请材料做到最好。签约学生中95%获得至少一所目标院校录取；博士学生录取率为89%。"
+            }
+        },
         {"@type":"Question","name":"你们也做本科申请吗？","acceptedAnswer": {"@type":"Answer","text":"是的。我们与经过筛选的家庭合作，覆盖本科、硕士和博士三个阶段。15年来，我们的本科学生被Harvard、Columbia、Dartmouth、Cornell、Johns Hopkins、Vanderbilt、WashU、UC Berkeley、UCLA、UC San Diego等美国前30名校录取。"
             }
         },
@@ -215,6 +218,12 @@
 
         html { scroll-behavior:smooth; }
 
+        /* ===== HERO PATHS ===== */
+        .hero-paths { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin-top:20px; font-size:0.88rem; color:var(--text-light); }
+        .hero-paths a { color:var(--text); text-decoration:none; border:1px solid var(--gold); border-radius:20px; padding:7px 18px; font-weight:600; }
+        .hero-paths a:hover { background:var(--gold-light); }
+        @media (max-width:500px) { .hero-paths span { width:100%; } }
+
         /* ===== WECHAT CONTACT ===== */
         .wechat-card { max-width:340px; margin:28px auto 0; background:var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:24px 20px; box-shadow:0 4px 16px rgba(0,0,0,0.05); }
         .wechat-card .wc-title { font-family:var(--font-head); font-size:1.05rem; font-weight:700; color:var(--text); margin-bottom:14px; }
@@ -322,7 +331,7 @@
 <section class="hero">
     <div class="hero-badge">College · Master's · PhD · 本科、硕士与博士申请 · US · EU · HK · SG</div>
     <h1>用 <em>Narrative Design</em><br>讲述你的申请故事</h1>
-    <p class="hero-sub">Lo/Be Story 是一家<strong>美国精品留学咨询工作室</strong>，由创始人 Seth Looper 亲自带领每一位学生。我们扎根美国高等教育体系，通过独创的 Narrative by Design 框架帮助学生进入<strong>美国前30的顶尖本科院校</strong>，以及美国、欧洲（含英国）、香港及新加坡的顶尖硕士和博士项目。</p>
+    <p class="hero-sub">Lo/Be Story 是一家<strong>美国精品留学咨询工作室</strong>，由创始人 Seth Looper 亲自带领每一位学生。我们扎根美国高等教育体系，通过独创的 Narrative by Design（叙事设计）框架帮助学生进入<strong>美国前30的顶尖本科院校</strong>，以及美国、欧洲（含英国）、香港及新加坡的顶尖硕士和博士项目。</p>
     <div class="hero-stats">
         <div class="hero-stat">
             <span class="hero-stat-num">500+</span>
@@ -342,6 +351,12 @@
         </div>
     </div>
     <a href="#contact" class="hero-cta">预约免费咨询 Book a Consultation</a>
+    <div class="hero-paths">
+        <span>按申请阶段查看：</span>
+        <a href="#college">本科申请</a>
+        <a href="#programs">硕士申请</a>
+        <a href="#phd">博士申请</a>
+    </div>
     <div class="proof-strip">
         <span class="proof-tag">Harvard</span>
         <span class="proof-tag">MIT</span>
@@ -552,7 +567,7 @@
             </div>
             <div style="text-align:center;">
                 <div class="mini-rule"></div>
-                <div style="font-size:0.85rem; font-weight:600;">Common App主文书与补充文书</div>
+                <div style="font-size:0.85rem; font-weight:600;">Common App（美国本科通用申请）主文书与补充文书</div>
                 <div style="font-size:0.78rem; color:var(--text-light);">从头脑风暴到定稿，指导主文书和各校补充文书，让每所学校都看到“为什么是你”</div>
             </div>
             <div style="text-align:center;">
@@ -599,7 +614,7 @@
 
 <!-- PhD HIGHLIGHT -->
 <div class="divider"></div>
-<section class="section">
+<section class="section" id="phd">
     <div class="section-tag">PhD 博士申请专项</div>
     <h2>博士申请：我们的专长 <span class="en-sub">PhD Admissions: Our Specialty</span></h2>
     <p>博士申请与硕士完全不同。它不是写一篇好文书就够了——你需要一个清晰的研究方向、与导师的真实连接、以及一个让录取委员会看到你学术潜力的叙事。这正是我们最擅长的。</p>
@@ -632,7 +647,7 @@
             </div>
             <div style="text-align:center;">
                 <div class="mini-rule"></div>
-                <div style="font-size:0.85rem; font-weight:600;">Writing Sample优化</div>
+                <div style="font-size:0.85rem; font-weight:600;">Writing Sample（学术写作样本）优化</div>
                 <div style="font-size:0.78rem; color:var(--text-light);">将工作报告级别的写作提升为展示学术思维的研究样本</div>
             </div>
         </div>
@@ -641,7 +656,7 @@
 
 <!-- POPULAR MAJORS -->
 <div class="divider"></div>
-<section class="section">
+<section class="section" id="programs">
     <div class="section-tag">PROGRAMS 热门专业方向</div>
     <h2>我们擅长的专业领域 <span class="en-sub">Our Areas of Expertise</span></h2>
     <p>我们的学生来自各种专业背景，以下是最受欢迎的申请方向。无论是商科还是设计类，我们都能帮你打造有竞争力的申请叙事。</p>
@@ -665,8 +680,8 @@
     <h2>我们能为您做什么 <span class="en-sub">What We Do</span></h2>
     <p>每个服务项目均包含在我们的完整申请辅导中。</p>
     <div class="services-grid">
-        <div class="svc d1"><div class="svc-icon"></div><h3>申请陈述 (SOP)</h3><p>指导起草、修改和完善申请陈述，清晰表达学术目标。</p></div>
-        <div class="svc d2"><div class="svc-icon"></div><h3>个人陈述 (PS)</h3><p>打造引人入胜的个人叙述，展示独特背景和未来愿景。</p></div>
+        <div class="svc d1"><div class="svc-icon"></div><h3>申请陈述 SOP</h3><p style="font-size:0.75rem; color:var(--text-muted); margin:-6px 0 6px;">Statement of Purpose · 研究生学术目标陈述</p><p>指导起草、修改和完善申请陈述，清晰表达学术目标。</p></div>
+        <div class="svc d2"><div class="svc-icon"></div><h3>个人陈述 PS</h3><p style="font-size:0.75rem; color:var(--text-muted); margin:-6px 0 6px;">Personal Statement · 本科与研究生个人文书</p><p>打造引人入胜的个人叙述，展示独特背景和未来愿景。</p></div>
         <div class="svc d3"><div class="svc-icon"></div><h3>简历 (CV/Resume)</h3><p>制作符合目标院校和项目标准的专业简历与活动列表。</p></div>
         <div class="svc d1"><div class="svc-icon"></div><h3>推荐信策略与编辑</h3><p>指导选择推荐人，提供内容建议并编辑草稿。</p></div>
         <div class="svc d2"><div class="svc-icon"></div><h3>作品集开发</h3><p>策划、开发和完善作品集，达到顶尖项目标准。</p></div>
@@ -808,6 +823,14 @@
                 <p>是的。我们与经过筛选的学生和家庭合作，服务覆盖<strong>本科、硕士和博士</strong>三个阶段。</p>
                 <p><strong>本科申请</strong>包括选校与ED/EA策略、Common App主文书、各校补充文书、活动列表和网申审核。15年来，我们的本科学生被Harvard、Columbia、Dartmouth、Cornell、Johns Hopkins、Vanderbilt、WashU、UC Berkeley、UCLA、UC San Diego等美国前30名校录取。</p>
                 <p>和研究生申请一样，创始人亲自指导，文书由学生本人完成。</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q">你们能保证录取吗？</div>
+            <div class="faq-a">
+                <p>不能，任何正规机构都无法保证。美国大学的录取由各校招生委员会独立决定，承诺“保录”的机构反而值得警惕。</p>
+                <p>我们能做的，是帮助学生制定合理的选校梯度（冲刺、匹配、稳妥），并把每一份申请材料做到最好。我们的签约学生中，95%获得至少一所目标院校录取；博士学生录取率为89%。</p>
             </div>
         </div>
 
